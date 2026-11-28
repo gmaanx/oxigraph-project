@@ -20,10 +20,15 @@ Mỗi thành viên sau khi viết xong code của mình hãy tự điền lại 
 
 ### Mục TV1: Lý thuyết RDF và bảng dữ liệu mẫu
 
-* Ý 1: ... tự điền sau khi làm xong `DATA_TV1.md` ...
-* Ý 2: ...
-* Ý 3: ...
+* Ý 1: Oxigraph là hệ quản trị cơ sở dữ liệu đồ thị hỗ trợ mô hình RDF và ngôn ngữ truy vấn SPARQL. Trong đồ án, nhóm sử dụng thư viện PyOxigraph trên Python để lưu trữ và truy vấn dữ liệu RDF.
 
+* Ý 2: RDF biểu diễn thông tin bằng bộ ba Subject – Predicate – Object. Subject là chủ ngữ, Predicate là quan hệ có hướng và Object là đối tượng kết thúc hoặc giá trị Literal.
+
+* Ý 3: Nhóm chọn ví dụ quản lý môn học tại trường đại học, xây dựng mô hình gồm 12 thực thể có định danh và 3 giá trị Literal, với tổng cộng 15 bộ ba RDF.
+
+* Ý 4: Các quan hệ chính gồm đăng ký học (dang_ky_hoc), giảng dạy (giang_day), thuộc khoa (thuoc_khoa), mở trong học kỳ (mo_trong_hoc_ky) và học tại phòng (hoc_tai_phong). Quan hệ ten_mon dùng để biểu diễn tên môn học dưới dạng Literal.
+
+* Ý 5: TV1 chịu trách nhiệm xây dựng sơ đồ đồ thị, bảng dữ liệu mẫu và bàn giao cho TV2. TV2 sử dụng PyOxigraph để chuyển các định danh thực thể thành NamedNode, các giá trị văn bản thành Literal và nạp dữ liệu vào Store.
 ### Mục TV2: Nạp dữ liệu vào Oxigraph Store
 
 * Ý 1: ... tự điền sau khi hoàn thành `tv2_nap_du_lieu` ...
