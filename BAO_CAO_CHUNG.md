@@ -7,7 +7,7 @@
 | Thành viên | Vai trò chính | Nhánh Git | Trạng thái |
 | :--- | :--- | :--- | :--- |
 | TV1 | Cơ sở lý thuyết RDF, vẽ sơ đồ và lập bảng dữ liệu 10 đến 15 đỉnh | `tv1` | Chưa hoàn thành |
-| TV2 | Cài đặt `pyoxigraph` và nạp bộ dữ liệu mẫu vào `Store` | `tv2` | Chưa hoàn thành |
+| TV2 | Cài đặt `pyoxigraph` và nạp bộ dữ liệu mẫu vào `Store` | `tv2` | Đã hoàn thành |
 | TV3 | Lý thuyết SPARQL và viết hàm truy vấn cơ bản `SELECT` với `WHERE` | `tv3` | Chưa hoàn thành |
 | TV4 | Viết hàm truy vấn nâng cao `ASK` và đường đi nhiều cạnh | `tv4` | Chưa hoàn thành |
 | TV5 | Khởi tạo khung Git và viết 3 phần mở rộng trực quan, đo tốc độ, đường đi ngắn nhất | `tv5` | Đã dựng khung |
@@ -249,12 +249,61 @@ Trong bước triển khai tiếp theo, Thành viên 2 sẽ sử dụng danh sá
 
 Phụ trách: Thành viên 2.
 
-Gợi ý nội dung cần viết:
-* Trình bày các bước cài đặt Python, tạo môi trường ảo `.venv` và cài đặt thư viện `pyoxigraph`.
-* Giải thích ý nghĩa các thành phần đã sử dụng trong hàm `tv2_nap_du_lieu` gồm `Store`, `NamedNode`, `Literal`, `Quad` và lệnh `store.add`.
-* Chụp ảnh màn hình kết quả chạy thử chứng minh toàn bộ bộ ba của TV1 đã nạp thành công vào kho dữ liệu.
+### 2.1. Cài đặt môi trường
 
-... Thành viên 2 điền nội dung báo cáo Phần 2 tại đây ...
+Trên macOS, mở Terminal trong thư mục dự án và chạy:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
+```
+
+File `requirements.txt` cài `pyoxigraph` để làm việc với RDF, cùng `networkx`, `matplotlib` và `pyvis` cho các phần mở rộng của TV5. Môi trường `.venv` được Git bỏ qua. Có thể chạy trực tiếp bằng `.venv/bin/python main.py` khi chưa kích hoạt môi trường.
+
+### 2.2. Biểu diễn và nạp dữ liệu RDF
+
+Hàm `tv2_nap_du_lieu(store=None)` chuyển đủ 15 dòng trong bảng `DATA_TV1.md` thành dữ liệu RDF:
+
+* `Store`: kho dữ liệu RDF. Khi không truyền đối số hoặc truyền `None`, hàm tạo một kho mới trong bộ nhớ. Khi nhận một kho có sẵn, hàm nạp vào và trả lại chính kho đó.
+* `NamedNode`: định danh thực thể hoặc quan hệ bằng IRI. Ví dụ `sv_an` được chuyển thành `http://ueh.edu.vn/qlmh/sv_an` nhờ tiền tố `BASE_URI`.
+* `Literal`: giá trị văn bản, dùng cho ba tên môn học tiếng Việt, chẳng hạn `Literal("Lý thuyết đồ thị")`.
+* `Quad`: biểu diễn chủ ngữ, vị ngữ, tân ngữ và đồ thị. Khi không truyền thành phần đồ thị, bộ ba nằm trong đồ thị mặc định để TV3 và TV4 truy vấn trực tiếp.
+* `store.add(Quad(...))` thêm một bộ ba. Trong phần cài đặt hoàn chỉnh, `store.extend(...)` nạp cả 15 bộ ba trong một giao dịch. Store tự loại bộ ba trùng nhau và giữ lại dữ liệu đã có.
+
+Ví dụ một bộ ba liên kết hai thực thể:
+
+```python
+Quad(
+    NamedNode(BASE_URI + "sv_an"),
+    NamedNode(BASE_URI + "dang_ky_hoc"),
+    NamedNode(BASE_URI + "mon_ltdt"),
+)
+```
+
+Dữ liệu gồm 12 thực thể, 6 loại quan hệ và 3 giá trị Literal. Hàm trả về `store` để các phần truy vấn, vẽ đồ thị và tìm đường đi tiếp tục sử dụng. Dữ liệu trong `Store()` chỉ tồn tại trong phiên chạy; nếu cần lưu lâu dài có thể truyền một `Store` được mở bằng đường dẫn.
+
+### 2.3. Kiểm tra kết quả
+
+Chạy toàn bộ chương trình bằng `.venv/bin/python main.py`. Phần TV2 trên kho mới phải in:
+
+```text
+Đã nạp xong dữ liệu. Tổng số bộ ba hiện có trong Store: 15
+```
+
+Kiểm tra nạp lại mà không tạo dữ liệu trùng:
+
+```python
+from main import tv2_nap_du_lieu
+
+store = tv2_nap_du_lieu()
+assert len(store) == 15
+assert tv2_nap_du_lieu(store) is store
+assert len(store) == 15
+```
+
+Truy vấn mẫu của TV3 tìm được tên môn `Lý thuyết đồ thị` mà `sv_an` đăng ký; truy vấn `ASK` của TV4 trả về `True`. Phần TV5 tiếp tục dùng kho này để vẽ đồ thị và tìm đường đi.
 
 ---
 

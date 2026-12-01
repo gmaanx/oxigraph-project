@@ -25,8 +25,8 @@ def rut_gon_ten(chuoi):
     return chuoi
 
 
-def tv2_nap_du_lieu(store):
-    """Nhiệm vụ TV2: Khởi tạo Store của Oxigraph và nạp bộ dữ liệu mẫu từ TV1."""
+def tv2_nap_du_lieu(store=None):
+    """Nạp 15 bộ ba của TV1 vào Store; tạo kho trong bộ nhớ nếu chưa truyền vào."""
     print("\n" + "=" * 60)
     print("PHẦN TV2: KHỞI TẠO STORE VÀ NẠP DỮ LIỆU MẪU")
     print("=" * 60)
@@ -35,30 +35,32 @@ def tv2_nap_du_lieu(store):
     if store is None:
         store = Store()
 
-    # Hai dòng mẫu minh họa cách tạo đỉnh, giá trị chữ và thêm vào Store
-    # Mẫu 1: Bộ ba nối từ đỉnh này sang đỉnh khác bằng NamedNode
-    store.add(
-        Quad(
-            NamedNode(BASE_URI + "sv_an"),
-            NamedNode(BASE_URI + "dang_ky_hoc"),
-            NamedNode(BASE_URI + "mon_ltdt"),
-        )
-    )
+    # Đúng thứ tự 15 dòng trong DATA_TV1.md: thực thể là NamedNode,
+    # còn ba tên môn học là Literal để giữ nguyên văn bản tiếng Việt.
+    du_lieu_mau = [
+        ("sv_an", "dang_ky_hoc", NamedNode(BASE_URI + "mon_ltdt")),
+        ("mon_ltdt", "ten_mon", Literal("Lý thuyết đồ thị")),
+        ("gv_minh", "giang_day", NamedNode(BASE_URI + "mon_ltdt")),
+        ("sv_binh", "dang_ky_hoc", NamedNode(BASE_URI + "mon_ltdt")),
+        ("sv_chi", "dang_ky_hoc", NamedNode(BASE_URI + "mon_csd_lieu")),
+        ("mon_csd_lieu", "ten_mon", Literal("Cơ sở dữ liệu")),
+        ("mon_python", "ten_mon", Literal("Lập trình Python")),
+        ("gv_lan", "giang_day", NamedNode(BASE_URI + "mon_csd_lieu")),
+        ("gv_minh", "giang_day", NamedNode(BASE_URI + "mon_python")),
+        ("mon_ltdt", "thuoc_khoa", NamedNode(BASE_URI + "khoa_cntt")),
+        ("mon_csd_lieu", "thuoc_khoa", NamedNode(BASE_URI + "khoa_cntt")),
+        ("mon_python", "thuoc_khoa", NamedNode(BASE_URI + "khoa_cntt")),
+        ("mon_ltdt", "mo_trong_hoc_ky", NamedNode(BASE_URI + "hk1_2026")),
+        ("mon_ltdt", "hoc_tai_phong", NamedNode(BASE_URI + "phong_b101")),
+        ("mon_csd_lieu", "hoc_tai_phong", NamedNode(BASE_URI + "phong_b102")),
+    ]
 
-    # Mẫu 2: Bộ ba nối từ đỉnh sang một chuỗi văn bản bằng Literal
-    store.add(
-        Quad(
-            NamedNode(BASE_URI + "mon_ltdt"),
-            NamedNode(BASE_URI + "ten_mon"),
-            Literal("Lý thuyết đồ thị"),
-        )
+    # Nạp cả lô trong một giao dịch. Store giữ nguyên dữ liệu đã có
+    # và tự loại bộ ba trùng nhau khi gọi lại hàm trên cùng một kho.
+    store.extend(
+        Quad(NamedNode(BASE_URI + chu_ngu), NamedNode(BASE_URI + vi_ngu), tan_ngu)
+        for chu_ngu, vi_ngu, tan_ngu in du_lieu_mau
     )
-
-    # ==========================================================
-    # VÙNG CODE CỦA TV2:
-    # Xem bảng dữ liệu trong file DATA_TV1.md mà TV1 đã chuẩn bị
-    # rồi viết tiếp các lệnh store.add(Quad(...)) vào ngay bên dưới.
-    # ==========================================================
 
     print(f"Đã nạp xong dữ liệu. Tổng số bộ ba hiện có trong Store: {len(store)}")
     return store
