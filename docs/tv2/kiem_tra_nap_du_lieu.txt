@@ -1,0 +1,16 @@
+Thời gian: 01/12/2026 15:25:43 (UTC+07)
+Thư mục: /Users/macbook/Documents/oxigraph-project
+Nhánh: tv2
+
+$ .venv/bin/python - < docs/tv2/kiem_tra_tv2.py
+
+============================================================
+PHẦN TV2: KHỞI TẠO STORE VÀ NẠP DỮ LIỆU MẪU
+============================================================
+Đã nạp xong dữ liệu. Tổng số bộ ba hiện có trong Store: 15
+Thực thể: 12 | Literal: 3 | Loại quan hệ: 6
+Nạp lại: ĐẠT, vẫn 15 bộ ba và trả về chính Store ban đầu.
+Bảo toàn dữ liệu có sẵn: ĐẠT (15 bộ ba mẫu + 1 bộ ba kiểm tra).
+SELECT của TV3: Lý thuyết đồ thị
+ASK của TV4: True
+KẾT QUẢ: Tất cả kiểm tra TV2 đều đạt.

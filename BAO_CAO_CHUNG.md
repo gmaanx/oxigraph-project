@@ -262,6 +262,12 @@ python main.py
 
 File `requirements.txt` cài `pyoxigraph` để làm việc với RDF, cùng `networkx`, `matplotlib` và `pyvis` cho các phần mở rộng của TV5. Môi trường `.venv` được Git bỏ qua. Có thể chạy trực tiếp bằng `.venv/bin/python main.py` khi chưa kích hoạt môi trường.
 
+Môi trường đã kiểm tra ngày 01/12/2026: macOS, Python **3.14.5**, PyOxigraph **0.5.13**, nhánh Git `tv2`. Lệnh `python -m pip check` trả về `No broken requirements found.`
+
+![Hình 2.1. Xác nhận PyOxigraph đã cài đặt, phiên bản Python và kiểm tra thư viện](docs/tv2/cai_dat_pyoxigraph.png)
+
+*Hình 2.1:* Ảnh trình bày đầu ra lệnh thực tế, kèm [log cài đặt](docs/tv2/cai_dat_pyoxigraph.txt). Thông báo `Requirement already satisfied` xác nhận PyOxigraph đã có trong `.venv` từ bước cài trước đó; ảnh ghi lại bước xác nhận cài đặt.
+
 ### 2.2. Biểu diễn và nạp dữ liệu RDF
 
 Hàm `tv2_nap_du_lieu(store=None)` chuyển đủ 15 dòng trong bảng `DATA_TV1.md` thành dữ liệu RDF:
@@ -304,6 +310,35 @@ assert len(store) == 15
 ```
 
 Truy vấn mẫu của TV3 tìm được tên môn `Lý thuyết đồ thị` mà `sv_an` đăng ký; truy vấn `ASK` của TV4 trả về `True`. Phần TV5 tiếp tục dùng kho này để vẽ đồ thị và tìm đường đi.
+
+Kết quả kiểm tra thực tế:
+
+| Nội dung kiểm tra | Kết quả |
+| :--- | :--- |
+| Bộ dữ liệu ban đầu | 15 bộ ba, 12 thực thể, 3 Literal, 6 loại quan hệ |
+| Nạp lại trên cùng kho | Vẫn 15 bộ ba, trả về chính `Store` đầu vào |
+| Kho có dữ liệu từ trước | Giữ nguyên dữ liệu cũ; kho kiểm tra có 15 bộ ba mẫu + 1 bộ ba riêng |
+| Truy vấn `SELECT` của TV3 | Tên môn của `sv_an`: `Lý thuyết đồ thị` |
+| Truy vấn `ASK` của TV4 | `True` |
+| Chạy toàn bộ TV2–TV5 | Hoàn tất; xuất ảnh PNG, HTML và tìm được đường đi 2 bước từ `sv_an` tới tên môn |
+
+![Hình 2.2. Kết quả kiểm tra nạp dữ liệu và truy vấn TV2](docs/tv2/kiem_tra_nap_du_lieu.png)
+
+*Hình 2.2:* Đầu ra kiểm tra tự động có [log đối chiếu](docs/tv2/kiem_tra_nap_du_lieu.txt). Chạy lại từ thư mục gốc dự án bằng:
+
+```bash
+.venv/bin/python - < docs/tv2/kiem_tra_tv2.py
+```
+
+Bộ ba riêng chỉ phục vụ kiểm tra bảo toàn dữ liệu và nằm trong kho trong bộ nhớ của lần kiểm tra; chương trình chính vẫn khởi tạo bộ dữ liệu mẫu gồm 15 bộ ba.
+
+### 2.4. Ghi chú bàn giao cho TV1 và các thành viên
+
+* Hàm đã dùng đúng 15 dòng dữ liệu trong `DATA_TV1.md` của nhánh `tv1`; định danh và namespace `http://ueh.edu.vn/qlmh/` được giữ thống nhất để ghép truy vấn.
+* `DATA_TV1.md` là bảng tham chiếu. Hàm hiện khai báo dữ liệu trong mã Python, nên khi TV1 thay đổi bảng cần cập nhật tương ứng trong `tv2_nap_du_lieu`.
+* Chỉ truyền `NamedNode` cho định danh thực thể; ba tên môn học dùng `Literal`. Vì TV5 vẽ cả Literal nên đồ thị trực quan có 15 đỉnh, trong đó 12 là thực thể và 3 là giá trị tên môn.
+* `Store()` mặc định lưu trong bộ nhớ và không tạo tệp cơ sở dữ liệu. Khi truyền kho đã có dữ liệu, tổng số bộ ba có thể lớn hơn 15; hàm không xóa dữ liệu cũ.
+* Mã nạp dữ liệu TV2 nằm trong commit `7803bba`. Chi tiết bàn giao, lệnh chạy và danh sách ảnh đính kèm nằm ở [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU_BAN_GIAO_TV2.md).
 
 ---
 

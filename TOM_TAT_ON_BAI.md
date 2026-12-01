@@ -37,6 +37,8 @@ Mỗi thành viên sau khi viết xong code của mình hãy tự điền lại 
 * Em dùng `store.extend(...)` để nạp cả lô trong một giao dịch. Store giữ dữ liệu đã có và tự loại bộ ba trùng; gọi lại hàm trên kho mẫu vẫn có 15 bộ ba.
 * Kết quả mong đợi: TV3 tìm được tên môn `Lý thuyết đồ thị` của `sv_an`, TV4 kiểm tra bằng `ASK` trả về `True`, và TV5 tiếp tục vẽ đồ thị, tìm đường đi.
 
+Ghi chú bàn giao và lệnh tái kiểm tra: [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU_BAN_GIAO_TV2.md). Hai ảnh minh chứng nằm trong `docs/tv2/`: `cai_dat_pyoxigraph.png` và `kiem_tra_nap_du_lieu.png`.
+
 ### Mục TV3: Truy vấn SPARQL cơ bản SELECT và WHERE
 
 * Ý 1: ... tự điền sau khi hoàn thành `tv3_truy_van_co_ban` ...
