@@ -7,7 +7,7 @@
 | Thành viên | Vai trò chính | Nhánh Git | Trạng thái |
 | :--- | :--- | :--- | :--- |
 | TV1 | Cơ sở lý thuyết RDF, vẽ sơ đồ và lập bảng dữ liệu 10 đến 15 đỉnh | `tv1` | Chưa hoàn thành |
-| TV2 | Cài đặt `pyoxigraph` và nạp bộ dữ liệu mẫu vào `Store` | `tv2` | Chưa hoàn thành |
+| TV2 | Cài đặt `pyoxigraph` và nạp bộ dữ liệu mẫu vào `Store` | `tv2` | Đã hoàn thành |
 | TV3 | Lý thuyết SPARQL và viết hàm truy vấn cơ bản `SELECT` với `WHERE` | `tv3` | Chưa hoàn thành |
 | TV4 | Viết hàm truy vấn nâng cao `ASK` và đường đi nhiều cạnh | `tv4` | Chưa hoàn thành |
 | TV5 | Khởi tạo khung Git và viết 3 phần mở rộng trực quan, đo tốc độ, đường đi ngắn nhất | `tv5` | Đã dựng khung |
@@ -23,7 +23,225 @@ Gợi ý nội dung cần viết:
 * Giải thích cách đồ thị có hướng được biểu diễn bằng từng bộ ba gồm Chủ ngữ đóng vai trò đỉnh bắt đầu, Vị ngữ là cạnh có hướng thể hiện mối quan hệ và Tân ngữ là đỉnh kết thúc hoặc giá trị chữ số.
 * Đưa sơ đồ đồ thị mẫu gồm 10 đến 15 đỉnh chủ đề Quản lý môn học tại trường đại học và bảng các bộ ba từ file [DATA_TV1.md](DATA_TV1.md) vào phần này.
 
-... Thành viên 1 điền nội dung báo cáo Phần 1 tại đây ...
+
+### 1.1. Tổng quan về Oxigraph
+
+Oxigraph là một hệ quản trị cơ sở dữ liệu đồ thị hỗ trợ mô hình dữ liệu RDF (Resource Description Framework) và ngôn ngữ truy vấn SPARQL. Phần mềm được thiết kế nhằm lưu trữ, quản lý và truy vấn dữ liệu có cấu trúc dạng đồ thị, trong đó thông tin được biểu diễn thông qua các thực thể và mối quan hệ giữa chúng.
+
+Khác với cách tổ chức dữ liệu truyền thống chủ yếu dựa trên các bảng và hàng, mô hình RDF cho phép biểu diễn thông tin thành những bộ ba có liên kết với nhau. Nhờ vậy, dữ liệu có thể thể hiện được các mối quan hệ phức tạp giữa nhiều đối tượng trong cùng một hệ thống.
+
+Trong phạm vi đồ án, nhóm sử dụng thư viện PyOxigraph trên ngôn ngữ Python để làm việc với Oxigraph. PyOxigraph cung cấp các thành phần hỗ trợ tạo, lưu trữ và truy vấn dữ liệu RDF thông qua một kho dữ liệu có tên là Store. Dữ liệu sau khi được nạp vào Store có thể được khai thác bằng ngôn ngữ SPARQL ở các phần tiếp theo của đồ án.
+
+Oxigraph được lựa chọn trong đồ án vì có khả năng lưu trữ dữ liệu theo mô hình RDF, hỗ trợ truy vấn SPARQL và có thể tích hợp vào chương trình Python thông qua PyOxigraph.
+
+### 1.2. Cơ sở lý thuyết về mô hình RDF
+
+#### 1.2.1. Khái niệm RDF
+
+RDF là viết tắt của Resource Description Framework, một mô hình tiêu chuẩn dùng để biểu diễn thông tin dưới dạng đồ thị. RDF cho phép mô tả các đối tượng, thuộc tính và mối quan hệ giữa những đối tượng trong một hệ thống.
+
+Cấu trúc cơ bản của RDF là bộ ba (Triple), bao gồm ba thành phần:
+
+- Chủ ngữ (Subject): Đại diện cho đối tượng bắt đầu của một mối quan hệ.
+- Vị ngữ (Predicate): Đại diện cho thuộc tính hoặc mối quan hệ được thiết lập giữa Chủ ngữ và Tân ngữ.
+- Tân ngữ (Object): Đại diện cho đối tượng kết thúc của mối quan hệ hoặc một giá trị dữ liệu cụ thể.
+
+Một bộ ba RDF có cấu trúc tổng quát:
+
+Subject – Predicate – Object
+
+Ví dụ:
+
+sv_an – dang_ky_hoc – mon_ltdt
+
+Bộ ba trên thể hiện sinh viên Nguyễn Văn An đăng ký học môn Lý thuyết đồ thị.
+
+Trong ví dụ này:
+- Subject: `sv_an`
+- Predicate: `dang_ky_hoc`
+- Object: `mon_ltdt`
+
+Một đồ thị RDF được hình thành từ tập hợp nhiều bộ ba có liên quan với nhau. Các bộ ba có thể sử dụng chung những thực thể, nhờ đó tạo thành một mạng lưới thông tin có liên kết.
+
+#### 1.2.2. Cách biểu diễn đỉnh và cạnh trong RDF
+
+Trong mô hình đồ thị trực quan, các thành phần của RDF được thể hiện như sau:
+
+- Đỉnh (Vertex/Node): Tương ứng với các đối tượng hoặc giá trị xuất hiện ở vị trí Subject và Object.
+- Cạnh có hướng (Directed Edge): Được thể hiện bằng mối quan hệ có tên Predicate, nối từ Subject đến Object.
+- Giá trị Literal: Là các giá trị dữ liệu cụ thể như văn bản, số hoặc ngày tháng, có thể xuất hiện ở vị trí Object.
+
+Ví dụ:
+
+`sv_an` → `dang_ky_hoc` → `mon_ltdt`
+
+Mũi tên có hướng đi từ sinh viên đến môn học, trong đó nhãn `dang_ky_hoc` thể hiện ý nghĩa của mối quan hệ.
+
+Ngoài việc biểu diễn mối quan hệ giữa hai thực thể, RDF còn cho phép mô tả thuộc tính của một thực thể bằng cách sử dụng Literal.
+
+Ví dụ:
+
+`mon_ltdt` → `ten_mon` → `"Lý thuyết đồ thị"`
+
+Trong trường hợp này, `"Lý thuyết đồ thị"` là một giá trị Literal, thể hiện tên môn học chứ không phải một mã định danh thực thể.
+
+Theo cấu trúc RDF, Subject là một IRI hoặc Blank Node; Predicate là một IRI; Object có thể là IRI, Blank Node hoặc Literal. Trong cách biểu diễn trực quan của đồ án, Predicate được thể hiện bằng nhãn trên cạnh có hướng, còn Literal được biểu diễn thành nút giá trị ở cuối cạnh.
+
+Như vậy, việc sử dụng bộ ba RDF cho phép biểu diễn cả mối quan hệ giữa các thực thể và những thuộc tính mô tả từng thực thể trong cùng một đồ thị.
+
+### 1.3. Xây dựng mô hình đồ thị minh họa quản lý môn học
+
+#### 1.3.1. Mô tả bài toán
+
+Để minh họa khả năng biểu diễn dữ liệu bằng mô hình RDF và lưu trữ trong Oxigraph, nhóm lựa chọn bài toán quản lý môn học tại trường đại học.
+
+Bài toán mô phỏng một hệ thống quản lý có các đối tượng chính bao gồm sinh viên, môn học, giảng viên, khoa, học kỳ và phòng học.
+
+Hệ thống thể hiện các mối quan hệ cơ bản như:
+- Sinh viên đăng ký học môn học.
+- Giảng viên phụ trách giảng dạy môn học.
+- Môn học thuộc một khoa.
+- Môn học được mở trong một học kỳ.
+- Môn học được tổ chức tại một phòng học.
+- Tên môn học được lưu dưới dạng giá trị văn bản.
+
+Thông qua mô hình này, nhóm có thể biểu diễn những thông tin liên quan thành các bộ ba RDF, sau đó sử dụng chúng làm dữ liệu đầu vào để nạp vào Store của Oxigraph.
+
+#### 1.3.2. Danh sách các đỉnh trong đồ thị
+
+Mô hình dữ liệu mẫu được xây dựng với 12 thực thể có định danh riêng, thuộc 6 nhóm đối tượng:
+
+| STT | Tên định danh | Ý nghĩa |
+| :---: | :--- | :--- |
+| 1 | `sv_an` | Sinh viên Nguyễn Văn An |
+| 2 | `sv_binh` | Sinh viên Trần Thị Bình |
+| 3 | `sv_chi` | Sinh viên Lê Minh Chi |
+| 4 | `mon_ltdt` | Môn Lý thuyết đồ thị |
+| 5 | `mon_csd_lieu` | Môn Cơ sở dữ liệu |
+| 6 | `mon_python` | Môn Lập trình Python |
+| 7 | `gv_minh` | Giảng viên Trần Minh |
+| 8 | `gv_lan` | Giảng viên Nguyễn Thị Lan |
+| 9 | `khoa_cntt` | Khoa Công nghệ thông tin |
+| 10 | `hk1_2026` | Học kỳ 1 năm 2026 |
+| 11 | `phong_b101` | Phòng học B1.01 |
+| 12 | `phong_b102` | Phòng học B1.02 |
+
+Các định danh được đặt tên không dấu, viết thường và sử dụng dấu gạch dưới để thuận tiện cho việc xây dựng dữ liệu và lập trình.
+
+Ngoài 12 thực thể trên, mô hình còn có 3 giá trị Literal tương ứng với tên của 3 môn học. Khi biểu diễn trên sơ đồ, các giá trị này được thể hiện như những nút giá trị ở cuối cạnh `ten_mon`.
+
+#### 1.3.3. Bảng các bộ ba dữ liệu RDF
+
+Dựa trên các thực thể và mối quan hệ đã xác định, nhóm xây dựng 15 bộ ba dữ liệu mẫu như sau:
+
+| STT | Subject | Predicate | Object |
+| :---: | :--- | :--- | :--- |
+| 1 | `sv_an` | `dang_ky_hoc` | `mon_ltdt` |
+| 2 | `mon_ltdt` | `ten_mon` | `"Lý thuyết đồ thị"` |
+| 3 | `gv_minh` | `giang_day` | `mon_ltdt` |
+| 4 | `sv_binh` | `dang_ky_hoc` | `mon_ltdt` |
+| 5 | `sv_chi` | `dang_ky_hoc` | `mon_csd_lieu` |
+| 6 | `mon_csd_lieu` | `ten_mon` | `"Cơ sở dữ liệu"` |
+| 7 | `mon_python` | `ten_mon` | `"Lập trình Python"` |
+| 8 | `gv_lan` | `giang_day` | `mon_csd_lieu` |
+| 9 | `gv_minh` | `giang_day` | `mon_python` |
+| 10 | `mon_ltdt` | `thuoc_khoa` | `khoa_cntt` |
+| 11 | `mon_csd_lieu` | `thuoc_khoa` | `khoa_cntt` |
+| 12 | `mon_python` | `thuoc_khoa` | `khoa_cntt` |
+| 13 | `mon_ltdt` | `mo_trong_hoc_ky` | `hk1_2026` |
+| 14 | `mon_ltdt` | `hoc_tai_phong` | `phong_b101` |
+| 15 | `mon_csd_lieu` | `hoc_tai_phong` | `phong_b102` |
+
+Các bộ ba trên thể hiện sáu loại mối quan hệ chính:
+
+- `dang_ky_hoc`: Quan hệ đăng ký học giữa sinh viên và môn học.
+- `ten_mon`: Thuộc tính thể hiện tên môn học bằng giá trị Literal.
+- `giang_day`: Quan hệ giữa giảng viên và môn học được phụ trách.
+- `thuoc_khoa`: Quan hệ giữa môn học và khoa quản lý.
+- `mo_trong_hoc_ky`: Quan hệ giữa môn học và học kỳ được mở.
+- `hoc_tai_phong`: Quan hệ giữa môn học và phòng học được sử dụng.
+
+Các bộ ba có thể liên kết với nhau thông qua những thực thể xuất hiện ở nhiều vị trí khác nhau. Ví dụ, thực thể `mon_ltdt` vừa xuất hiện trong bộ ba mô tả sinh viên đăng ký học, vừa xuất hiện trong bộ ba mô tả giảng viên giảng dạy, khoa quản lý và học kỳ tổ chức.
+
+Điều này giúp tạo thành một đồ thị dữ liệu có nhiều mối liên kết thay vì những thông tin riêng lẻ, đồng thời tạo điều kiện cho việc truy vấn dữ liệu ở các phần tiếp theo của đồ án.
+
+#### 1.3.4. Sơ đồ đồ thị có hướng minh họa
+
+Từ danh sách thực thể và 15 bộ ba dữ liệu đã xây dựng, nhóm biểu diễn mô hình quản lý môn học dưới dạng đồ thị có hướng như sau:
+
+```mermaid
+flowchart LR
+    subgraph SV["SINH VIÊN"]
+        sv_an["sv_an - Nguyễn Văn An"]
+        sv_binh["sv_binh - Trần Thị Bình"]
+        sv_chi["sv_chi - Lê Minh Chi"]
+    end
+
+    subgraph MH["MÔN HỌC"]
+        mon_ltdt["mon_ltdt - Lý thuyết đồ thị"]
+        mon_csd["mon_csd_lieu - Cơ sở dữ liệu"]
+        mon_python["mon_python - Lập trình Python"]
+    end
+
+    subgraph GV["GIẢNG VIÊN"]
+        gv_minh["gv_minh - Trần Minh"]
+        gv_lan["gv_lan - Nguyễn Thị Lan"]
+    end
+
+    khoa_cntt["Khoa CNTT"]
+    hk1_2026["Học kỳ 1 năm 2026"]
+    phong_b101["Phòng B1.01"]
+    phong_b102["Phòng B1.02"]
+
+    ten_ltdt["Literal: Lý thuyết đồ thị"]
+    ten_csd["Literal: Cơ sở dữ liệu"]
+    ten_python["Literal: Lập trình Python"]
+
+    sv_an -->|dang_ky_hoc| mon_ltdt
+    mon_ltdt -->|ten_mon| ten_ltdt
+    gv_minh -->|giang_day| mon_ltdt
+
+    sv_binh -->|dang_ky_hoc| mon_ltdt
+    sv_chi -->|dang_ky_hoc| mon_csd
+
+    mon_csd -->|ten_mon| ten_csd
+    mon_python -->|ten_mon| ten_python
+
+    gv_lan -->|giang_day| mon_csd
+    gv_minh -->|giang_day| mon_python
+
+    mon_ltdt -->|thuoc_khoa| khoa_cntt
+    mon_csd -->|thuoc_khoa| khoa_cntt
+    mon_python -->|thuoc_khoa| khoa_cntt
+
+    mon_ltdt -->|mo_trong_hoc_ky| hk1_2026
+
+    mon_ltdt -->|hoc_tai_phong| phong_b101
+    mon_csd -->|hoc_tai_phong| phong_b102
+```
+
+**Hình 1.** Sơ đồ đồ thị RDF minh họa hệ thống quản lý môn học tại trường đại học.
+
+Sơ đồ thể hiện hướng liên kết từ Subject đến Object, trong đó Predicate được ghi trên từng cạnh để mô tả ý nghĩa của mối quan hệ. Ba nút Literal thể hiện giá trị tên môn học, còn các đỉnh thực thể thể hiện những đối tượng được quản lý trong hệ thống.
+
+#### 1.3.5. Nhận xét về mô hình dữ liệu
+
+Mô hình minh họa gồm 12 thực thể có định danh, 3 giá trị Literal và 15 bộ ba dữ liệu RDF. Các bộ ba được tổ chức thành một đồ thị có hướng, thể hiện mối quan hệ giữa sinh viên, môn học, giảng viên, khoa, học kỳ và phòng học.
+
+Thông qua mô hình này, có thể nhận thấy RDF cho phép biểu diễn thông tin một cách linh hoạt bằng các bộ ba, trong đó một thực thể có thể tham gia nhiều mối quan hệ khác nhau. Điều này giúp việc mở rộng dữ liệu và khai thác thông tin trở nên thuận tiện.
+
+Bộ dữ liệu trên là dữ liệu giả lập phục vụ mục đích minh họa trong đồ án, không phải dữ liệu đăng ký học thực tế của trường đại học.
+
+Trong bước triển khai tiếp theo, Thành viên 2 sẽ sử dụng danh sách thực thể và bảng bộ ba này để xây dựng các đối tượng RDF bằng PyOxigraph và nạp dữ liệu vào Store. Đây là cơ sở để Thành viên 3 và Thành viên 4 thực hiện các thao tác truy vấn dữ liệu bằng SPARQL.
+
+### Tài liệu tham khảo cho Phần 1
+
+[1] W3C, RDF 1.1 Concepts and Abstract Syntax. https://www.w3.org/TR/rdf11-concepts/
+
+[2] Oxigraph, PyOxigraph Documentation. https://oxigraph.org/pyoxigraph/stable/index.html
+
+[3] Oxigraph, RDF Store Documentation. https://pyoxigraph.readthedocs.io/en/stable/store.html
+
 
 ---
 
@@ -31,12 +249,96 @@ Gợi ý nội dung cần viết:
 
 Phụ trách: Thành viên 2.
 
-Gợi ý nội dung cần viết:
-* Trình bày các bước cài đặt Python, tạo môi trường ảo `.venv` và cài đặt thư viện `pyoxigraph`.
-* Giải thích ý nghĩa các thành phần đã sử dụng trong hàm `tv2_nap_du_lieu` gồm `Store`, `NamedNode`, `Literal`, `Quad` và lệnh `store.add`.
-* Chụp ảnh màn hình kết quả chạy thử chứng minh toàn bộ bộ ba của TV1 đã nạp thành công vào kho dữ liệu.
+### 2.1. Cài đặt môi trường
 
-... Thành viên 2 điền nội dung báo cáo Phần 2 tại đây ...
+Trên macOS, mở Terminal trong thư mục dự án và chạy:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
+```
+
+File `requirements.txt` cài `pyoxigraph` để làm việc với RDF, cùng `networkx`, `matplotlib` và `pyvis` cho các phần mở rộng của TV5. Môi trường `.venv` được Git bỏ qua. Có thể chạy trực tiếp bằng `.venv/bin/python main.py` khi chưa kích hoạt môi trường.
+
+Môi trường đã kiểm tra ngày 01/12/2026: macOS, Python **3.14.5**, PyOxigraph **0.5.13**, nhánh Git `tv2`. Lệnh `python -m pip check` trả về `No broken requirements found.`
+
+![Hình 2.1. Xác nhận PyOxigraph đã cài đặt, phiên bản Python và kiểm tra thư viện](docs/tv2/cai_dat_pyoxigraph.png)
+
+*Hình 2.1:* Ảnh trình bày đầu ra lệnh thực tế, kèm [log cài đặt](docs/tv2/cai_dat_pyoxigraph.txt). Thông báo `Requirement already satisfied` xác nhận PyOxigraph đã có trong `.venv` từ bước cài trước đó; ảnh ghi lại bước xác nhận cài đặt.
+
+### 2.2. Biểu diễn và nạp dữ liệu RDF
+
+Hàm `tv2_nap_du_lieu(store=None)` chuyển đủ 15 dòng trong bảng `DATA_TV1.md` thành dữ liệu RDF:
+
+* `Store`: kho dữ liệu RDF. Khi không truyền đối số hoặc truyền `None`, hàm tạo một kho mới trong bộ nhớ. Khi nhận một kho có sẵn, hàm nạp vào và trả lại chính kho đó.
+* `NamedNode`: định danh thực thể hoặc quan hệ bằng IRI. Ví dụ `sv_an` được chuyển thành `http://ueh.edu.vn/qlmh/sv_an` nhờ tiền tố `BASE_URI`.
+* `Literal`: giá trị văn bản, dùng cho ba tên môn học tiếng Việt, chẳng hạn `Literal("Lý thuyết đồ thị")`.
+* `Quad`: biểu diễn chủ ngữ, vị ngữ, tân ngữ và đồ thị. Khi không truyền thành phần đồ thị, bộ ba nằm trong đồ thị mặc định để TV3 và TV4 truy vấn trực tiếp.
+* `store.add(Quad(...))` thêm một bộ ba. Trong phần cài đặt hoàn chỉnh, `store.extend(...)` nạp cả 15 bộ ba trong một giao dịch. Store tự loại bộ ba trùng nhau và giữ lại dữ liệu đã có.
+
+Ví dụ một bộ ba liên kết hai thực thể:
+
+```python
+Quad(
+    NamedNode(BASE_URI + "sv_an"),
+    NamedNode(BASE_URI + "dang_ky_hoc"),
+    NamedNode(BASE_URI + "mon_ltdt"),
+)
+```
+
+Dữ liệu gồm 12 thực thể, 6 loại quan hệ và 3 giá trị Literal. Hàm trả về `store` để các phần truy vấn, vẽ đồ thị và tìm đường đi tiếp tục sử dụng. Dữ liệu trong `Store()` chỉ tồn tại trong phiên chạy; nếu cần lưu lâu dài có thể truyền một `Store` được mở bằng đường dẫn.
+
+### 2.3. Kiểm tra kết quả
+
+Chạy toàn bộ chương trình bằng `.venv/bin/python main.py`. Phần TV2 trên kho mới phải in:
+
+```text
+Đã nạp xong dữ liệu. Tổng số bộ ba hiện có trong Store: 15
+```
+
+Kiểm tra nạp lại mà không tạo dữ liệu trùng:
+
+```python
+from main import tv2_nap_du_lieu
+
+store = tv2_nap_du_lieu()
+assert len(store) == 15
+assert tv2_nap_du_lieu(store) is store
+assert len(store) == 15
+```
+
+Truy vấn mẫu của TV3 tìm được tên môn `Lý thuyết đồ thị` mà `sv_an` đăng ký; truy vấn `ASK` của TV4 trả về `True`. Phần TV5 tiếp tục dùng kho này để vẽ đồ thị và tìm đường đi.
+
+Kết quả kiểm tra thực tế:
+
+| Nội dung kiểm tra | Kết quả |
+| :--- | :--- |
+| Bộ dữ liệu ban đầu | 15 bộ ba, 12 thực thể, 3 Literal, 6 loại quan hệ |
+| Nạp lại trên cùng kho | Vẫn 15 bộ ba, trả về chính `Store` đầu vào |
+| Kho có dữ liệu từ trước | Giữ nguyên dữ liệu cũ; kho kiểm tra có 15 bộ ba mẫu + 1 bộ ba riêng |
+| Truy vấn `SELECT` của TV3 | Tên môn của `sv_an`: `Lý thuyết đồ thị` |
+| Truy vấn `ASK` của TV4 | `True` |
+| Chạy toàn bộ TV2–TV5 | Hoàn tất; xuất ảnh PNG, HTML và tìm được đường đi 2 bước từ `sv_an` tới tên môn |
+
+![Hình 2.2. Kết quả kiểm tra nạp dữ liệu và truy vấn TV2](docs/tv2/kiem_tra_nap_du_lieu.png)
+
+*Hình 2.2:* Đầu ra kiểm tra tự động có [log đối chiếu](docs/tv2/kiem_tra_nap_du_lieu.txt). Chạy lại từ thư mục gốc dự án bằng:
+
+```bash
+.venv/bin/python - < docs/tv2/kiem_tra_tv2.py
+```
+
+Bộ ba riêng chỉ phục vụ kiểm tra bảo toàn dữ liệu và nằm trong kho trong bộ nhớ của lần kiểm tra; chương trình chính vẫn khởi tạo bộ dữ liệu mẫu gồm 15 bộ ba.
+
+### 2.4. Ghi chú bàn giao cho TV1 và các thành viên
+
+* Hàm đã dùng đúng 15 dòng dữ liệu trong `DATA_TV1.md` của nhánh `tv1`; định danh và namespace `http://ueh.edu.vn/qlmh/` được giữ thống nhất để ghép truy vấn.
+* `DATA_TV1.md` là bảng tham chiếu. Hàm hiện khai báo dữ liệu trong mã Python, nên khi TV1 thay đổi bảng cần cập nhật tương ứng trong `tv2_nap_du_lieu`.
+* Chỉ truyền `NamedNode` cho định danh thực thể; ba tên môn học dùng `Literal`. Vì TV5 vẽ cả Literal nên đồ thị trực quan có 15 đỉnh, trong đó 12 là thực thể và 3 là giá trị tên môn.
+* `Store()` mặc định lưu trong bộ nhớ và không tạo tệp cơ sở dữ liệu. Khi truyền kho đã có dữ liệu, tổng số bộ ba có thể lớn hơn 15; hàm không xóa dữ liệu cũ.
+* Mã nạp dữ liệu TV2 nằm trong commit `7803bba`. Chi tiết bàn giao, lệnh chạy và danh sách ảnh đính kèm nằm ở [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU_BAN_GIAO_TV2.md).
 
 ---
 

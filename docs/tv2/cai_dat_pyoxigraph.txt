@@ -1,0 +1,13 @@
+Thời gian: 01/12/2026 15:25:43 (UTC+07)
+Thư mục: /Users/macbook/Documents/oxigraph-project
+Nhánh: tv2
+
+$ .venv/bin/python -m pip --disable-pip-version-check --no-cache-dir install --no-index pyoxigraph
+Requirement already satisfied: pyoxigraph in ./.venv/lib/python3.14/site-packages (0.5.13)
+
+$ .venv/bin/python -c 'import platform, pyoxigraph; print("Python:", platform.python_version()); print("PyOxigraph:", pyoxigraph.__version__)'
+Python: 3.14.5
+PyOxigraph: 0.5.13
+
+$ .venv/bin/python -m pip --disable-pip-version-check --no-cache-dir check
+No broken requirements found.
