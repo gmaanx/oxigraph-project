@@ -204,7 +204,9 @@ def tv5_mo_rong_1_ve_do_thi(store):
         nhan = du_lieu.get("label", "")
         mang_html.add_edge(dinh_dau, dinh_cuoi, label=nhan, title=nhan)
     ten_file_html = "do_thi_mon_hoc.html"
-    mang_html.write_html(ten_file_html)
+    html_content = mang_html.generate_html()
+    with open(ten_file_html, "w", encoding="utf-8") as f:
+        f.write(html_content)
 
     print(f"Đã vẽ xong {do_thi.number_of_nodes()} đỉnh và {do_thi.number_of_edges()} cạnh.")
     print(f"Đã lưu ảnh đồ thị tại file: {ten_file_anh}")
