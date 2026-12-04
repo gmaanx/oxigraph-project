@@ -7,6 +7,11 @@ Bộ khung mã nguồn Python và tài liệu nhóm cho đồ án môn Lý thuy�
 ```text
 oxigraph/
 ├── main.py              # File code chính chia sẵn hàm từ TV2 đến TV5
+├── giao_dien_tv5.py     # Máy chủ web cục bộ của giao diện TV5
+├── giao_dien/           # Trang web giao diện: index.html, style.css, app.js
+├── README_GIAO_DIEN.md  # Hướng dẫn chạy và sử dụng giao diện
+├── GHI_CHU_BAN_GIAO_TV5.md  # Ghi chú bàn giao của TV5
+├── docs/                # Ảnh, log và script kiểm tra của từng thành viên
 ├── DATA_TV1.md          # Bảng dữ liệu mẫu 10 đến 15 đỉnh của TV1
 ├── BAO_CAO_CHUNG.md     # Khung báo cáo chia sẵn từ Phần 1 đến Phần 5
 ├── TOM_TAT_ON_BAI.md    # Tóm tắt ngắn gọn luồng chạy để ôn thi vấn đáp
@@ -25,7 +30,7 @@ Tất cả thành viên cùng làm việc theo luồng truyền dữ liệu tu�
 | **TV2** | `tv2` | Hàm `tv2_nap_du_lieu` trong `main.py`, Phần 2 báo cáo và tóm tắt TV2 | Giai đoạn 2 |
 | **TV3** | `tv3` | Hàm `tv3_truy_van_co_ban` trong `main.py`, Phần 3 báo cáo và tóm tắt TV3 | Giai đoạn 3 |
 | **TV4** | `tv4` | Hàm `tv4_truy_van_nang_cao` trong `main.py`, Phần 4 báo cáo và tóm tắt TV4 | Giai đoạn 3 |
-| **TV5** | `tv5` | Khung dự án ban đầu, 3 hàm `tv5_mo_rong_*` trong `main.py`, Phần 5 báo cáo | Khởi tạo và tổng hợp |
+| **TV5** | `tv5` | Khung dự án ban đầu, 3 hàm `tv5_mo_rong_*` trong `main.py`, giao diện web (`giao_dien_tv5.py`, `giao_dien/`), Phần 5 báo cáo | Khởi tạo và tổng hợp |
 
 Lưu ý quan trọng khi sửa code:
 1. Chỉ sửa đúng vùng code và mục tài liệu được giao cho mình, không sửa nhầm sang hàm của bạn khác.
