@@ -50,35 +50,3 @@ Hình dùng cho slide (đều trong `docs/tv4/`):
 
 > **Truy vấn nâng cao (TV4).** Lệnh `ASK` trả lời đúng/sai việc hai đỉnh có đường đi hay không, ví dụ `sv_an` tới `khoa_cntt` là `True`, còn `khoa_cntt` về `sv_an` là `False` vì cạnh có hướng. Để lấy ra các đỉnh trên đường đi, ta dùng `SELECT` với nhiều mẫu bộ ba nối nhau qua một biến trung gian: `sv_an → mon_ltdt → khoa_cntt`. Property Path (`/`, `+`) kiểm tra được đường đi nhưng không trả về đỉnh trung gian.
 
-## 5. Hướng dẫn Git (chưa push, do không có quyền vào kho)
-
-```bash
-git fetch origin
-git switch -c tv4 origin/tv3      # nếu nhánh tv3 chưa có thì tách từ nhánh code mới nhất của nhóm
-# chép vào đúng các file dưới đây, rồi:
-git add main.py BAO_CAO_CHUNG.md TOM_TAT_ON_BAI.md GHI_CHU_BAN_GIAO_TV4.md docs/tv4
-git commit -m "TV4: bổ sung ASK kiểm tra đường đi, SELECT đường đi nhiều đỉnh, báo cáo và hình minh họa"
-git push -u origin tv4
-```
-
-Chỉ commit file thuộc TV4. Nếu gộp vào nhánh khác bị xung đột `main.py`, chỉ cần giữ phần thêm mới: hằng `PREFIX_QLMH`, hai hàm `tv4_chay_*` và thân hàm `tv4_truy_van_nang_cao`.
-
-## 6. Hỏi đáp chuẩn bị bảo vệ
-
-**Tại sao dùng ASK? ASK trả về gì?** Khi chỉ cần biết "có hay không" thì `ASK` gọn hơn `SELECT`. Nó chỉ trả về `True` hoặc `False`, không trả về dòng dữ liệu nào.
-
-**Làm sao biết hai đỉnh có đường đi?** Viết các mẫu bộ ba nối tiếp nhau trong `ASK`; nếu Store tìm được dữ liệu khớp hết các mẫu thì kết quả là `True`. Ví dụ `sv_an dang_ky_hoc ?mon . ?mon thuoc_khoa khoa_cntt`. Với độ dài bất kỳ thì dùng Property Path dấu `+`.
-
-**Vì sao phải kết hợp nhiều mẫu bộ ba trong SELECT?** Mỗi mẫu chỉ mô tả một cạnh. Đường đi nhiều cạnh cần nhiều mẫu, và chúng được nối thành chuỗi nhờ biến dùng chung (tân ngữ mẫu 1 là chủ ngữ mẫu 2).
-
-**Đỉnh trung gian có vai trò gì?** Là điểm nối giữa hai cạnh. Không có nó (`mon_ltdt`) thì `sv_an` và `khoa_cntt` không liên hệ được vì không có cạnh trực tiếp.
-
-**Truy vấn nhiều cạnh khác một cạnh thế nào?** Một cạnh chỉ đọc thông tin liền kề; nhiều cạnh suy ra thông tin gián tiếp, như sinh viên thuộc khoa nào, nhờ nối các cạnh qua đỉnh trung gian.
-
-**Giới hạn của SPARQL khi lấy toàn bộ đường đi?** Property Path (`+`, `*`) chỉ cho biết đỉnh nào đến được, không trả về các đỉnh trung gian. Muốn lấy đỉnh trung gian bằng `SELECT` thì phải biết trước số cạnh và viết từng mẫu. Tìm đường đi ngắn nhất độ dài tùy ý nên dùng `networkx` như TV5.
-
-**`(!qlmh:khong_ton_tai)+` nghĩa là gì?** Đi một hay nhiều bước theo bất kỳ quan hệ nào, trừ quan hệ `khong_ton_tai` (không có trong dữ liệu). Đây là cách viết "mọi quan hệ" mà không cần liệt kê 6 tên quan hệ.
-
-**Literal khác thực thể thế nào?** Thực thể (`mon_ltdt`) có định danh URI và có thể có cạnh đi ra; Literal (`"Lý thuyết đồ thị"`) chỉ là giá trị văn bản ở cuối đường, không có cạnh đi ra. `isLiteral(?ten)` dùng để chọn đích là Literal.
-
-**Vì sao `khoa_cntt` → `sv_an` là `False` dù có đường `sv_an` → `khoa_cntt`?** Đồ thị RDF có hướng, truy vấn đi theo chiều Chủ ngữ → Tân ngữ.
