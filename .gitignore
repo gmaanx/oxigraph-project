@@ -26,3 +26,8 @@ Desktop.ini
 do_thi_mon_hoc.png
 do_thi_mon_hoc.html
 lib/
+# Thư mục ảnh và HTML do nút "Xuất đồ thị" của giao diện web tạo ra
+xuat_do_thi/
+
+# Vẫn lưu ảnh đồ thị làm minh chứng báo cáo TV5 trong docs/tv5
+!docs/tv5/do_thi_mon_hoc.png

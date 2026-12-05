@@ -51,9 +51,12 @@ Ghi chú bàn giao và lệnh tái kiểm tra: [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU
 * Ý 2: ...
 * Ý 3: ...
 
-### Mục TV5: Dựng khung Git và 3 phần mở rộng
+### Mục TV5: Dựng khung Git, 3 phần mở rộng và giao diện web
 
 * Mở đầu dự án: Em dựng sẵn cấu trúc file `main.py` theo từng hàm nối tiếp nhau và hướng dẫn Git trong `README.md` để 4 bạn còn lại code mà không đè lên nhau.
-* Mở rộng 1: Hàm `tv5_mo_rong_1_ve_do_thi` quét từng bộ ba trong `Store` đưa sang `nx.DiGraph` rồi vẽ ra file ảnh `do_thi_mon_hoc.png` và trang web kéo thả `do_thi_mon_hoc.html`.
-* Mở rộng 2: Hàm `tv5_mo_rong_2_do_toc_do` tự sinh 5000 bộ ba giả lập vào một `Store` riêng và dùng `time.perf_counter` bấm giờ nạp cùng giờ truy vấn SPARQL tính bằng mili giây.
-* Mở rộng 3: Hàm `tv5_mo_rong_3_duong_di_ngan_nhat` lấy các cạnh từ Oxigraph sang `nx.DiGraph` rồi gọi `nx.shortest_path` để in ra đường đi ít bước nhất giữa hai đỉnh.
+* Mở rộng 1: Hàm `tv5_mo_rong_1_ve_do_thi` quét từng bộ ba trong `Store` đưa sang `nx.DiGraph`, chia đỉnh theo nhóm màu (sinh viên, giảng viên, môn học, khoa, học kỳ, phòng học, Literal) rồi bố trí theo cột để ít cạnh cắt nhau và vẽ ra ảnh `do_thi_mon_hoc.png` cùng trang kéo thả `do_thi_mon_hoc.html`.
+* Mở rộng 2: Hàm `tv5_mo_rong_2_do_toc_do` tự sinh 5000 bộ ba giả lập vào một `Store` riêng và dùng `time.perf_counter` bấm giờ nạp bằng `add` so với `extend`, cùng giờ truy vấn SPARQL lần đầu và trung bình 10 lần, tính bằng mili giây.
+* Mở rộng 3: Hàm `tv5_mo_rong_3_duong_di_ngan_nhat` lấy các cạnh từ Oxigraph sang `nx.DiGraph` rồi gọi `nx.shortest_path` để in ra đường đi ít bước nhất giữa hai đỉnh; có chế độ vô hướng để đi ngược chiều cạnh khi đồ thị có hướng không có đường.
+* Giao diện web: chạy `python giao_dien_tv5.py` để xem đồ thị kéo thả, tô sáng đường đi, đo hiệu năng và chạy truy vấn SPARQL trên cùng `Store`. Giao diện chỉ dùng thư viện chuẩn của Python nên không cần cài thêm gì.
+
+Hướng dẫn dùng giao diện: [README_GIAO_DIEN.md](README_GIAO_DIEN.md). Ghi chú bàn giao: [GHI_CHU_BAN_GIAO_TV5.md](GHI_CHU_BAN_GIAO_TV5.md). Ảnh minh chứng nằm trong `docs/tv5/`.

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oxigraph · Quản lý môn học</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3a5f'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%23fff'/%3E%3Cpath d='M9 10L23 10M9 10L16 23M23 10L16 23' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <div class="thuong-hieu">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#ffffff" fill-opacity="0.14"/>
+        <path d="M9 10L23 10M9 10L16 23M23 10L16 23" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="9" cy="10" r="3" fill="#fff"/><circle cx="23" cy="10" r="3" fill="#fff"/><circle cx="16" cy="23" r="3" fill="#fff"/>
+      </svg>
+      <div>
+        <h1>Oxigraph · Quản lý môn học</h1>
+        <p>Đồ án Lý thuyết đồ thị · Giao diện trực quan hóa của TV5</p>
+      </div>
+    </div>
+    <div class="trang-thai" id="trang-thai" role="status">
+      <span class="cham"></span><span id="chu-trang-thai">Đang kết nối...</span>
+    </div>
+  </header>
+
+  <main class="bo-cuc">
+    <!-- Khung đồ thị -->
+    <section class="the khung-do-thi" aria-label="Đồ thị tri thức">
+      <div class="thanh-cong-cu">
+        <div class="nhom-nut" role="group" aria-label="Kiểu bố trí">
+          <button type="button" id="bo-tri-phan-tang" class="dang-chon">Phân tầng</button>
+          <button type="button" id="bo-tri-luc-day">Lực đẩy</button>
+        </div>
+        <div class="o-tim">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="o-tim-dinh" placeholder="Tìm đỉnh..." aria-label="Tìm đỉnh">
+        </div>
+        <span class="co-gian"></span>
+        <button type="button" class="nut-icon" id="nut-phong-to" title="Phóng to" aria-label="Phóng to">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" class="nut-icon" id="nut-thu-nho" title="Thu nhỏ" aria-label="Thu nhỏ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <button type="button" class="nut-icon" id="nut-vua-khung" title="Vừa khung nhìn" aria-label="Vừa khung nhìn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 011-1h4M20 9V5a1 1 0 00-1-1h-4M4 15v4a1 1 0 001 1h4M20 15v4a1 1 0 01-1 1h-4"/></svg>
+        </button>
+      </div>
+
+      <div class="vung-ve" id="vung-ve">
+        <svg id="svg" role="img" aria-label="Đồ thị có hướng các bộ ba RDF">
+          <defs>
+            <marker id="mui-ten" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa5b1"/></marker>
+            <marker id="mui-ten-nhan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4463c"/></marker>
+            <marker id="mui-ten-chinh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f3a5f"/></marker>
+          </defs>
+          <g id="goc"><g id="lop-canh"></g><g id="lop-dinh"></g></g>
+        </svg>
+        <div class="chu-giai" id="chu-giai" aria-label="Chú giải nhóm đỉnh"></div>
+        <div class="goi-y">Kéo thả đỉnh · Cuộn để phóng to · Bấm vào đỉnh để xem chi tiết</div>
+      </div>
+
+      <div class="thong-ke" id="thong-ke"></div>
+    </section>
+
+    <!-- Bảng điều khiển bên phải -->
+    <aside class="the bang-ben">
+      <nav class="tab" role="tablist">
+        <button type="button" role="tab" data-tab="kham-pha" class="dang-chon">Khám phá</button>
+        <button type="button" role="tab" data-tab="duong-di">Đường đi</button>
+        <button type="button" role="tab" data-tab="hieu-nang">Hiệu năng</button>
+        <button type="button" role="tab" data-tab="sparql">SPARQL</button>
+        <button type="button" role="tab" data-tab="bo-ba">Bộ ba</button>
+      </nav>
+
+      <div class="noi-dung-tab">
+        <!-- Khám phá -->
+        <section class="tab-pane dang-chon" id="tab-kham-pha">
+          <h2>Chi tiết đỉnh</h2>
+          <p class="mo-ta">Chọn một đỉnh trên đồ thị để xem các cạnh đi vào và đi ra.</p>
+          <div id="chi-tiet-dinh"><div class="trong lon">Chưa chọn đỉnh nào.</div></div>
+
+          <div class="the-con">
+            <h3>Xuất đồ thị</h3>
+            <p class="ghi-chu-nho" style="margin-top:0">Vẽ lại đồ thị từ dữ liệu Oxigraph hiện tại bằng hàm <span class="ma">tv5_mo_rong_1_ve_do_thi</span>.</p>
+            <button type="button" class="nut phu rong" id="nut-xuat">Tạo ảnh PNG và HTML tương tác</button>
+            <div id="ket-qua-xuat"></div>
+          </div>
+        </section>
+
+        <!-- Đường đi ngắn nhất -->
+        <section class="tab-pane" id="tab-duong-di">
+          <h2>Đường đi ngắn nhất</h2>
+          <p class="mo-ta">Tìm đường đi ít cạnh nhất giữa hai đỉnh bằng thuật toán của NetworkX.</p>
+          <div class="truong"><label for="chon-tu">Đỉnh bắt đầu</label><select id="chon-tu"></select></div>
+          <div class="truong"><label for="chon-den">Đỉnh kết thúc</label><select id="chon-den"></select></div>
+          <label class="kiem"><input type="checkbox" id="vo-huong"> Bỏ qua chiều của cạnh (coi đồ thị là vô hướng)</label>
+          <div class="hang">
+            <button type="button" class="nut" id="nut-tim-duong">Tìm đường đi</button>
+            <button type="button" class="nut phu khong-gian" id="nut-xoa-duong">Xóa tô sáng</button>
+          </div>
+          <div id="ket-qua-duong-di"></div>
+        </section>
+
+        <!-- Hiệu năng -->
+        <section class="tab-pane" id="tab-hieu-nang">
+          <h2>Đo tốc độ nạp và truy vấn</h2>
+          <p class="mo-ta">Tạo Store riêng với các bộ ba giả lập, đo thời gian nạp và chạy một truy vấn SPARQL. Dữ liệu thật không bị thay đổi.</p>
+          <div class="truong">
+            <label for="so-bo-ba">Số bộ ba giả lập (100 đến 200000)</label>
+            <input type="number" id="so-bo-ba" value="5000" min="100" max="200000" step="100">
+            <div class="chip-nhanh" id="chip-so-bo-ba">
+              <button type="button" data-so="1000">1.000</button>
+              <button type="button" data-so="5000">5.000</button>
+              <button type="button" data-so="20000">20.000</button>
+              <button type="button" data-so="100000">100.000</button>
+            </div>
+          </div>
+          <button type="button" class="nut rong" id="nut-do">Chạy đo tốc độ</button>
+          <div id="ket-qua-do"></div>
+        </section>
+
+        <!-- SPARQL -->
+        <section class="tab-pane" id="tab-sparql">
+          <h2>Truy vấn SPARQL</h2>
+          <p class="mo-ta">Chạy trực tiếp truy vấn đọc (SELECT, ASK, CONSTRUCT) trên Store. Có thể bỏ khai báo <span class="ma">PREFIX qlmh</span>.</p>
+          <div class="truong"><label for="mau-truy-van">Truy vấn mẫu</label><select id="mau-truy-van"></select></div>
+          <div class="truong"><label for="van-ban-truy-van">Câu truy vấn</label><textarea id="van-ban-truy-van" spellcheck="false"></textarea></div>
+          <button type="button" class="nut rong" id="nut-chay-sparql">Chạy truy vấn (Ctrl + Enter)</button>
+          <div id="ket-qua-sparql"></div>
+        </section>
+
+        <!-- Bộ ba -->
+        <section class="tab-pane" id="tab-bo-ba">
+          <h2>Danh sách bộ ba</h2>
+          <p class="mo-ta">Toàn bộ bộ ba (chủ ngữ, vị ngữ, tân ngữ) đang có trong Store.</p>
+          <div class="truong"><input type="text" id="loc-bo-ba" placeholder="Lọc theo từ khóa..." aria-label="Lọc bộ ba"></div>
+          <div class="cuon-ngang"><table><thead><tr><th>#</th><th>Chủ ngữ</th><th>Vị ngữ</th><th>Tân ngữ</th></tr></thead><tbody id="bang-bo-ba"></tbody></table></div>
+          <p class="ghi-chu-nho" id="dem-bo-ba"></p>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
