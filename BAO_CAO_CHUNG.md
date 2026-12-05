@@ -6,9 +6,9 @@
 
 | Thành viên | Vai trò chính | Nhánh Git | Trạng thái |
 | :--- | :--- | :--- | :--- |
-| TV1 | Cơ sở lý thuyết RDF, vẽ sơ đồ và lập bảng dữ liệu 10 đến 15 đỉnh | `tv1` | Chưa hoàn thành |
+| TV1 | Cơ sở lý thuyết RDF, vẽ sơ đồ và lập bảng dữ liệu 10 đến 15 đỉnh | `tv1` | Đã hoàn thành |
 | TV2 | Cài đặt `pyoxigraph` và nạp bộ dữ liệu mẫu vào `Store` | `tv2` | Đã hoàn thành |
-| TV3 | Lý thuyết SPARQL và viết hàm truy vấn cơ bản `SELECT` với `WHERE` | `tv3` | Chưa hoàn thành |
+| TV3 | Lý thuyết SPARQL và viết hàm truy vấn cơ bản `SELECT` với `WHERE` | `tv3` | Đã hoàn thành |
 | TV4 | Viết hàm truy vấn nâng cao `ASK` và đường đi nhiều cạnh | `tv4` | Chưa hoàn thành |
 | TV5 | Khởi tạo khung Git, viết 3 phần mở rộng trực quan, đo tốc độ, đường đi ngắn nhất và giao diện web | `tv5` | Đã hoàn thành |
 
@@ -17,12 +17,6 @@
 ## Phần 1: Cơ sở lý thuyết mô hình RDF và bộ dữ liệu mẫu
 
 Phụ trách: Thành viên 1.
-
-Gợi ý nội dung cần viết:
-* Trình bày tổng quan phần mềm Oxigraph là hệ quản trị cơ sở dữ liệu đồ thị hỗ trợ mô hình dữ liệu RDF.
-* Giải thích cách đồ thị có hướng được biểu diễn bằng từng bộ ba gồm Chủ ngữ đóng vai trò đỉnh bắt đầu, Vị ngữ là cạnh có hướng thể hiện mối quan hệ và Tân ngữ là đỉnh kết thúc hoặc giá trị chữ số.
-* Đưa sơ đồ đồ thị mẫu gồm 10 đến 15 đỉnh chủ đề Quản lý môn học tại trường đại học và bảng các bộ ba từ file [DATA_TV1.md](DATA_TV1.md) vào phần này.
-
 
 ### 1.1. Tổng quan về Oxigraph
 
@@ -346,12 +340,133 @@ Bộ ba riêng chỉ phục vụ kiểm tra bảo toàn dữ liệu và nằm tr
 
 Phụ trách: Thành viên 3.
 
-Gợi ý nội dung cần viết:
-* Trình bày cách ngôn ngữ truy vấn SPARQL hoạt động dựa trên việc khớp mẫu bộ ba trong đồ thị có hướng.
-* Giải thích cú pháp câu truy vấn `SELECT` và `WHERE`, cách khai báo biến bắt đầu bằng dấu hỏi chấm, cách tìm các đỉnh kế cận và cách dùng `FILTER` để lọc dữ liệu.
-* Đính kèm các câu truy vấn đã viết trong hàm `tv3_truy_van_co_ban` cùng kết quả thực tế in trên màn hình.
+### 3.1. Cơ chế hoạt động của ngôn ngữ truy vấn SPARQL trong Oxigraph
 
-... Thành viên 3 điền nội dung báo cáo Phần 3 tại đây ...
+SPARQL là ngôn ngữ truy vấn tiêu chuẩn của W3C dành riêng cho dữ liệu biểu diễn theo mô hình đồ thị RDF. Thay vì quét các bảng hàng cột và kết nối khóa ngoại như SQL trong cơ sở dữ liệu quan hệ, SPARQL hoạt động dựa trên nguyên lý **so khớp mẫu đồ thị con** trên đồ thị có hướng đang lưu trong `Store` của Oxigraph.
+
+Cụ thể, một câu truy vấn SPARQL mô tả một khuôn mẫu gồm một hoặc nhiều bộ ba có chứa **biến chưa biết**, ký hiệu bắt đầu bằng dấu hỏi chấm như `?mon`, `?sv` hoặc `?ten_mon`. Khi gọi phương thức `store.query(cau_truy_van)`, bộ máy truy vấn của Oxigraph sẽ:
+
+1. Phân tích cú pháp câu lệnh SPARQL và chuyển các mẫu bộ ba trong khối `WHERE` thành biểu thức đại số truy vấn đồ thị.
+2. Tra cứu trực tiếp trên các chỉ mục nội bộ của `Store` để tìm mọi nhánh con trong đồ thị khớp đồng thời tất cả các cạnh và đỉnh cố định trong mẫu.
+3. Gán từng đỉnh hoặc giá trị `Literal` khớp được vào các biến tương ứng, áp dụng điều kiện lọc nếu có, rồi trả về tập hợp các phép gán thỏa mãn dưới dạng đối tượng `QuerySolutions`.
+
+Khi một biến như `?mon` xuất hiện ở vị trí tân ngữ của mẫu bộ ba thứ nhất và đồng thời xuất hiện ở vị trí chủ ngữ của mẫu bộ ba thứ hai, SPARQL tự động thực hiện phép nối tại đúng đỉnh chung đó trên đồ thị.
+
+### 3.2. Các thành phần cú pháp cơ bản
+
+Trong phạm vi truy vấn cơ bản, câu lệnh SPARQL sử dụng các từ khóa cốt lõi sau:
+
+* **`PREFIX`:** Đặt tên viết tắt cho đường dẫn không gian tên `http://ueh.edu.vn/qlmh/`. Nhờ khai báo `PREFIX qlmh: <http://ueh.edu.vn/qlmh/>`, ta viết ngắn gọn `qlmh:sv_an` thay vì phải lặp lại toàn bộ IRI đầy đủ.
+* **`SELECT`:** Liệt kê danh sách các biến cần lấy ra sau khi khớp mẫu thành công, ví dụ `SELECT ?sv ?mon ?ten_mon`.
+* **`WHERE { ... }`:** Chứa tập hợp các mẫu bộ ba cần đối chiếu với đồ thị trong `Store`, mỗi mẫu kết thúc bằng dấu chấm `.`.
+* **`OPTIONAL { ... }`:** Cho phép khớp mở rộng không bắt buộc. Nếu một đỉnh chưa có cạnh tương ứng trong khối `OPTIONAL` thì dòng kết quả chính vẫn được giữ lại và biến không khớp nhận giá trị rỗng `None`, rất hữu ích khi một môn học chưa được xếp phòng học.
+* **`FILTER(...)`:** Đặt điều kiện sàng lọc kết quả sau khi khớp mẫu, chẳng hạn lọc chuỗi văn bản bằng `CONTAINS`, đổi chữ thường bằng `LCASE` hoặc loại trừ một đỉnh bằng phép so sánh `!=`.
+* **`ORDER BY`:** Sắp xếp thứ tự các dòng kết quả trả về theo giá trị của biến chỉ định để bảng kết quả nhất quán ở mọi lần chạy.
+
+### 3.3. Cài đặt các truy vấn cơ bản trong hàm `tv3_truy_van_co_ban`
+
+Hàm `tv3_truy_van_co_ban(store)` trong `main.py` nhận kho `store` đã nạp 15 bộ ba từ TV2 và triển khai 4 nhóm truy vấn minh họa trọn vẹn các thao tác cơ bản trên đồ thị có hướng:
+
+#### Nhóm 1: Tìm các đỉnh kế cận đi ra trực tiếp từ một đỉnh
+
+Để tìm toàn bộ các đỉnh kề mà đỉnh `mon_ltdt` có cạnh có hướng đi trực tiếp tới, ta cố định chủ ngữ `qlmh:mon_ltdt` và đặt biến ở cả vị trí cạnh `?quan_he` lẫn đỉnh đích `?dinh_ke`:
+
+```sparql
+PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+SELECT ?quan_he ?dinh_ke WHERE {
+    qlmh:mon_ltdt ?quan_he ?dinh_ke .
+}
+ORDER BY ?quan_he
+```
+
+#### Nhóm 2: Kết hợp hai mẫu bộ ba để tra cứu sinh viên và tên môn đăng ký
+
+Biến `?mon` đóng vai trò cầu nối giữa cạnh `dang_ky_hoc` đi từ sinh viên vào môn học và cạnh `ten_mon` đi từ môn học ra giá trị `Literal`:
+
+```sparql
+PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+SELECT ?sv ?mon ?ten_mon WHERE {
+    ?sv qlmh:dang_ky_hoc ?mon .
+    ?mon qlmh:ten_mon ?ten_mon .
+}
+ORDER BY ?sv ?mon
+```
+
+#### Nhóm 3: Truy vấn kết hợp `OPTIONAL` cho dữ liệu khuyết cạnh
+
+Trong 3 môn thuộc `khoa_cntt`, hai môn `mon_ltdt` và `mon_csd_lieu` đã có cạnh `hoc_tai_phong`, riêng `mon_python` chưa có phòng học. Nhờ đặt mẫu phòng học vào khối `OPTIONAL`, cả 3 môn đều xuất hiện đầy đủ thay vì làm rơi mất `mon_python`:
+
+```sparql
+PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+SELECT ?mon ?ten_mon ?gv ?phong WHERE {
+    ?mon qlmh:thuoc_khoa qlmh:khoa_cntt .
+    ?mon qlmh:ten_mon ?ten_mon .
+    ?gv qlmh:giang_day ?mon .
+    OPTIONAL { ?mon qlmh:hoc_tai_phong ?phong . }
+}
+ORDER BY ?mon
+```
+
+#### Nhóm 4: Lọc dữ liệu có điều kiện bằng `FILTER`
+
+Hàm minh họa hai tình huống lọc phổ biến gồm lọc văn bản trên `Literal` và lọc loại trừ trên định danh đỉnh:
+
+```sparql
+PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+SELECT ?mon ?ten_mon ?gv WHERE {
+    ?gv qlmh:giang_day ?mon .
+    ?mon qlmh:ten_mon ?ten_mon .
+    FILTER(CONTAINS(LCASE(STR(?ten_mon)), "python") || CONTAINS(LCASE(STR(?ten_mon)), "dữ liệu"))
+}
+ORDER BY ?mon
+```
+
+Và tìm sinh viên khác học chung môn với `sv_an` bằng cách khớp hai đỉnh cùng nối vào `?mon` rồi dùng `FILTER(?ban_cung_lop != qlmh:sv_an)` để không lặp lại chính `sv_an`:
+
+```sparql
+PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+SELECT ?ban_cung_lop ?mon ?ten_mon WHERE {
+    qlmh:sv_an qlmh:dang_ky_hoc ?mon .
+    ?ban_cung_lop qlmh:dang_ky_hoc ?mon .
+    ?mon qlmh:ten_mon ?ten_mon .
+    FILTER(?ban_cung_lop != qlmh:sv_an)
+}
+ORDER BY ?ban_cung_lop
+```
+
+### 3.4. Kết quả chạy thực tế
+
+Khi chạy `python main.py` trên bộ 15 bộ ba dữ liệu mẫu, phần TV3 in ra kết quả khớp hoàn toàn với sơ đồ đồ thị của TV1 và dữ liệu nạp của TV2:
+
+```text
+============================================================
+PHẦN TV3: TRUY VẤN SPARQL CƠ BẢN VỚI SELECT VÀ WHERE
+============================================================
+1. Các đỉnh kế cận đi ra trực tiếp từ đỉnh mon_ltdt:
+  * mon_ltdt ==[hoc_tai_phong]==> phong_b101
+  * mon_ltdt ==[mo_trong_hoc_ky]==> hk1_2026
+  * mon_ltdt ==[ten_mon]==> Lý thuyết đồ thị
+  * mon_ltdt ==[thuoc_khoa]==> khoa_cntt
+
+2. Danh sách sinh viên và tên môn học đã đăng ký:
+  * Sinh viên: sv_an | Mã môn: mon_ltdt | Tên môn: Lý thuyết đồ thị
+  * Sinh viên: sv_binh | Mã môn: mon_ltdt | Tên môn: Lý thuyết đồ thị
+  * Sinh viên: sv_chi | Mã môn: mon_csd_lieu | Tên môn: Cơ sở dữ liệu
+
+3. Các môn thuộc khoa_cntt kèm giảng viên và phòng học nếu có:
+  * mon_csd_lieu: Cơ sở dữ liệu | Giảng viên: gv_lan | Phòng: phong_b102
+  * mon_ltdt: Lý thuyết đồ thị | Giảng viên: gv_minh | Phòng: phong_b101
+  * mon_python: Lập trình Python | Giảng viên: gv_minh | Phòng: Chưa xếp phòng
+
+4a. Lọc bằng FILTER các môn có tên chứa từ khóa Python hoặc dữ liệu:
+  * mon_csd_lieu: Cơ sở dữ liệu | Phụ trách: gv_lan
+  * mon_python: Lập trình Python | Phụ trách: gv_minh
+
+4b. Lọc bằng FILTER tìm sinh viên khác học chung môn với sv_an:
+  * Bạn cùng lớp: sv_binh | Học chung môn: mon_ltdt tức Lý thuyết đồ thị
+```
+
+Ngoài việc in ra màn hình, hàm `tv3_truy_van_co_ban` cũng trả về một `dict` chứa kết quả của từng câu truy vấn để thuận tiện kiểm tra tự động bằng script [docs/tv3/kiem_tra_tv3.py](docs/tv3/kiem_tra_tv3.py), đồng thời toàn bộ các câu truy vấn trên đã được tích hợp sẵn vào danh sách mẫu trong thẻ **SPARQL** của giao diện web.
 
 ---
 
@@ -424,10 +539,10 @@ Số liệu đo trên máy của TV5 (điền từ log `docs/tv5/kiem_tra_tv5.tx
 
 | Chỉ số với 5000 bộ ba | Kết quả |
 | :--- | :--- |
-| Nạp bằng `add` | _(điền)_ ms |
-| Nạp bằng `extend` | _(điền)_ ms |
-| Truy vấn SPARQL lần đầu | _(điền)_ ms |
-| Truy vấn SPARQL trung bình 10 lần | _(điền)_ ms |
+| Nạp bằng `add` | 11.84 ms |
+| Nạp bằng `extend` | 12.85 ms |
+| Truy vấn SPARQL lần đầu | 0.38 ms |
+| Truy vấn SPARQL trung bình 10 lần | 0.09 ms |
 | Số kết quả truy vấn | 100 |
 
 Cách đọc kết quả: thời gian phụ thuộc cấu hình máy và tải hệ thống lúc chạy nên cần đo vài lần và ghi giá trị ổn định. Có thể thử thêm 1000, 20000 hoặc 100000 bộ ba để quan sát thời gian tăng theo số bộ ba như thế nào.

@@ -41,9 +41,11 @@ Ghi chú bàn giao và lệnh tái kiểm tra: [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU
 
 ### Mục TV3: Truy vấn SPARQL cơ bản SELECT và WHERE
 
-* Ý 1: ... tự điền sau khi hoàn thành `tv3_truy_van_co_ban` ...
-* Ý 2: ...
-* Ý 3: ...
+* SPARQL truy vấn bằng cách đối chiếu mẫu bộ ba chứa biến dấu hỏi chấm như `?mon`, `?sv` trong khối `WHERE` với đồ thị có hướng đang lưu trong `Store` của Oxigraph, rồi lấy ra các biến cần thiết qua từ khóa `SELECT`.
+* Hàm `tv3_truy_van_co_ban(store)` nhận `store` có 15 bộ ba từ TV2, khai báo `PREFIX qlmh:` cho gọn đường dẫn và gọi `store.query(...)` để duyệt qua từng dòng kết quả trả về.
+* Truy vấn tìm đỉnh kế cận cố định đỉnh gốc `qlmh:mon_ltdt` và đặt biến ở cạnh cùng đỉnh đích, lấy ra đủ 4 đỉnh kề đi ra gồm `phong_b101`, `hk1_2026`, `khoa_cntt` và tên môn `Lý thuyết đồ thị`.
+* Truy vấn ghép nhiều mẫu kết hợp `OPTIONAL` liệt kê đủ cả 3 môn của `khoa_cntt` kèm giảng viên và phòng học, trong đó `mon_python` chưa có cạnh phòng học vẫn được giữ lại với nhãn `Chưa xếp phòng`.
+* Truy vấn dùng `FILTER` minh họa hai kiểu lọc thực tế: lọc văn bản bằng `CONTAINS` tìm các môn chứa chữ `Python` hoặc `dữ liệu`, và lọc loại trừ `!=` để tìm bạn học chung môn với `sv_an` là `sv_binh`.
 
 ### Mục TV4: Truy vấn nâng cao ASK và chuỗi nhiều cạnh
 

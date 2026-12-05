@@ -1,0 +1,19 @@
+﻿============================================================
+PHẦN TV5: ĐỒ THỊ, ĐO TỐC ĐỘ, ĐƯỜNG ĐI NGẮN NHẤT VÀ GIAO DIỆN WEB
+============================================================
+Đồ thị: 15 đỉnh, 15 cạnh.
+Số đỉnh theo nhóm: Sinh viên 3, Giảng viên 2, Môn học 3, Khoa 1, Học kỳ 1, Phòng học 2, Giá trị Literal 3
+Bố trí phân tầng: ĐẠT, mọi đỉnh đều có tọa độ hợp lệ.
+Xuất ảnh PNG và HTML: ĐẠT (docs/tv5/do_thi_mon_hoc.png).
+Đường đi mặc định: sv_an => mon_ltdt => Lý thuyết đồ thị (2 bước).
+Có hướng sv_an -> gv_minh: không có đường. Vô hướng: 2 bước, bước 2 đi ngược chiều cạnh.
+Đỉnh không tồn tại: báo lỗi rõ ràng, không bị ngắt chương trình.
+Đo tốc độ 5000 bộ ba: nạp bằng add 11.84 ms, nạp bằng extend 12.85 ms.
+Truy vấn SPARQL: lần đầu 0.38 ms, trung bình 10 lần 0.09 ms, 100 kết quả.
+Máy chủ giao diện: ĐẠT, trang chủ, style.css và app.js đều tải được.
+API /api/do-thi: ĐẠT, 15 bộ ba, 15 đỉnh, 15 cạnh.
+API /api/duong-di: ĐẠT.
+API /api/do-toc-do: ĐẠT, giá trị ngoài khoảng cho phép bị từ chối.
+API /api/sparql: ĐẠT, SELECT trả về Lý thuyết đồ thị, ASK trả về True, câu sai bị báo lỗi.
+Bảo mật cục bộ: ĐẠT, file ngoài danh sách cho phép không tải được qua giao diện.
+KẾT QUẢ: Tất cả kiểm tra TV5 đều đạt.

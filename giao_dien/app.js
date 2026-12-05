@@ -676,7 +676,10 @@ function mauTruyVan() {
   const tien_to = `PREFIX qlmh: <${trang_thai.du_lieu.tien_to}>\n`;
   return [
     ["Các môn mà sv_an đăng ký (SELECT)", tien_to + "SELECT ?ten_mon WHERE {\n  qlmh:sv_an qlmh:dang_ky_hoc ?mon .\n  ?mon qlmh:ten_mon ?ten_mon .\n}"],
-    ["Sinh viên đăng ký mon_ltdt (SELECT)", tien_to + "SELECT ?sv WHERE {\n  ?sv qlmh:dang_ky_hoc qlmh:mon_ltdt .\n}"],
+    ["Đỉnh kế cận đi ra từ mon_ltdt (SELECT)", tien_to + "SELECT ?quan_he ?dinh_ke WHERE {\n  qlmh:mon_ltdt ?quan_he ?dinh_ke .\n}\nORDER BY ?quan_he"],
+    ["Môn thuộc khoa_cntt kèm phòng học nếu có (OPTIONAL)", tien_to + "SELECT ?mon ?ten_mon ?gv ?phong WHERE {\n  ?mon qlmh:thuoc_khoa qlmh:khoa_cntt .\n  ?mon qlmh:ten_mon ?ten_mon .\n  ?gv qlmh:giang_day ?mon .\n  OPTIONAL { ?mon qlmh:hoc_tai_phong ?phong . }\n}\nORDER BY ?mon"],
+    ["Lọc môn có chữ Python hoặc dữ liệu (FILTER)", tien_to + "SELECT ?mon ?ten_mon ?gv WHERE {\n  ?gv qlmh:giang_day ?mon .\n  ?mon qlmh:ten_mon ?ten_mon .\n  FILTER(CONTAINS(LCASE(STR(?ten_mon)), \"python\") || CONTAINS(LCASE(STR(?ten_mon)), \"dữ liệu\"))\n}\nORDER BY ?mon"],
+    ["Bạn học chung môn với sv_an (FILTER)", tien_to + "SELECT ?ban_cung_lop ?mon ?ten_mon WHERE {\n  qlmh:sv_an qlmh:dang_ky_hoc ?mon .\n  ?ban_cung_lop qlmh:dang_ky_hoc ?mon .\n  ?mon qlmh:ten_mon ?ten_mon .\n  FILTER(?ban_cung_lop != qlmh:sv_an)\n}"],
     ["Giảng viên và tên môn dạy (SELECT)", tien_to + "SELECT ?gv ?ten_mon WHERE {\n  ?gv qlmh:giang_day ?mon .\n  ?mon qlmh:ten_mon ?ten_mon .\n}"],
     ["sv_an có đăng ký mon_ltdt không (ASK)", tien_to + "ASK {\n  qlmh:sv_an qlmh:dang_ky_hoc qlmh:mon_ltdt .\n}"],
     ["Số môn theo khoa (GROUP BY)", tien_to + "SELECT ?khoa (COUNT(?mon) AS ?so_mon) WHERE {\n  ?mon qlmh:thuoc_khoa ?khoa .\n}\nGROUP BY ?khoa"],

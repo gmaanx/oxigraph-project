@@ -199,37 +199,116 @@ def tv2_nap_du_lieu(store=None):
 
 
 def tv3_truy_van_co_ban(store):
-    """Nhiệm vụ TV3: Viết câu truy vấn SPARQL cơ bản dùng SELECT và WHERE."""
+    """Nhiệm vụ TV3: Truy vấn SPARQL cơ bản dùng SELECT, WHERE, OPTIONAL và FILTER."""
     print("\n" + "=" * 60)
     print("PHẦN TV3: TRUY VẤN SPARQL CƠ BẢN VỚI SELECT VÀ WHERE")
     print("=" * 60)
 
-    # Câu truy vấn mẫu tìm mã môn và tên môn mà sinh viên sv_an đã đăng ký
-    cau_truy_van = """
-    PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
-    SELECT ?mon ?ten WHERE {
-        qlmh:sv_an qlmh:dang_ky_hoc ?mon .
-        ?mon qlmh:ten_mon ?ten .
+    ket_qua_tong = {
+        "dinh_ke_mon_ltdt": [],
+        "sinh_vien_dang_ky": [],
+        "mon_hoc_khoa_cntt": [],
+        "loc_ten_mon": [],
+        "ban_cung_lop_sv_an": [],
     }
+
+    # Truy vấn 1: Tìm toàn bộ cạnh đi ra và đỉnh kế cận trực tiếp của môn mon_ltdt
+    cau_1_dinh_ke = """
+    PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+    SELECT ?quan_he ?dinh_ke WHERE {
+        qlmh:mon_ltdt ?quan_he ?dinh_ke .
+    }
+    ORDER BY ?quan_he
     """
+    print("1. Các đỉnh kế cận đi ra trực tiếp từ đỉnh mon_ltdt:")
+    for dong in store.query(cau_1_dinh_ke):
+        quan_he = rut_gon_ten(dong["quan_he"].value)
+        dinh_ke = rut_gon_ten(dong["dinh_ke"].value)
+        ket_qua_tong["dinh_ke_mon_ltdt"].append({"quan_he": quan_he, "dinh_ke": dinh_ke})
+        print(f"  * mon_ltdt ==[{quan_he}]==> {dinh_ke}")
 
-    ket_qua = store.query(cau_truy_van)
-    co_ket_qua = False
-    print("Kết quả truy vấn mẫu các môn học của sv_an:")
-    for dong in ket_qua:
-        co_ket_qua = True
+    # Truy vấn 2: Kết hợp hai mẫu bộ ba trong WHERE để lấy danh sách sinh viên và tên môn đăng ký
+    cau_2_dang_ky = """
+    PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+    SELECT ?sv ?mon ?ten_mon WHERE {
+        ?sv qlmh:dang_ky_hoc ?mon .
+        ?mon qlmh:ten_mon ?ten_mon .
+    }
+    ORDER BY ?sv ?mon
+    """
+    print("\n2. Danh sách sinh viên và tên môn học đã đăng ký:")
+    for dong in store.query(cau_2_dang_ky):
+        ma_sv = rut_gon_ten(dong["sv"].value)
         ma_mon = rut_gon_ten(dong["mon"].value)
-        ten_mon = dong["ten"].value
-        print(f"  * Mã môn: {ma_mon} | Tên môn: {ten_mon}")
+        ten_mon = dong["ten_mon"].value
+        ket_qua_tong["sinh_vien_dang_ky"].append(
+            {"sv": ma_sv, "mon": ma_mon, "ten_mon": ten_mon}
+        )
+        print(f"  * Sinh viên: {ma_sv} | Mã môn: {ma_mon} | Tên môn: {ten_mon}")
 
-    if not co_ket_qua:
-        print("  Chưa tìm thấy kết quả phù hợp.")
+    # Truy vấn 3: Dùng OPTIONAL lấy môn thuộc khoa_cntt kèm giảng viên và phòng học nếu đã xếp
+    cau_3_optional = """
+    PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+    SELECT ?mon ?ten_mon ?gv ?phong WHERE {
+        ?mon qlmh:thuoc_khoa qlmh:khoa_cntt .
+        ?mon qlmh:ten_mon ?ten_mon .
+        ?gv qlmh:giang_day ?mon .
+        OPTIONAL { ?mon qlmh:hoc_tai_phong ?phong . }
+    }
+    ORDER BY ?mon
+    """
+    print("\n3. Các môn thuộc khoa_cntt kèm giảng viên và phòng học nếu có:")
+    for dong in store.query(cau_3_optional):
+        ma_mon = rut_gon_ten(dong["mon"].value)
+        ten_mon = dong["ten_mon"].value
+        ma_gv = rut_gon_ten(dong["gv"].value)
+        phong_node = dong["phong"]
+        ma_phong = rut_gon_ten(phong_node.value) if phong_node is not None else "Chưa xếp phòng"
+        ket_qua_tong["mon_hoc_khoa_cntt"].append(
+            {"mon": ma_mon, "ten_mon": ten_mon, "gv": ma_gv, "phong": ma_phong}
+        )
+        print(f"  * {ma_mon}: {ten_mon} | Giảng viên: {ma_gv} | Phòng: {ma_phong}")
 
-    # ==========================================================
-    # VÙNG CODE CỦA TV3:
-    # Viết thêm các câu truy vấn tìm đỉnh kế cận và lọc dữ liệu
-    # với từ khóa FILTER hoặc OPTIONAL ngay bên dưới phần này.
-    # ==========================================================
+    # Truy vấn 4a: Dùng FILTER với CONTAINS để lọc môn học có từ khóa Python hoặc dữ liệu
+    cau_4a_loc_chuoi = """
+    PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+    SELECT ?mon ?ten_mon ?gv WHERE {
+        ?gv qlmh:giang_day ?mon .
+        ?mon qlmh:ten_mon ?ten_mon .
+        FILTER(CONTAINS(LCASE(STR(?ten_mon)), "python") || CONTAINS(LCASE(STR(?ten_mon)), "dữ liệu"))
+    }
+    ORDER BY ?mon
+    """
+    print("\n4a. Lọc bằng FILTER các môn có tên chứa từ khóa Python hoặc dữ liệu:")
+    for dong in store.query(cau_4a_loc_chuoi):
+        ma_mon = rut_gon_ten(dong["mon"].value)
+        ten_mon = dong["ten_mon"].value
+        ma_gv = rut_gon_ten(dong["gv"].value)
+        ket_qua_tong["loc_ten_mon"].append({"mon": ma_mon, "ten_mon": ten_mon, "gv": ma_gv})
+        print(f"  * {ma_mon}: {ten_mon} | Phụ trách: {ma_gv}")
+
+    # Truy vấn 4b: Dùng FILTER loại trừ chính sv_an để tìm bạn học chung môn với sv_an
+    cau_4b_ban_cung_lop = """
+    PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+    SELECT ?ban_cung_lop ?mon ?ten_mon WHERE {
+        qlmh:sv_an qlmh:dang_ky_hoc ?mon .
+        ?ban_cung_lop qlmh:dang_ky_hoc ?mon .
+        ?mon qlmh:ten_mon ?ten_mon .
+        FILTER(?ban_cung_lop != qlmh:sv_an)
+    }
+    ORDER BY ?ban_cung_lop
+    """
+    print("\n4b. Lọc bằng FILTER tìm sinh viên khác học chung môn với sv_an:")
+    for dong in store.query(cau_4b_ban_cung_lop):
+        ban = rut_gon_ten(dong["ban_cung_lop"].value)
+        ma_mon = rut_gon_ten(dong["mon"].value)
+        ten_mon = dong["ten_mon"].value
+        ket_qua_tong["ban_cung_lop_sv_an"].append(
+            {"ban_cung_lop": ban, "mon": ma_mon, "ten_mon": ten_mon}
+        )
+        print(f"  * Bạn cùng lớp: {ban} | Học chung môn: {ma_mon} tức {ten_mon}")
+
+    return ket_qua_tong
 
 
 def tv4_truy_van_nang_cao(store):
@@ -391,7 +470,9 @@ def tv5_mo_rong_1_ve_do_thi(store, thu_muc_xuat="."):
         nhan = du_lieu.get("label", "")
         mang_html.add_edge(dinh_dau, dinh_cuoi, label=nhan, title=nhan, color=MAU_CANH)
     ten_file_html = os.path.join(thu_muc_xuat, "do_thi_mon_hoc.html")
-    mang_html.write_html(ten_file_html)
+    noi_dung_html = mang_html.generate_html()
+    with open(ten_file_html, "w", encoding="utf-8") as tep_html:
+        tep_html.write(noi_dung_html)
 
     print(f"Đã vẽ xong {do_thi.number_of_nodes()} đỉnh và {do_thi.number_of_edges()} cạnh.")
     print(f"Đã lưu ảnh đồ thị tại file: {ten_file_anh}")
