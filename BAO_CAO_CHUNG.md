@@ -484,6 +484,15 @@ Hình 4.1 tương ứng truy vấn B1 và câu `ASK` A2; Hình 4.2 tương ứng
 
 Chạy lại: `python main.py` (xem phần TV4), `python docs/tv4/kiem_tra_tv4.py` (kiểm thử), `python docs/tv4/ve_hinh_tv4.py` (vẽ lại hình).
 
+### 4.6. Ghi chú bàn giao
+
+Ngày hoàn thành: 05/12/2026. Nhánh Git: tv4. Chi tiết: GHI_CHU_BAN_GIAO_TV4.md.
+
+Đã hoàn thiện hàm tv4_truy_van_nang_cao(store) trong main.py (giữ nguyên hai truy vấn có sẵn, thêm hai hàm phụ tv4_chay_ask, tv4_chay_select), viết Phần 4 này và mục TV4 trong TOM_TAT_ON_BAI.md.
+Hàm chỉ đọc Store và trả về dict kết quả để TV5 dùng lại. Môi trường kiểm thử: pyoxigraph 0.5.13.
+TV3 lấy bốn ảnh trong docs/tv4/ để làm Slide; TV5 gộp nhánh tv4 vào kho chung.
+Chạy lại: python main.py và python docs/tv4/kiem_tra_tv4.py (phải ra "TẤT CẢ ĐẠT").
+
 ---
 
 ## Phần 5: Quy trình làm việc nhóm qua Git và 3 phần mở rộng
