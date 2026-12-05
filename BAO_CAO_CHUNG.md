@@ -486,7 +486,7 @@ Chạy lại: `python main.py` (xem phần TV4), `python docs/tv4/kiem_tra_tv4.p
 
 ### 4.6. Ghi chú bàn giao
 
-Ngày hoàn thành: 05/12/2026. Nhánh Git: tv4. Chi tiết: GHI_CHU_BAN_GIAO_TV4.md.
+Ngày hoàn thành: **05/12/2026**. Nhánh Git: **`tv4`**. Chi tiết: [GHI_CHU_BAN_GIAO_TV4.md](https://github.com/gmaanx/oxigraph-project/blob/tv4/GHI_CHU_BAN_GIAO_TV4.md).
 
 Đã hoàn thiện hàm tv4_truy_van_nang_cao(store) trong main.py (giữ nguyên hai truy vấn có sẵn, thêm hai hàm phụ tv4_chay_ask, tv4_chay_select), viết Phần 4 này và mục TV4 trong TOM_TAT_ON_BAI.md.
 Hàm chỉ đọc Store và trả về dict kết quả để TV5 dùng lại. Môi trường kiểm thử: pyoxigraph 0.5.13.
