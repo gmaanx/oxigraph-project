@@ -1,0 +1,49 @@
+
+============================================================
+PHẦN TV2: KHỞI TẠO STORE VÀ NẠP DỮ LIỆU MẪU
+============================================================
+Đã nạp xong dữ liệu. Tổng số bộ ba hiện có trong Store: 15
+
+--- Trường hợp 1: ASK quan hệ trực tiếp sv_an -> mon_ltdt
+Truy vấn : ASK { qlmh:sv_an qlmh:dang_ky_hoc qlmh:mon_ltdt . }
+Kết quả  : True
+Ý nghĩa  : Có đúng một cạnh dang_ky_hoc nối thẳng hai đỉnh.
+Kết luận : ĐẠT
+
+--- Trường hợp 2: ASK đường đi nhiều cạnh sv_an -> khoa_cntt
+Truy vấn : ASK { qlmh:sv_an qlmh:dang_ky_hoc ?mon . ?mon qlmh:thuoc_khoa qlmh:khoa_cntt . }
+Kết quả  : (True, True, True)
+Ý nghĩa  : Có đường 2 cạnh qua mon_ltdt; cách ghép mẫu bộ ba, Property Path dấu / và dấu + cho cùng kết luận.
+Kết luận : ĐẠT
+
+--- Trường hợp 3: ASK đường đi sv_an -> Literal "Lý thuyết đồ thị"
+Truy vấn : ASK { qlmh:sv_an qlmh:dang_ky_hoc ?mon . ?mon qlmh:ten_mon "Lý thuyết đồ thị" . }
+Kết quả  : True
+Ý nghĩa  : Từ sv_an đi được tới giá trị văn bản tên môn qua mon_ltdt.
+Kết luận : ĐẠT
+
+--- Trường hợp 4: ASK trường hợp không có đường đi
+Truy vấn : ASK { qlmh:sv_an qlmh:dang_ky_hoc qlmh:mon_csd_lieu . } / ASK { sv_an (!x)+ phong_b102 } / ASK { khoa_cntt (!x)+ sv_an }
+Kết quả  : (False, False, False)
+Ý nghĩa  : Không có cạnh trực tiếp, không có đường đi tới phong_b102, và cạnh có hướng nên không đi ngược khoa_cntt -> sv_an.
+Kết luận : ĐẠT
+
+--- Trường hợp 5: SELECT lấy đỉnh trung gian và đỉnh đích
+Truy vấn : SELECT ?quan_he_1 ?trung_gian ?quan_he_2 ?dich WHERE { qlmh:sv_an ?quan_he_1 ?trung_gian . ?trung_gian ?quan_he_2 ?dich . FILTER(...) }
+Kết quả  : ([('dang_ky_hoc', 'mon_ltdt', 'thuoc_khoa', 'khoa_cntt')], [('dang_ky_hoc', 'mon_ltdt', 'ten_mon', 'Lý thuyết đồ thị')], 4, ['mon_csd_lieu', 'mon_python'], 5)
+Ý nghĩa  : Lấy đúng đỉnh trung gian mon_ltdt, đỉnh đích và tên hai quan hệ; B3 có 4 đường 2 cạnh, B4 có 2 đường 3 cạnh, B5 chỉ trả 5 đỉnh đích.
+Kết luận : ĐẠT
+
+--- Trường hợp 5b: Store không bị thay đổi sau khi chạy TV4
+Truy vấn : so sánh tập bộ ba trước và sau
+Kết quả  : (15, True)
+Ý nghĩa  : Chỉ đọc, không ghi vào Store.
+Kết luận : ĐẠT
+
+--- Trường hợp 6: Chạy liên tục python main.py (TV2 -> TV5)
+Truy vấn : python main.py
+Kết quả  : (0, True)
+Ý nghĩa  : Mã thoát 0 và đủ các phần TV2, TV3, TV4, TV5; không có Traceback.
+Kết luận : ĐẠT
+
+TỔNG KẾT: TẤT CẢ ĐẠT

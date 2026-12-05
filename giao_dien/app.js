@@ -682,6 +682,8 @@ function mauTruyVan() {
     ["Bạn học chung môn với sv_an (FILTER)", tien_to + "SELECT ?ban_cung_lop ?mon ?ten_mon WHERE {\n  qlmh:sv_an qlmh:dang_ky_hoc ?mon .\n  ?ban_cung_lop qlmh:dang_ky_hoc ?mon .\n  ?mon qlmh:ten_mon ?ten_mon .\n  FILTER(?ban_cung_lop != qlmh:sv_an)\n}"],
     ["Giảng viên và tên môn dạy (SELECT)", tien_to + "SELECT ?gv ?ten_mon WHERE {\n  ?gv qlmh:giang_day ?mon .\n  ?mon qlmh:ten_mon ?ten_mon .\n}"],
     ["sv_an có đăng ký mon_ltdt không (ASK)", tien_to + "ASK {\n  qlmh:sv_an qlmh:dang_ky_hoc qlmh:mon_ltdt .\n}"],
+    ["Đường đi 2 cạnh sv_an tới khoa_cntt (ASK)", tien_to + "ASK {\n  qlmh:sv_an qlmh:dang_ky_hoc ?mon .\n  ?mon qlmh:thuoc_khoa qlmh:khoa_cntt .\n}"],
+    ["Đường đi 3 cạnh môn cùng khoa với môn sv_an học (SELECT)", tien_to + "SELECT ?mon ?khoa ?mon_cung_khoa WHERE {\n  qlmh:sv_an qlmh:dang_ky_hoc ?mon .\n  ?mon qlmh:thuoc_khoa ?khoa .\n  ?mon_cung_khoa qlmh:thuoc_khoa ?khoa .\n  FILTER(?mon_cung_khoa != ?mon)\n}"],
     ["Số môn theo khoa (GROUP BY)", tien_to + "SELECT ?khoa (COUNT(?mon) AS ?so_mon) WHERE {\n  ?mon qlmh:thuoc_khoa ?khoa .\n}\nGROUP BY ?khoa"],
     ["50 bộ ba đầu tiên (SELECT)", "SELECT ?s ?p ?o WHERE {\n  ?s ?p ?o .\n}\nLIMIT 50"],
   ];

@@ -1,0 +1,93 @@
+﻿KHỞI CHẠY CHƯƠNG TRÌNH ĐỒ ÁN OXIGRAPH QUẢN LÝ MÔN HỌC
+
+============================================================
+PHẦN TV2: KHỞI TẠO STORE VÀ NẠP DỮ LIỆU MẪU
+============================================================
+Đã nạp xong dữ liệu. Tổng số bộ ba hiện có trong Store: 15
+
+============================================================
+PHẦN TV3: TRUY VẤN SPARQL CƠ BẢN VỚI SELECT VÀ WHERE
+============================================================
+1. Các đỉnh kế cận đi ra trực tiếp từ đỉnh mon_ltdt:
+  * mon_ltdt ==[hoc_tai_phong]==> phong_b101
+  * mon_ltdt ==[mo_trong_hoc_ky]==> hk1_2026
+  * mon_ltdt ==[ten_mon]==> Lý thuyết đồ thị
+  * mon_ltdt ==[thuoc_khoa]==> khoa_cntt
+
+2. Danh sách sinh viên và tên môn học đã đăng ký:
+  * Sinh viên: sv_an | Mã môn: mon_ltdt | Tên môn: Lý thuyết đồ thị
+  * Sinh viên: sv_binh | Mã môn: mon_ltdt | Tên môn: Lý thuyết đồ thị
+  * Sinh viên: sv_chi | Mã môn: mon_csd_lieu | Tên môn: Cơ sở dữ liệu
+
+3. Các môn thuộc khoa_cntt kèm giảng viên và phòng học nếu có:
+  * mon_csd_lieu: Cơ sở dữ liệu | Giảng viên: gv_lan | Phòng: phong_b102
+  * mon_ltdt: Lý thuyết đồ thị | Giảng viên: gv_minh | Phòng: phong_b101
+  * mon_python: Lập trình Python | Giảng viên: gv_minh | Phòng: Chưa xếp phòng
+
+4a. Lọc bằng FILTER các môn có tên chứa từ khóa Python hoặc dữ liệu:
+  * mon_csd_lieu: Cơ sở dữ liệu | Phụ trách: gv_lan
+  * mon_python: Lập trình Python | Phụ trách: gv_minh
+
+4b. Lọc bằng FILTER tìm sinh viên khác học chung môn với sv_an:
+  * Bạn cùng lớp: sv_binh | Học chung môn: mon_ltdt tức Lý thuyết đồ thị
+
+============================================================
+PHẦN TV4: TRUY VẤN NÂNG CAO VỚI ASK VÀ CHUỖI LIÊN KẾT
+============================================================
+Kiểm tra sv_an có đăng ký môn mon_ltdt không: True
+Chuỗi liên kết từ sv_an qua đỉnh trung gian tới đích:
+  * sv_an => mon_ltdt => Lý thuyết đồ thị
+
+A. KIỂM TRA ĐƯỜNG ĐI BẰNG ASK (kết quả chỉ là True hoặc False)
+  [A1] Quan hệ trực tiếp sv_an dang_ky_hoc mon_ltdt: True
+  [A2] Đường đi 2 cạnh sv_an -> khoa_cntt (ghép mẫu bộ ba qua ?mon): True
+  [A2b] Đường đi 2 cạnh sv_an -> khoa_cntt (Property Path dấu /): True
+  [A3] Đường đi 2 cạnh từ sv_an tới Literal "Lý thuyết đồ thị": True
+  [A4] Có đường đi độ dài bất kỳ sv_an => khoa_cntt (dấu + , mọi quan hệ): True
+  [A5] Quan hệ trực tiếp sv_an dang_ky_hoc mon_csd_lieu (không có): False
+  [A5b] Đường đi bất kỳ sv_an => phong_b102 (không có): False
+  [A5c] Đường đi bất kỳ khoa_cntt => sv_an (ngược chiều cạnh nên không có): False
+
+B. TÌM ĐƯỜNG ĐI QUA NHIỀU ĐỈNH BẰNG SELECT
+  [B1] Đường đi sv_an => ? => khoa_cntt:
+    * sv_an --[dang_ky_hoc]--> mon_ltdt --[thuoc_khoa]--> khoa_cntt
+  [B2] Đường đi sv_an => ? => giá trị Literal:
+    * sv_an --[dang_ky_hoc]--> mon_ltdt --[ten_mon]--> "Lý thuyết đồ thị" (Literal)
+  [B3] Mọi đường đi đúng 2 cạnh từ sv_an (4 đường):
+    * sv_an --[dang_ky_hoc]--> mon_ltdt --[hoc_tai_phong]--> phong_b101
+    * sv_an --[dang_ky_hoc]--> mon_ltdt --[mo_trong_hoc_ky]--> hk1_2026
+    * sv_an --[dang_ky_hoc]--> mon_ltdt --[ten_mon]--> Lý thuyết đồ thị
+    * sv_an --[dang_ky_hoc]--> mon_ltdt --[thuoc_khoa]--> khoa_cntt
+  [B4] Đường đi 3 cạnh sv_an => môn => khoa <= môn khác cùng khoa:
+    * sv_an -> mon_ltdt -> khoa_cntt <- mon_csd_lieu
+    * sv_an -> mon_ltdt -> khoa_cntt <- mon_python
+  [B5] Property Path (dấu +) từ sv_an đến được 5 đỉnh: Lý thuyết đồ thị, hk1_2026, khoa_cntt, mon_ltdt, phong_b101
+       Lưu ý: Property Path chỉ cho biết đỉnh đến được, không cho biết đi qua đỉnh trung gian nào.
+       Muốn biết đỉnh trung gian thì phải viết rõ từng mẫu bộ ba như B1 đến B4.
+
+============================================================
+PHẦN TV5 MỞ RỘNG 1: VẼ ĐỒ THỊ CÓ HƯỚNG TỪ OXIGRAPH
+============================================================
+Đã vẽ xong 15 đỉnh và 15 cạnh.
+Đã lưu ảnh đồ thị tại file: .\do_thi_mon_hoc.png
+Đã lưu đồ thị tương tác tại file: .\do_thi_mon_hoc.html
+
+============================================================
+PHẦN TV5 MỞ RỘNG 2: ĐO TỐC ĐỘ NẠP VÀ TRUY VẤN 5000 BỘ BA
+============================================================
+Tổng số bộ ba giả lập đã nạp: 5000
+Thời gian nạp 5000 bộ ba bằng add từng bộ ba: 12.26 mili giây
+Thời gian nạp 5000 bộ ba bằng extend một lô: 11.82 mili giây
+Số kết quả tìm thấy khi truy vấn: 100
+Thời gian chạy truy vấn SPARQL: 0.22 mili giây
+Thời gian truy vấn trung bình của 10 lần chạy: 0.08 mili giây
+
+============================================================
+PHẦN TV5 MỞ RỘNG 3: TÌM ĐƯỜNG ĐI NGẮN NHẤT GIỮA HAI ĐỈNH
+============================================================
+Đường đi ngắn nhất từ sv_an đến Lý thuyết đồ thị gồm 2 bước:
+  Thứ tự đỉnh: sv_an => mon_ltdt => Lý thuyết đồ thị
+  Bước 1: sv_an ==[dang_ky_hoc]==> mon_ltdt
+  Bước 2: mon_ltdt ==[ten_mon]==> Lý thuyết đồ thị
+
+Hoàn tất toàn bộ chương trình.

@@ -49,9 +49,13 @@ Ghi chú bàn giao và lệnh tái kiểm tra: [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU
 
 ### Mục TV4: Truy vấn nâng cao ASK và chuỗi nhiều cạnh
 
-* Ý 1: ... tự điền sau khi hoàn thành `tv4_truy_van_nang_cao` ...
-* Ý 2: ...
-* Ý 3: ...
+* Ý 1: `ASK` chỉ trả về `True` hoặc `False` để kiểm tra có tồn tại dữ liệu khớp hay không. TV4 dùng nó để hỏi "có đường đi giữa hai đỉnh không", ví dụ `sv_an` tới `mon_ltdt` là `True`, `sv_an` tới `phong_b102` là `False`.
+* Ý 2: Đường đi nhiều cạnh được kiểm tra bằng cách ghép các mẫu bộ ba dùng chung một biến (`sv_an dang_ky_hoc ?mon . ?mon thuoc_khoa khoa_cntt`), hoặc viết gọn bằng Property Path: dấu `/` cho số cạnh cố định, dấu `+` cho độ dài bất kỳ.
+* Ý 3: `SELECT` tìm đỉnh trung gian nhờ hai mẫu bộ ba dùng chung biến `?trung_gian`: mẫu 1 đi ra từ `sv_an`, mẫu 2 đi tiếp từ `?trung_gian`. Biến đặt ở vị trí quan hệ cũng cho biết tên cạnh. Property Path `+` thì chỉ cho biết đích đến được, không cho biết đỉnh trung gian.
+* Ý 4: Hai đường đi minh họa có thật trong dữ liệu: `sv_an → mon_ltdt → khoa_cntt` (qua `dang_ky_hoc` và `thuoc_khoa`) và `sv_an → mon_ltdt → "Lý thuyết đồ thị"` (qua `dang_ky_hoc` và `ten_mon`, đích là Literal).
+* Ý 5: Truy vấn cho biết thông tin gián tiếp như sinh viên thuộc khoa nào; cạnh có hướng nên `khoa_cntt` không đi ngược về `sv_an` (`False`).
+
+Hàm nằm trong `main.py`: `tv4_truy_van_nang_cao`. Chạy kiểm thử: `python docs/tv4/kiem_tra_tv4.py`. Ghi chú bàn giao: [GHI_CHU_BAN_GIAO_TV4.md](GHI_CHU_BAN_GIAO_TV4.md). Hình minh họa: [Hình 4.1](docs/tv4/hinh_4_1_duong_di_sv_an_den_khoa.png) và [Hình 4.2](docs/tv4/hinh_4_2_duong_di_sv_an_den_ten_mon.png). Ảnh kết quả và log nằm trong `docs/tv4/`.
 
 ### Mục TV5: Dựng khung Git, 3 phần mở rộng và giao diện web
 

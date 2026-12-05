@@ -9,7 +9,7 @@
 | TV1 | Cơ sở lý thuyết RDF, vẽ sơ đồ và lập bảng dữ liệu 10 đến 15 đỉnh | `tv1` | Đã hoàn thành |
 | TV2 | Cài đặt `pyoxigraph` và nạp bộ dữ liệu mẫu vào `Store` | `tv2` | Đã hoàn thành |
 | TV3 | Lý thuyết SPARQL và viết hàm truy vấn cơ bản `SELECT` với `WHERE` | `tv3` | Đã hoàn thành |
-| TV4 | Viết hàm truy vấn nâng cao `ASK` và đường đi nhiều cạnh | `tv4` | Chưa hoàn thành |
+| TV4 | Viết hàm truy vấn nâng cao `ASK` và đường đi nhiều cạnh | `tv4` | Đã hoàn thành |
 | TV5 | Khởi tạo khung Git, viết 3 phần mở rộng trực quan, đo tốc độ, đường đi ngắn nhất và giao diện web | `tv5` | Đã hoàn thành |
 
 ---
@@ -474,12 +474,139 @@ Ngoài việc in ra màn hình, hàm `tv3_truy_van_co_ban` cũng trả về mộ
 
 Phụ trách: Thành viên 4.
 
-Gợi ý nội dung cần viết:
-* Giải thích công dụng của lệnh `ASK` trong SPARQL dùng để trả lời đúng hoặc sai khi kiểm tra tính liên thông giữa hai đỉnh.
-* Trình bày cách ghép nhiều mẫu cạnh liên tiếp trong khối `WHERE` để lần theo đường đi qua nhiều đỉnh trung gian.
-* Ghi lại kết quả kiểm tra liên thông và đường đi tìm được từ hàm `tv4_truy_van_nang_cao`.
+### 4.1. Giới thiệu truy vấn nâng cao
 
-... Thành viên 4 điền nội dung báo cáo Phần 4 tại đây ...
+Truy vấn cơ bản của TV3 dùng `SELECT` và `WHERE` để đọc thông tin quanh một đỉnh, ví dụ tìm tên môn mà `sv_an` đăng ký. Phần này mở rộng theo hai hướng, đều viết trong hàm `tv4_truy_van_nang_cao(store)`:
+
+* **Kiểm tra đường đi bằng `ASK`:** chỉ cần biết giữa hai đỉnh có đường đi hay không, câu trả lời là `True` hoặc `False`.
+* **Tìm đường đi bằng `SELECT`:** liệt kê các đỉnh trung gian và đỉnh đích nằm trên đường đi, kèm tên các quan hệ trên từng cạnh.
+
+Hai khái niệm cần phân biệt xuyên suốt phần này:
+
+| Khái niệm | Ý nghĩa trong đồ thị | Ví dụ |
+| :--- | :--- | :--- |
+| Quan hệ trực tiếp | Hai đỉnh nối với nhau bằng **một** cạnh | `sv_an` → `mon_ltdt` |
+| Đường đi gián tiếp | Hai đỉnh nối với nhau qua **một hay nhiều đỉnh trung gian**, theo đúng chiều các cạnh | `sv_an` → `mon_ltdt` → `khoa_cntt` |
+
+Hàm giữ nguyên hai truy vấn đã có sẵn trong khung (một `ASK` quan hệ trực tiếp và một `SELECT` chuỗi hai cạnh), sau đó bổ sung thêm hai nhóm truy vấn A và B bên dưới. Hàm chỉ đọc dữ liệu từ `Store` của TV2, không ghi thêm bộ ba nào, và trả về `dict` kết quả có cấu trúc để giao diện của TV5 có thể dùng lại. Hai hàm phụ `tv4_chay_ask` và `tv4_chay_select` đặt ngay trước hàm chính, dùng để chạy truy vấn và gom kết quả.
+
+### 4.2. Kiểm tra sự tồn tại của đường đi bằng ASK
+
+**Khái niệm.** `ASK` kiểm tra xem khối `WHERE` có khớp với ít nhất một nhóm dữ liệu trong `Store` hay không. Kết quả chỉ có một giá trị logic: `True` nếu khớp, `False` nếu không. `ASK` không trả về danh sách đỉnh, nên nó trả lời được câu hỏi "có đường đi không" nhưng không cho biết đường đi qua đâu.
+
+**Cú pháp và phân tích** (câu hỏi sv_an có tới được khoa_cntt qua đúng hai cạnh hay không):
+
+```sparql
+PREFIX qlmh: <http://ueh.edu.vn/qlmh/>
+ASK {
+    qlmh:sv_an qlmh:dang_ky_hoc ?mon .        # mẫu 1: cạnh đi ra từ sv_an
+    ?mon qlmh:thuoc_khoa qlmh:khoa_cntt .     # mẫu 2: từ đỉnh ?mon đi tiếp tới khoa_cntt
+}
+```
+
+* `PREFIX qlmh:` khai báo tiền tố, `qlmh:sv_an` là cách viết ngắn của `<http://ueh.edu.vn/qlmh/sv_an>`.
+* Mỗi dòng trong khối là một mẫu bộ ba Chủ ngữ – Vị ngữ – Tân ngữ. Dấu chấm ngăn cách hai mẫu.
+* `?mon` là biến. Vì cả hai mẫu cùng dùng `?mon`, Store phải tìm một đỉnh vừa là đích của cạnh `dang_ky_hoc` từ `sv_an`, vừa là đỉnh xuất phát của cạnh `thuoc_khoa` tới `khoa_cntt`. Đây chính là chỗ hai cạnh được nối thành đường đi.
+
+Cùng ý nghĩa có thể viết gọn bằng Property Path: `qlmh:sv_an qlmh:dang_ky_hoc/qlmh:thuoc_khoa qlmh:khoa_cntt`, trong đó dấu `/` nghĩa là đi hết cạnh thứ nhất rồi tới cạnh thứ hai. Với đường đi có độ dài bất kỳ, chương trình dùng `qlmh:sv_an (!qlmh:khong_ton_tai)+ qlmh:khoa_cntt`: dấu `+` nghĩa là đi một hay nhiều bước, còn `!qlmh:khong_ton_tai` nghĩa là "mọi quan hệ trừ quan hệ này". Vì quan hệ `khong_ton_tai` không có trong dữ liệu, cụm này tương đương "bất kỳ quan hệ nào".
+
+**Kết quả thực tế** (lấy từ `python main.py`, phần TV4):
+
+| Mã | Nội dung kiểm tra | Loại | Kết quả |
+| :--- | :--- | :--- | :---: |
+| A1 | `sv_an` `dang_ky_hoc` `mon_ltdt` | Quan hệ trực tiếp | `True` |
+| A2 | `sv_an` → `?mon` → `khoa_cntt` (ghép hai mẫu bộ ba) | Đường đi 2 cạnh | `True` |
+| A2b | Như A2 nhưng viết bằng `dang_ky_hoc/thuoc_khoa` | Đường đi 2 cạnh | `True` |
+| A3 | `sv_an` → `?mon` → `"Lý thuyết đồ thị"` | Đường đi 2 cạnh tới Literal | `True` |
+| A4 | `sv_an` tới `khoa_cntt` với dấu `+` | Đường đi độ dài bất kỳ | `True` |
+| A5 | `sv_an` `dang_ky_hoc` `mon_csd_lieu` | Quan hệ trực tiếp | `False` |
+| A5b | `sv_an` tới `phong_b102` với dấu `+` | Đường đi độ dài bất kỳ | `False` |
+| A5c | `khoa_cntt` tới `sv_an` với dấu `+` | Đường đi ngược chiều | `False` |
+
+Ba kết quả `False` ứng với ba lý do khác nhau: `sv_an` không đăng ký `mon_csd_lieu` nên không có cạnh trực tiếp (A5); `phong_b102` chỉ liên kết với `mon_csd_lieu`, mà từ `sv_an` không đi tới được đỉnh này (A5b); và các cạnh có hướng, nên có đường từ `sv_an` tới `khoa_cntt` không có nghĩa là có đường theo chiều ngược lại (A5c).
+
+![Hình 4.3. Kết quả chạy các truy vấn ASK](docs/tv4/ket_qua_ask.png)
+
+*Hình 4.3:* Kết quả các truy vấn `ASK` khi chạy chương trình. Ảnh được dựng từ đúng đầu ra của chương trình, [log đầy đủ](docs/tv4/kiem_tra_tv4.txt).
+
+### 4.3. Tìm đường đi qua nhiều đỉnh liên tiếp
+
+**Nguyên lý.** Để lấy ra các đỉnh trên đường đi, ta thay `ASK` bằng `SELECT` và đặt các biến vào những vị trí cần biết. Hai mẫu bộ ba liên tiếp được nối với nhau nhờ **đỉnh trung gian dùng chung**: tân ngữ của mẫu 1 chính là chủ ngữ của mẫu 2.
+
+```
+mẫu 1:   sv_an      ?quan_he_1   ?trung_gian
+mẫu 2:   ?trung_gian ?quan_he_2   ?dich
+```
+
+**Đường đi có thật trong dữ liệu.** Đường đi `sv_an → mon_ltdt → khoa_cntt` gồm hai cạnh: `dang_ky_hoc` (bộ ba số 1) và `thuoc_khoa` (bộ ba số 10 trong bảng dữ liệu TV1). Trong đó `sv_an` là đỉnh bắt đầu, `mon_ltdt` là đỉnh trung gian và `khoa_cntt` là đỉnh đích.
+
+```sparql
+SELECT ?quan_he_1 ?trung_gian ?quan_he_2 ?dich WHERE {
+    qlmh:sv_an ?quan_he_1 ?trung_gian .
+    ?trung_gian ?quan_he_2 ?dich .
+    FILTER(?dich = qlmh:khoa_cntt)
+}
+```
+
+Kết quả: `sv_an --[dang_ky_hoc]--> mon_ltdt --[thuoc_khoa]--> khoa_cntt` (1 dòng). Tên hai quan hệ cũng là biến nên được trả về cùng đường đi.
+
+Đường đi thứ hai tới giá trị văn bản dùng `FILTER(isLiteral(?ten))` để chỉ nhận đích là Literal:
+
+```sparql
+SELECT ?quan_he_1 ?trung_gian ?quan_he_2 ?ten WHERE {
+    qlmh:sv_an ?quan_he_1 ?trung_gian .
+    ?trung_gian ?quan_he_2 ?ten .
+    FILTER(isLiteral(?ten))
+}
+```
+
+Kết quả: `sv_an --[dang_ky_hoc]--> mon_ltdt --[ten_mon]--> "Lý thuyết đồ thị"`. Đích ở đây là một giá trị văn bản (Literal), không phải đỉnh có định danh.
+
+Chương trình còn chạy ba truy vấn bổ sung:
+
+| Mã | Mục đích | Kết quả thực tế |
+| :--- | :--- | :--- |
+| B3 | Bỏ cố định đích, dò mọi đường đi đúng 2 cạnh từ `sv_an` | 4 đường, qua `mon_ltdt` tới `phong_b101`, `hk1_2026`, `"Lý thuyết đồ thị"`, `khoa_cntt` |
+| B4 | Đường đi 3 cạnh `sv_an` → môn → khoa ← môn khác cùng khoa (cạnh thứ ba đi ngược chiều, viết bằng cách đảo vị trí chủ ngữ và tân ngữ) | `mon_csd_lieu` và `mon_python` |
+| B5 | Property Path `+` từ `sv_an` | 5 đỉnh đến được: `mon_ltdt`, `khoa_cntt`, `hk1_2026`, `phong_b101`, `"Lý thuyết đồ thị"` |
+
+**Giới hạn cần nhớ.** Property Path như `(...)+` chỉ cho biết đỉnh nào **đến được**, không trả về đường đi qua những đỉnh nào (B5 chỉ liệt kê đích, không có đỉnh trung gian). Muốn thấy đỉnh trung gian thì phải viết rõ từng mẫu bộ ba như B1 đến B4, nên số cạnh phải biết trước khi viết truy vấn. Vì vậy `ASK` và Property Path dùng để **kiểm tra tồn tại**, còn `SELECT` với các mẫu bộ ba liên tiếp dùng để **lấy các đỉnh của đường đi**. Bài toán tìm đường đi ngắn nhất độ dài tùy ý được TV5 giải bằng `networkx` ở Phần 5.
+
+![Hình 4.4. Kết quả chạy các truy vấn SELECT](docs/tv4/ket_qua_select.png)
+
+*Hình 4.4:* Kết quả các truy vấn `SELECT` B1 đến B5 khi chạy chương trình.
+
+### 4.4. Minh họa trực quan
+
+Hai hình dưới đây vẽ lại đúng đồ thị 15 đỉnh, 15 cạnh của TV1 (dùng lại hàm dựng đồ thị và bố cục của TV5). Đường đi được lấy từ kết quả `SELECT` trên `Store`, không vẽ tay. Đỉnh bắt đầu có viền xanh lá, đỉnh trung gian viền cam, đỉnh đích viền tím; cạnh đang truy vấn màu đỏ, đánh số theo thứ tự đi; phần còn lại của đồ thị được làm mờ.
+
+![Hình 4.1. Đường đi sv_an → mon_ltdt → khoa_cntt](docs/tv4/hinh_4_1_duong_di_sv_an_den_khoa.png)
+
+*Hình 4.1:* Dò tìm đường đi `sv_an → mon_ltdt → khoa_cntt`. Bước (1): mẫu bộ ba thứ nhất tìm cạnh đi ra từ `sv_an`, được `?trung_gian = mon_ltdt` qua `dang_ky_hoc`. Bước (2): từ `mon_ltdt`, mẫu bộ ba thứ hai tìm cạnh đi tới `?dich`, `FILTER` giữ lại `khoa_cntt` qua `thuoc_khoa`. Hai mẫu dùng chung biến `?trung_gian` nên nối thành một chuỗi.
+
+![Hình 4.2. Đường đi sv_an → mon_ltdt → "Lý thuyết đồ thị"](docs/tv4/hinh_4_2_duong_di_sv_an_den_ten_mon.png)
+
+*Hình 4.2:* Dò tìm đường đi `sv_an → mon_ltdt → "Lý thuyết đồ thị"`. Cạnh thứ hai là `ten_mon`, dẫn tới ô nét đứt là Literal. Ô này là giá trị văn bản gắn với môn học, không phải thực thể có định danh; `isLiteral` giúp phân biệt nó với các đích là thực thể như `khoa_cntt`, `hk1_2026`, `phong_b101`.
+
+Hình 4.1 tương ứng truy vấn B1 và câu `ASK` A2; Hình 4.2 tương ứng truy vấn B2 và câu `ASK` A3.
+
+### 4.5. Nhận xét kết quả
+
+* Chương trình trả lời đúng cả ba loại câu hỏi: có quan hệ trực tiếp không, có đường đi nhiều cạnh không (kể cả tới Literal), và đường đi đó qua những đỉnh nào. Cả ba trường hợp `False` đều cho kết quả đúng như phân tích từ dữ liệu.
+* Cách ghép mẫu bộ ba và cách dùng Property Path dấu `/` cho cùng kết luận, cho thấy hai cách viết tương đương với đường đi có số cạnh cố định.
+* Trong mô hình quản lý môn học, các đường đi cho biết gián tiếp thông tin không có cạnh trực tiếp: sinh viên thuộc khoa nào (qua môn học), sinh viên học ở phòng nào hay học kỳ nào, và những môn khác cùng khoa với môn đã đăng ký.
+* Hạn chế: `SELECT` cần biết trước số cạnh, còn Property Path không trả về đỉnh trung gian. Kết quả kiểm thử thực tế nằm tại `docs/tv4/kiem_tra_tv4.txt`, cả 6 nhóm trường hợp đều đạt trên `pyoxigraph` 0.5.13.
+
+Chạy lại: `python main.py` (xem phần TV4), `python docs/tv4/kiem_tra_tv4.py` (kiểm thử), `python docs/tv4/ve_hinh_tv4.py` (vẽ lại hình).
+
+### 4.6. Ghi chú bàn giao
+
+Ngày hoàn thành: **05/12/2026**. Nhánh Git: **`tv4`**. Chi tiết: [GHI_CHU_BAN_GIAO_TV4.md](GHI_CHU_BAN_GIAO_TV4.md).
+
+Đã hoàn thiện hàm tv4_truy_van_nang_cao(store) trong main.py (giữ nguyên hai truy vấn có sẵn, thêm hai hàm phụ tv4_chay_ask, tv4_chay_select), viết Phần 4 này và mục TV4 trong TOM_TAT_ON_BAI.md.
+Hàm chỉ đọc Store và trả về dict kết quả để TV5 dùng lại. Môi trường kiểm thử: pyoxigraph 0.5.13.
+TV3 lấy bốn ảnh trong docs/tv4/ để làm Slide; TV5 gộp nhánh tv4 vào kho chung.
+Chạy lại: python main.py và python docs/tv4/kiem_tra_tv4.py (phải ra "TẤT CẢ ĐẠT").
 
 ---
 

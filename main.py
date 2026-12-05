@@ -311,6 +311,27 @@ def tv3_truy_van_co_ban(store):
     return ket_qua_tong
 
 
+PREFIX_QLMH = "PREFIX qlmh: <http://ueh.edu.vn/qlmh/>\n"
+
+
+def tv4_chay_ask(store, cau_ask):
+    """Hàm phụ của TV4: chạy một câu ASK trên Store và trả về True hoặc False."""
+    return bool(store.query(PREFIX_QLMH + cau_ask))
+
+
+def tv4_chay_select(store, cau_select):
+    """Hàm phụ của TV4: chạy SELECT, trả về danh sách dict {tên biến: giá trị rút gọn}.
+
+    Chỉ đọc dữ liệu, không ghi vào Store. Kết quả được sắp xếp để lần chạy nào cũng cùng thứ tự.
+    """
+    cac_dong = []
+    ket_qua_truy_van = store.query(PREFIX_QLMH + cau_select)
+    ten_cac_bien = [bien.value for bien in ket_qua_truy_van.variables]
+    for dong in ket_qua_truy_van:
+        cac_dong.append({ten: rut_gon_ten(gia_tri.value) for ten, gia_tri in zip(ten_cac_bien, dong)})
+    return sorted(cac_dong, key=lambda d: tuple(d.values()))
+
+
 def tv4_truy_van_nang_cao(store):
     """Nhiệm vụ TV4: Kiểm tra liên thông với ASK và tìm chuỗi qua nhiều cạnh."""
     print("\n" + "=" * 60)
@@ -343,10 +364,112 @@ def tv4_truy_van_nang_cao(store):
         print(f"  * sv_an => {trung_gian} => {dich}")
 
     # ==========================================================
-    # VÙNG CODE CỦA TV4:
-    # Sau khi TV2 nạp đủ bộ dữ liệu của TV1, viết thêm lệnh ASK
-    # kiểm tra liên thông nhiều bậc và truy vấn đường đi dài hơn.
+    # VÙNG CODE CỦA TV4 (phần bổ sung, giữ nguyên hai truy vấn ở trên)
     # ==========================================================
+    ket_qua = {"ask": {}, "select": {}}
+    ket_qua["ask"]["A1_truc_tiep"] = co_lien_thong
+
+    # ---------- A. LỆNH ASK: chỉ trả lời True hoặc False ----------
+    print("\nA. KIỂM TRA ĐƯỜNG ĐI BẰNG ASK (kết quả chỉ là True hoặc False)")
+
+    # Mỗi phần tử: (mã, mô tả, câu ASK). Cạnh nối tiếp nhau khi dùng chung một biến (?mon),
+    # hoặc viết gọn bằng Property Path với dấu "/" (đi cạnh thứ nhất rồi tới cạnh thứ hai).
+    cac_cau_ask = [
+        ("A2_hai_canh_mau_ba", "Đường đi 2 cạnh sv_an -> khoa_cntt (ghép mẫu bộ ba qua ?mon)",
+         "ASK { qlmh:sv_an qlmh:dang_ky_hoc ?mon . ?mon qlmh:thuoc_khoa qlmh:khoa_cntt . }"),
+        ("A2b_hai_canh_property_path", "Đường đi 2 cạnh sv_an -> khoa_cntt (Property Path dấu /)",
+         "ASK { qlmh:sv_an qlmh:dang_ky_hoc/qlmh:thuoc_khoa qlmh:khoa_cntt . }"),
+        ("A3_toi_literal", "Đường đi 2 cạnh từ sv_an tới Literal \"Lý thuyết đồ thị\"",
+         "ASK { qlmh:sv_an qlmh:dang_ky_hoc ?mon . ?mon qlmh:ten_mon \"Lý thuyết đồ thị\" . }"),
+        ("A4_do_dai_tuy_y", "Có đường đi độ dài bất kỳ sv_an => khoa_cntt (dấu + , mọi quan hệ)",
+         "ASK { qlmh:sv_an (!qlmh:khong_ton_tai)+ qlmh:khoa_cntt . }"),
+        ("A5_khong_co_truc_tiep", "Quan hệ trực tiếp sv_an dang_ky_hoc mon_csd_lieu (không có)",
+         "ASK { qlmh:sv_an qlmh:dang_ky_hoc qlmh:mon_csd_lieu . }"),
+        ("A5b_khong_co_duong_di", "Đường đi bất kỳ sv_an => phong_b102 (không có)",
+         "ASK { qlmh:sv_an (!qlmh:khong_ton_tai)+ qlmh:phong_b102 . }"),
+        ("A5c_nguoc_chieu", "Đường đi bất kỳ khoa_cntt => sv_an (ngược chiều cạnh nên không có)",
+         "ASK { qlmh:khoa_cntt (!qlmh:khong_ton_tai)+ qlmh:sv_an . }"),
+    ]
+    print(f"  [A1] Quan hệ trực tiếp sv_an dang_ky_hoc mon_ltdt: {co_lien_thong}")
+    for ma, mo_ta, cau in cac_cau_ask:
+        gia_tri = tv4_chay_ask(store, cau)
+        ket_qua["ask"][ma] = gia_tri
+        print(f"  [{ma.split('_')[0]}] {mo_ta}: {gia_tri}")
+
+    # ---------- B. LỆNH SELECT: lấy ra các đỉnh nằm trên đường đi ----------
+    print("\nB. TÌM ĐƯỜNG ĐI QUA NHIỀU ĐỈNH BẰNG SELECT")
+
+    # B1: đường đi 2 cạnh sv_an -> khoa_cntt, lấy cả đỉnh trung gian và tên hai quan hệ
+    cau_b1 = """
+    SELECT ?quan_he_1 ?trung_gian ?quan_he_2 ?dich WHERE {
+        qlmh:sv_an ?quan_he_1 ?trung_gian .
+        ?trung_gian ?quan_he_2 ?dich .
+        FILTER(?dich = qlmh:khoa_cntt)
+    }
+    """
+    ket_qua["select"]["B1_sv_an_den_khoa"] = tv4_chay_select(store, cau_b1)
+    print("  [B1] Đường đi sv_an => ? => khoa_cntt:")
+    if not ket_qua["select"]["B1_sv_an_den_khoa"]:
+        print("    Không tìm thấy đường đi phù hợp.")
+    for d in ket_qua["select"]["B1_sv_an_den_khoa"]:
+        print(f"    * sv_an --[{d['quan_he_1']}]--> {d['trung_gian']} --[{d['quan_he_2']}]--> {d['dich']}")
+
+    # B2: đường đi 2 cạnh tới một giá trị Literal (tên môn); isLiteral loại bỏ đích là thực thể
+    cau_b2 = """
+    SELECT ?quan_he_1 ?trung_gian ?quan_he_2 ?ten WHERE {
+        qlmh:sv_an ?quan_he_1 ?trung_gian .
+        ?trung_gian ?quan_he_2 ?ten .
+        FILTER(isLiteral(?ten))
+    }
+    """
+    ket_qua["select"]["B2_sv_an_den_ten_mon"] = tv4_chay_select(store, cau_b2)
+    print("  [B2] Đường đi sv_an => ? => giá trị Literal:")
+    if not ket_qua["select"]["B2_sv_an_den_ten_mon"]:
+        print("    Không tìm thấy đường đi phù hợp.")
+    for d in ket_qua["select"]["B2_sv_an_den_ten_mon"]:
+        print(f"    * sv_an --[{d['quan_he_1']}]--> {d['trung_gian']} --[{d['quan_he_2']}]--> \"{d['ten']}\" (Literal)")
+
+    # B3: dò mọi đường đi đúng 2 cạnh bắt đầu từ sv_an (không cố định đích và tên quan hệ)
+    cau_b3 = """
+    SELECT ?quan_he_1 ?trung_gian ?quan_he_2 ?dich WHERE {
+        qlmh:sv_an ?quan_he_1 ?trung_gian .
+        ?trung_gian ?quan_he_2 ?dich .
+    }
+    """
+    ket_qua["select"]["B3_moi_duong_di_2_canh"] = tv4_chay_select(store, cau_b3)
+    print(f"  [B3] Mọi đường đi đúng 2 cạnh từ sv_an ({len(ket_qua['select']['B3_moi_duong_di_2_canh'])} đường):")
+    for d in ket_qua["select"]["B3_moi_duong_di_2_canh"]:
+        print(f"    * sv_an --[{d['quan_he_1']}]--> {d['trung_gian']} --[{d['quan_he_2']}]--> {d['dich']}")
+
+    # B4: đường đi 3 cạnh; cạnh thứ ba được đi NGƯỢC chiều (từ khoa về môn khác cùng khoa)
+    cau_b4 = """
+    SELECT ?mon ?khoa ?mon_cung_khoa WHERE {
+        qlmh:sv_an qlmh:dang_ky_hoc ?mon .
+        ?mon qlmh:thuoc_khoa ?khoa .
+        ?mon_cung_khoa qlmh:thuoc_khoa ?khoa .
+        FILTER(?mon_cung_khoa != ?mon)
+    }
+    """
+    ket_qua["select"]["B4_ba_canh"] = tv4_chay_select(store, cau_b4)
+    print("  [B4] Đường đi 3 cạnh sv_an => môn => khoa <= môn khác cùng khoa:")
+    if not ket_qua["select"]["B4_ba_canh"]:
+        print("    Không tìm thấy đường đi phù hợp.")
+    for d in ket_qua["select"]["B4_ba_canh"]:
+        print(f"    * sv_an -> {d['mon']} -> {d['khoa']} <- {d['mon_cung_khoa']}")
+
+    # B5: Property Path "+" chỉ cho biết ĐỈNH ĐÍCH đến được, không trả về đỉnh trung gian
+    cau_b5 = """
+    SELECT DISTINCT ?dich WHERE {
+        qlmh:sv_an (!qlmh:khong_ton_tai)+ ?dich .
+    }
+    """
+    ket_qua["select"]["B5_property_path"] = tv4_chay_select(store, cau_b5)
+    cac_dich = [d["dich"] for d in ket_qua["select"]["B5_property_path"]]
+    print(f"  [B5] Property Path (dấu +) từ sv_an đến được {len(cac_dich)} đỉnh: {', '.join(cac_dich)}")
+    print("       Lưu ý: Property Path chỉ cho biết đỉnh đến được, không cho biết đi qua đỉnh trung gian nào.")
+    print("       Muốn biết đỉnh trung gian thì phải viết rõ từng mẫu bộ ba như B1 đến B4.")
+
+    return ket_qua
 
 
 def tv5_mo_rong_1_ve_do_thi(store, thu_muc_xuat="."):
