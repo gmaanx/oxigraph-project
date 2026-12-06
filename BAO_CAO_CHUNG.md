@@ -4,13 +4,13 @@
 
 ## Thông tin phân công nhóm 5 thành viên
 
-| Thành viên | Vai trò chính | Nhánh Git | Trạng thái |
-| :--- | :--- | :--- | :--- |
-| TV1 | Cơ sở lý thuyết RDF, vẽ sơ đồ và lập bảng dữ liệu 10 đến 15 đỉnh | `tv1` | Đã hoàn thành |
-| TV2 | Cài đặt `pyoxigraph` và nạp bộ dữ liệu mẫu vào `Store` | `tv2` | Đã hoàn thành |
-| TV3 | Lý thuyết SPARQL và viết hàm truy vấn cơ bản `SELECT` với `WHERE` | `tv3` | Đã hoàn thành |
-| TV4 | Viết hàm truy vấn nâng cao `ASK` và đường đi nhiều cạnh | `tv4` | Đã hoàn thành |
-| TV5 | Khởi tạo khung Git, viết 3 phần mở rộng trực quan, đo tốc độ, đường đi ngắn nhất và giao diện web | `tv5` | Đã hoàn thành |
+| Thành viên | Họ tên | Tài khoản GitHub | Nội dung phụ trách chính | Trạng thái |
+| :--- | :--- | :--- | :--- | :---: |
+| **TV1** | Minh Khôi | `lekhoi-lab` | Cơ sở lý thuyết Oxigraph & RDF, sơ đồ đồ thị và bảng 15 bộ ba dữ liệu mẫu, Slide phần 1 | Đã hoàn thành |
+| **TV2** | Nhật Mai | `khoaitimz` | Cài đặt môi trường `pyoxigraph`, hiện thực hàm `tv2_nap_du_lieu` nạp dữ liệu vào `Store` | Đã hoàn thành |
+| **TV3** | Duy Lợi | `loii00` | Lý thuyết SPARQL, hàm truy vấn cơ bản `tv3_truy_van_co_ban`, giao diện web tương tác và Slide phần 2 | Đã hoàn thành |
+| **TV4** | Vân Lâm | `lamnguyen31251022996-cmd` | Hàm truy vấn nâng cao `tv4_truy_van_nang_cao` với `ASK`, đường đi nhiều cạnh và hình minh họa các bước dò tìm | Đã hoàn thành |
+| **TV5** | Gia Mẫn | `gmaanx` | Khởi tạo khung Git, điều phối gộp mã nguồn, 3 phần mở rộng Python, đồng bộ báo cáo tổng và tóm tắt ôn bài | Đã hoàn thành |
 
 ---
 
@@ -163,60 +163,9 @@ Các bộ ba có thể liên kết với nhau thông qua những thực thể xu
 
 Từ danh sách thực thể và 15 bộ ba dữ liệu đã xây dựng, nhóm biểu diễn mô hình quản lý môn học dưới dạng đồ thị có hướng như sau:
 
-```mermaid
-flowchart LR
-    subgraph SV["SINH VIÊN"]
-        sv_an["sv_an - Nguyễn Văn An"]
-        sv_binh["sv_binh - Trần Thị Bình"]
-        sv_chi["sv_chi - Lê Minh Chi"]
-    end
+![Hình 1.1. Sơ đồ đồ thị RDF minh họa hệ thống quản lý môn học tại trường đại học](docs/tv1/hinh_1_1_so_do_rdf.png)
 
-    subgraph MH["MÔN HỌC"]
-        mon_ltdt["mon_ltdt - Lý thuyết đồ thị"]
-        mon_csd["mon_csd_lieu - Cơ sở dữ liệu"]
-        mon_python["mon_python - Lập trình Python"]
-    end
-
-    subgraph GV["GIẢNG VIÊN"]
-        gv_minh["gv_minh - Trần Minh"]
-        gv_lan["gv_lan - Nguyễn Thị Lan"]
-    end
-
-    khoa_cntt["Khoa CNTT"]
-    hk1_2026["Học kỳ 1 năm 2026"]
-    phong_b101["Phòng B1.01"]
-    phong_b102["Phòng B1.02"]
-
-    ten_ltdt["Literal: Lý thuyết đồ thị"]
-    ten_csd["Literal: Cơ sở dữ liệu"]
-    ten_python["Literal: Lập trình Python"]
-
-    sv_an -->|dang_ky_hoc| mon_ltdt
-    mon_ltdt -->|ten_mon| ten_ltdt
-    gv_minh -->|giang_day| mon_ltdt
-
-    sv_binh -->|dang_ky_hoc| mon_ltdt
-    sv_chi -->|dang_ky_hoc| mon_csd
-
-    mon_csd -->|ten_mon| ten_csd
-    mon_python -->|ten_mon| ten_python
-
-    gv_lan -->|giang_day| mon_csd
-    gv_minh -->|giang_day| mon_python
-
-    mon_ltdt -->|thuoc_khoa| khoa_cntt
-    mon_csd -->|thuoc_khoa| khoa_cntt
-    mon_python -->|thuoc_khoa| khoa_cntt
-
-    mon_ltdt -->|mo_trong_hoc_ky| hk1_2026
-
-    mon_ltdt -->|hoc_tai_phong| phong_b101
-    mon_csd -->|hoc_tai_phong| phong_b102
-```
-
-**Hình 1.** Sơ đồ đồ thị RDF minh họa hệ thống quản lý môn học tại trường đại học.
-
-Sơ đồ thể hiện hướng liên kết từ Subject đến Object, trong đó Predicate được ghi trên từng cạnh để mô tả ý nghĩa của mối quan hệ. Ba nút Literal thể hiện giá trị tên môn học, còn các đỉnh thực thể thể hiện những đối tượng được quản lý trong hệ thống.
+*Hình 1.1:* Sơ đồ đồ thị RDF minh họa hệ thống quản lý môn học tại trường đại học. Sơ đồ thể hiện hướng liên kết từ Subject đến Object, trong đó Predicate được ghi trên từng cạnh để mô tả ý nghĩa của mối quan hệ; ba nút viền nét đứt thể hiện giá trị tên môn học kiểu `Literal`, còn 12 đỉnh viền liền thể hiện các thực thể được quản lý trong hệ thống (mã nguồn Mermaid tham chiếu tại [DATA_TV1.md](DATA_TV1.md)).
 
 #### 1.3.5. Nhận xét về mô hình dữ liệu
 
@@ -224,17 +173,7 @@ Mô hình minh họa gồm 12 thực thể có định danh, 3 giá trị Litera
 
 Thông qua mô hình này, có thể nhận thấy RDF cho phép biểu diễn thông tin một cách linh hoạt bằng các bộ ba, trong đó một thực thể có thể tham gia nhiều mối quan hệ khác nhau. Điều này giúp việc mở rộng dữ liệu và khai thác thông tin trở nên thuận tiện.
 
-Bộ dữ liệu trên là dữ liệu giả lập phục vụ mục đích minh họa trong đồ án, không phải dữ liệu đăng ký học thực tế của trường đại học.
-
-Trong bước triển khai tiếp theo, Thành viên 2 sẽ sử dụng danh sách thực thể và bảng bộ ba này để xây dựng các đối tượng RDF bằng PyOxigraph và nạp dữ liệu vào Store. Đây là cơ sở để Thành viên 3 và Thành viên 4 thực hiện các thao tác truy vấn dữ liệu bằng SPARQL.
-
-### Tài liệu tham khảo cho Phần 1
-
-[1] W3C, RDF 1.1 Concepts and Abstract Syntax. https://www.w3.org/TR/rdf11-concepts/
-
-[2] Oxigraph, PyOxigraph Documentation. https://oxigraph.org/pyoxigraph/stable/index.html
-
-[3] Oxigraph, RDF Store Documentation. https://pyoxigraph.readthedocs.io/en/stable/store.html
+Bộ dữ liệu trên là dữ liệu giả lập phục vụ mục đích minh họa trong đồ án, không phải dữ liệu đăng ký học thực tế của trường đại học. Danh sách thực thể và bảng 15 bộ ba này là dữ liệu đầu vào chuẩn xuyên suốt từ Phần 2 đến Phần 5 của đồ án.
 
 
 ---
@@ -326,13 +265,11 @@ Kết quả kiểm tra thực tế:
 
 Bộ ba riêng chỉ phục vụ kiểm tra bảo toàn dữ liệu và nằm trong kho trong bộ nhớ của lần kiểm tra; chương trình chính vẫn khởi tạo bộ dữ liệu mẫu gồm 15 bộ ba.
 
-### 2.4. Ghi chú bàn giao cho TV1 và các thành viên
+### 2.4. Lưu ý kỹ thuật khi sử dụng kho dữ liệu
 
-* Hàm đã dùng đúng 15 dòng dữ liệu trong `DATA_TV1.md` của nhánh `tv1`; định danh và namespace `http://ueh.edu.vn/qlmh/` được giữ thống nhất để ghép truy vấn.
-* `DATA_TV1.md` là bảng tham chiếu. Hàm hiện khai báo dữ liệu trong mã Python, nên khi TV1 thay đổi bảng cần cập nhật tương ứng trong `tv2_nap_du_lieu`.
-* Chỉ truyền `NamedNode` cho định danh thực thể; ba tên môn học dùng `Literal`. Vì TV5 vẽ cả Literal nên đồ thị trực quan có 15 đỉnh, trong đó 12 là thực thể và 3 là giá trị tên môn.
-* `Store()` mặc định lưu trong bộ nhớ và không tạo tệp cơ sở dữ liệu. Khi truyền kho đã có dữ liệu, tổng số bộ ba có thể lớn hơn 15; hàm không xóa dữ liệu cũ.
-* Mã nạp dữ liệu TV2 nằm trong commit `7803bba`. Chi tiết bàn giao, lệnh chạy và danh sách ảnh đính kèm nằm ở [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU_BAN_GIAO_TV2.md).
+* Hàm `tv2_nap_du_lieu` sử dụng đúng 15 dòng dữ liệu chuẩn hóa trong `DATA_TV1.md`; toàn bộ định danh thực thể và không gian tên `http://ueh.edu.vn/qlmh/` được giữ đồng nhất cho các bước truy vấn SPARQL phía sau.
+* Chỉ truyền `NamedNode` cho định danh thực thể và cạnh quan hệ; ba tên môn học dùng `Literal`. Khi trực quan hóa toàn bộ bộ ba sang đồ thị, mô hình hiển thị tổng cộng 15 đỉnh gồm 12 thực thể và 3 nút giá trị tên môn.
+* `Store()` mặc định khởi tạo trong bộ nhớ RAM và không sinh tệp cơ sở dữ liệu rác trên ổ đĩa. Hàm bảo toàn dữ liệu có sẵn trong kho và tự động loại bỏ bộ ba trùng lặp khi nạp lại. Chi tiết đối chiếu lưu tại [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU_BAN_GIAO_TV2.md).
 
 ---
 
@@ -525,9 +462,9 @@ Cùng ý nghĩa có thể viết gọn bằng Property Path: `qlmh:sv_an qlmh:da
 
 Ba kết quả `False` ứng với ba lý do khác nhau: `sv_an` không đăng ký `mon_csd_lieu` nên không có cạnh trực tiếp (A5); `phong_b102` chỉ liên kết với `mon_csd_lieu`, mà từ `sv_an` không đi tới được đỉnh này (A5b); và các cạnh có hướng, nên có đường từ `sv_an` tới `khoa_cntt` không có nghĩa là có đường theo chiều ngược lại (A5c).
 
-![Hình 4.3. Kết quả chạy các truy vấn ASK](docs/tv4/ket_qua_ask.png)
+![Hình 4.1. Kết quả chạy các truy vấn ASK](docs/tv4/ket_qua_ask.png)
 
-*Hình 4.3:* Kết quả các truy vấn `ASK` khi chạy chương trình. Ảnh được dựng từ đúng đầu ra của chương trình, [log đầy đủ](docs/tv4/kiem_tra_tv4.txt).
+*Hình 4.1:* Kết quả các truy vấn `ASK` khi chạy chương trình, đối chiếu tại [log kiểm thử TV4](docs/tv4/kiem_tra_tv4.txt).
 
 ### 4.3. Tìm đường đi qua nhiều đỉnh liên tiếp
 
@@ -572,41 +509,29 @@ Chương trình còn chạy ba truy vấn bổ sung:
 
 **Giới hạn cần nhớ.** Property Path như `(...)+` chỉ cho biết đỉnh nào **đến được**, không trả về đường đi qua những đỉnh nào (B5 chỉ liệt kê đích, không có đỉnh trung gian). Muốn thấy đỉnh trung gian thì phải viết rõ từng mẫu bộ ba như B1 đến B4, nên số cạnh phải biết trước khi viết truy vấn. Vì vậy `ASK` và Property Path dùng để **kiểm tra tồn tại**, còn `SELECT` với các mẫu bộ ba liên tiếp dùng để **lấy các đỉnh của đường đi**. Bài toán tìm đường đi ngắn nhất độ dài tùy ý được TV5 giải bằng `networkx` ở Phần 5.
 
-![Hình 4.4. Kết quả chạy các truy vấn SELECT](docs/tv4/ket_qua_select.png)
+![Hình 4.2. Kết quả chạy các truy vấn SELECT](docs/tv4/ket_qua_select.png)
 
-*Hình 4.4:* Kết quả các truy vấn `SELECT` B1 đến B5 khi chạy chương trình.
+*Hình 4.2:* Kết quả các truy vấn `SELECT` từ B1 đến B5 khi chạy chương trình.
 
-### 4.4. Minh họa trực quan
+### 4.4. Minh họa trực quan các bước dò tìm đường đi
 
-Hai hình dưới đây vẽ lại đúng đồ thị 15 đỉnh, 15 cạnh của TV1 (dùng lại hàm dựng đồ thị và bố cục của TV5). Đường đi được lấy từ kết quả `SELECT` trên `Store`, không vẽ tay. Đỉnh bắt đầu có viền xanh lá, đỉnh trung gian viền cam, đỉnh đích viền tím; cạnh đang truy vấn màu đỏ, đánh số theo thứ tự đi; phần còn lại của đồ thị được làm mờ.
+Hai hình dưới đây vẽ lại đúng đồ thị 15 đỉnh, 15 cạnh của TV1 (dùng chung hàm dựng đồ thị và bố cục phân tầng của dự án). Đường đi được lấy trực tiếp từ kết quả `SELECT` trên `Store`. Đỉnh bắt đầu có viền xanh lá, đỉnh trung gian viền cam, đỉnh đích viền tím; cạnh đang truy vấn màu đỏ đánh số theo thứ tự duyệt; phần còn lại của đồ thị được làm mờ.
 
-![Hình 4.1. Đường đi sv_an → mon_ltdt → khoa_cntt](docs/tv4/hinh_4_1_duong_di_sv_an_den_khoa.png)
+![Hình 4.3. Đường đi sv_an → mon_ltdt → khoa_cntt](docs/tv4/hinh_4_1_duong_di_sv_an_den_khoa.png)
 
-*Hình 4.1:* Dò tìm đường đi `sv_an → mon_ltdt → khoa_cntt`. Bước (1): mẫu bộ ba thứ nhất tìm cạnh đi ra từ `sv_an`, được `?trung_gian = mon_ltdt` qua `dang_ky_hoc`. Bước (2): từ `mon_ltdt`, mẫu bộ ba thứ hai tìm cạnh đi tới `?dich`, `FILTER` giữ lại `khoa_cntt` qua `thuoc_khoa`. Hai mẫu dùng chung biến `?trung_gian` nên nối thành một chuỗi.
+*Hình 4.3:* Dò tìm đường đi `sv_an → mon_ltdt → khoa_cntt` (tương ứng truy vấn B1 và câu `ASK` A2). Bước (1): mẫu bộ ba thứ nhất tìm cạnh đi ra từ `sv_an`, được `?trung_gian = mon_ltdt` qua `dang_ky_hoc`. Bước (2): từ `mon_ltdt`, mẫu bộ ba thứ hai tìm cạnh đi tới `?dich`, `FILTER` giữ lại `khoa_cntt` qua `thuoc_khoa`. Hai mẫu dùng chung biến `?trung_gian` nên nối thành một chuỗi.
 
-![Hình 4.2. Đường đi sv_an → mon_ltdt → "Lý thuyết đồ thị"](docs/tv4/hinh_4_2_duong_di_sv_an_den_ten_mon.png)
+![Hình 4.4. Đường đi sv_an → mon_ltdt → "Lý thuyết đồ thị"](docs/tv4/hinh_4_2_duong_di_sv_an_den_ten_mon.png)
 
-*Hình 4.2:* Dò tìm đường đi `sv_an → mon_ltdt → "Lý thuyết đồ thị"`. Cạnh thứ hai là `ten_mon`, dẫn tới ô nét đứt là Literal. Ô này là giá trị văn bản gắn với môn học, không phải thực thể có định danh; `isLiteral` giúp phân biệt nó với các đích là thực thể như `khoa_cntt`, `hk1_2026`, `phong_b101`.
+*Hình 4.4:* Dò tìm đường đi `sv_an → mon_ltdt → "Lý thuyết đồ thị"` (tương ứng truy vấn B2 và câu `ASK` A3). Cạnh thứ hai là `ten_mon`, dẫn tới ô nét đứt là `Literal`. Ô này là giá trị văn bản gắn với môn học, không phải thực thể có định danh; hàm `isLiteral` giúp phân biệt nó với các đích thực thể như `khoa_cntt`, `hk1_2026`, `phong_b101`.
 
-Hình 4.1 tương ứng truy vấn B1 và câu `ASK` A2; Hình 4.2 tương ứng truy vấn B2 và câu `ASK` A3.
+### 4.5. Nhận xét và kiểm chứng thực nghiệm
 
-### 4.5. Nhận xét kết quả
-
-* Chương trình trả lời đúng cả ba loại câu hỏi: có quan hệ trực tiếp không, có đường đi nhiều cạnh không (kể cả tới Literal), và đường đi đó qua những đỉnh nào. Cả ba trường hợp `False` đều cho kết quả đúng như phân tích từ dữ liệu.
-* Cách ghép mẫu bộ ba và cách dùng Property Path dấu `/` cho cùng kết luận, cho thấy hai cách viết tương đương với đường đi có số cạnh cố định.
-* Trong mô hình quản lý môn học, các đường đi cho biết gián tiếp thông tin không có cạnh trực tiếp: sinh viên thuộc khoa nào (qua môn học), sinh viên học ở phòng nào hay học kỳ nào, và những môn khác cùng khoa với môn đã đăng ký.
-* Hạn chế: `SELECT` cần biết trước số cạnh, còn Property Path không trả về đỉnh trung gian. Kết quả kiểm thử thực tế nằm tại `docs/tv4/kiem_tra_tv4.txt`, cả 6 nhóm trường hợp đều đạt trên `pyoxigraph` 0.5.13.
-
-Chạy lại: `python main.py` (xem phần TV4), `python docs/tv4/kiem_tra_tv4.py` (kiểm thử), `python docs/tv4/ve_hinh_tv4.py` (vẽ lại hình).
-
-### 4.6. Ghi chú bàn giao
-
-Ngày hoàn thành: **05/12/2026**. Nhánh Git: **`tv4`**. Chi tiết: [GHI_CHU_BAN_GIAO_TV4.md](GHI_CHU_BAN_GIAO_TV4.md).
-
-Đã hoàn thiện hàm tv4_truy_van_nang_cao(store) trong main.py (giữ nguyên hai truy vấn có sẵn, thêm hai hàm phụ tv4_chay_ask, tv4_chay_select), viết Phần 4 này và mục TV4 trong TOM_TAT_ON_BAI.md.
-Hàm chỉ đọc Store và trả về dict kết quả để TV5 dùng lại. Môi trường kiểm thử: pyoxigraph 0.5.13.
-TV3 lấy bốn ảnh trong docs/tv4/ để làm Slide; TV5 gộp nhánh tv4 vào kho chung.
-Chạy lại: python main.py và python docs/tv4/kiem_tra_tv4.py (phải ra "TẤT CẢ ĐẠT").
+* Chương trình trả lời chính xác cả ba loại câu hỏi: có quan hệ trực tiếp không, có đường đi nhiều cạnh không (kể cả tới `Literal`), và đường đi đó đi qua những đỉnh trung gian nào. Cả ba trường hợp `False` đều cho kết quả đúng với tính chất đồ thị có hướng.
+* Cách ghép mẫu bộ ba qua biến trung gian và cách dùng Property Path dấu `/` cho cùng kết luận trên đường đi có độ dài cố định.
+* Trong bài toán quản lý môn học, truy vấn nhiều bước giúp suy ra tri thức liên kết gián tiếp: sinh viên thuộc khoa nào thông qua môn học đăng ký, học tại phòng nào và những môn học khác thuộc cùng khoa quản lý.
+* Hạn chế tự nhiên của SPARQL: câu lệnh `SELECT` cần chỉ định trước số bước cạnh muốn bóc tách đỉnh trung gian, còn toán tử Property Path `+` kiểm tra liên thông độ dài bất kỳ nhưng không trả về danh sách đỉnh trung gian. Bài toán tìm đường đi ngắn nhất tổng quát được giải quyết bổ sung bằng thuật toán đồ thị ở Phần 5.
+* Kiểm thử tự động bằng `python docs/tv4/kiem_tra_tv4.py` đạt trọn vẹn tất cả 6 nhóm trường hợp kiểm tra và đảm bảo `Store` không bị biến đổi sau truy vấn (chi tiết tại [GHI_CHU_BAN_GIAO_TV4.md](GHI_CHU_BAN_GIAO_TV4.md)).
 
 ---
 
@@ -662,7 +587,7 @@ Hàm `tv5_mo_rong_2_do_toc_do(so_bo_ba=5000)` tạo một `Store` riêng chứa 
 * **Truy vấn lần đầu:** chạy `SELECT ?sv WHERE { ?sv qlmh:dang_ky_hoc qlmh:mon_gia_lap_1 }`. Với 5000 bộ ba, kết quả phải là 100 dòng.
 * **Truy vấn trung bình:** lặp truy vấn trên 10 lần rồi lấy trung bình, để giảm sai lệch của lần chạy đầu.
 
-Số liệu đo trên máy của TV5 (điền từ log `docs/tv5/kiem_tra_tv5.txt` hoặc từ tab **Hiệu năng** của giao diện):
+Số liệu đo thực tế trên máy kiểm thử của nhóm (đối chiếu tại [docs/tv5/kiem_tra_tv5.txt](docs/tv5/kiem_tra_tv5.txt)):
 
 | Chỉ số với 5000 bộ ba | Kết quả |
 | :--- | :--- |
@@ -739,10 +664,28 @@ Script kiểm tra tự động các nội dung sau và in `KẾT QUẢ: Tất c�
 | SPARQL qua giao diện | `SELECT` trả về `Lý thuyết đồ thị`, `ASK` trả về `True`, câu sai và câu rỗng bị từ chối |
 | Giới hạn truy cập | Tệp ngoài danh sách cho phép (ví dụ `main.py`) không tải được qua giao diện |
 
-### 5.7. Ghi chú bàn giao
+### 5.7. Lưu ý kỹ thuật phần mở rộng và giao diện
 
-* Ba hàm `tv5_mo_rong_*` giữ nguyên tên và giá trị mặc định cũ, nên `python main.py` vẫn chạy như trước; các hàm giờ thêm giá trị trả về để giao diện dùng lại.
-* Bố trí phân tầng dựa trên tiền tố tên định danh. Đỉnh có tiền tố mới sẽ được xếp vào nhóm "Khác" cho tới khi thêm nhóm vào bảng `NHOM_DINH` trong `main.py`.
-* Đồ thị `networkx` dùng tên đỉnh làm khóa nên một thực thể trùng chữ với một Literal sẽ gộp làm một đỉnh. Dữ liệu mẫu hiện tại không gặp trường hợp này.
-* Các con số thời gian ở mục 5.3 cần điền từ lần chạy thật trên máy của nhóm.
-* Chi tiết bàn giao, lệnh chạy lại và danh sách ảnh đính kèm nằm ở [GHI_CHU_BAN_GIAO_TV5.md](GHI_CHU_BAN_GIAO_TV5.md).
+* Ba hàm `tv5_mo_rong_*` giữ nguyên tên hàm và giá trị tham số mặc định để luồng chạy tuần tự trong `python main.py` hoạt động liền mạch, đồng thời trả về dữ liệu có cấu trúc cho giao diện web tái sử dụng.
+* Bố trí phân tầng nhận diện nhóm đỉnh theo tiền tố định danh (`sv_`, `gv_`, `mon_`, `khoa_`, `hk`, `phong_`); các đỉnh có tiền tố mới tự động xếp vào nhóm `"Khác"` hoặc mở rộng dễ dàng trong bảng `NHOM_DINH` của `main.py`.
+* Chi tiết hướng dẫn vận hành giao diện và kiểm thử lưu tại [README_GIAO_DIEN.md](README_GIAO_DIEN.md) và [GHI_CHU_BAN_GIAO_TV5.md](GHI_CHU_BAN_GIAO_TV5.md).
+
+---
+
+## Kết luận chung
+
+Thông qua đồ án tìm hiểu hệ quản trị cơ sở dữ liệu đồ thị **Oxigraph** cùng thư viện **`pyoxigraph`** trên ngôn ngữ Python, nhóm đã giải quyết trọn vẹn từ cơ sở lý thuyết đến thực nghiệm ứng dụng trên bài toán Quản lý môn học tại trường đại học:
+
+1. **Về mô hình hóa lý thuyết đồ thị:** Làm rõ cách Oxigraph biểu diễn đồ thị có hướng có nhãn thông qua mô hình dữ liệu chuẩn **RDF**, trong đó mỗi bộ ba Chủ ngữ – Vị ngữ – Tân ngữ tạo thành một cạnh có hướng nối giữa các thực thể `NamedNode` hoặc từ thực thể tới giá trị thuộc tính `Literal`.
+2. **Về lưu trữ và truy vấn SPARQL:** Hiện thực quy trình nạp lô 15 bộ ba dữ liệu mẫu vào kho `Store`, khai thác linh hoạt ngôn ngữ **SPARQL** từ truy vấn cơ bản (`SELECT`, `WHERE`, `OPTIONAL`, `FILTER`) tìm đỉnh kế cận và lọc điều kiện đến truy vấn nâng cao (`ASK`, ghép chuỗi nhiều mẫu bộ ba và Property Path `/`, `+`) kiểm tra tính liên thông có hướng.
+3. **Về mở rộng thuật toán và trực quan hóa:** Kết nối dữ liệu từ Oxigraph sang `networkx`, `matplotlib`, `pyvis` và xây dựng giao diện web tương tác chạy cục bộ không cần cài đặt thêm thư viện ngoài, cho phép trực quan hóa đồ thị phân tầng, tìm đường đi ngắn nhất bằng duyệt chiều rộng và kiểm chứng tốc độ xử lý 5.000 bộ ba ở mức phần mười mili giây.
+
+---
+
+## Tài liệu tham khảo
+
+1. W3C (2014), *RDF 1.1 Concepts and Abstract Syntax*, https://www.w3.org/TR/rdf11-concepts/
+2. W3C (2013), *SPARQL 1.1 Query Language*, https://www.w3.org/TR/sparql11-query/
+3. Oxigraph Project, *Oxigraph & PyOxigraph Official Documentation*, https://oxigraph.org/pyoxigraph/stable/index.html
+4. NetworkX Developers, *NetworkX — Network Analysis in Python*, https://networkx.org/documentation/stable/
+5. West Health Institute, *PyVis — Interactive Network Visualizations*, https://pyvis.readthedocs.io/en/latest/

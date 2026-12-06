@@ -1,68 +1,85 @@
-# Tóm tắt ôn bài thuyết trình cho cả nhóm
+# Bản tóm tắt ôn bài thuyết trình và vấn đáp cho cả nhóm
 
-Tài liệu này giúp cả 5 thành viên hiểu nhanh luồng chạy từ đầu đến cuối của đồ án, sẵn sàng trả lời và thuyết trình khi giảng viên gọi ngẫu nhiên bất kỳ ai trong nhóm.
+Tài liệu này tổng hợp ngắn gọn mạch chạy từ đầu đến cuối của đồ án, tóm tắt phần việc riêng của từng thành viên và các câu hỏi giảng viên thường hỏi để cả 5 bạn đọc hiểu nhanh trước buổi thuyết trình.
 
-## Bức tranh tổng thể luồng dữ liệu
+## 1. Bức tranh tổng thể luồng dữ liệu xuyên suốt 5 phần
 
-Dữ liệu đi theo một đường thẳng xuyên suốt 5 thành viên:
+Toàn bộ chương trình trong [main.py](main.py) và giao diện web [giao_dien_tv5.py](giao_dien_tv5.py) đi theo một đường thẳng duy nhất:
 
-1. TV1 thiết kế bảng các bộ ba Chủ ngữ, Vị ngữ, Tân ngữ về chủ đề Quản lý môn học.
-2. TV2 chuyển từng dòng trong bảng của TV1 thành đối tượng `Quad` chứa `NamedNode` và `Literal`, rồi nạp vào kho `Store` của Oxigraph và trả về `store`.
-3. TV3 nhận `store` từ TV2, chạy truy vấn SPARQL `SELECT` với `WHERE` để lấy thông tin chi tiết và tìm các đỉnh kế cận.
-4. TV4 nhận `store` từ TV2, chạy truy vấn `ASK` để kiểm tra có liên thông giữa hai đỉnh hay không và tìm đường đi qua nhiều cạnh nối tiếp nhau.
-5. TV5 nhận `store` để vẽ đồ thị có hướng ra ảnh và file HTML, tìm đường đi ngắn nhất giữa hai đỉnh, đồng thời chạy thêm hàm đo tốc độ nạp và truy vấn 5000 bộ ba giả lập.
+1. **TV1 — Minh Khôi:** Thiết kế mô hình dữ liệu RDF cho bài toán Quản lý môn học gồm **12 thực thể**, **3 giá trị `Literal`**, **6 loại quan hệ**, tổng cộng **15 bộ ba** Chủ ngữ – Vị ngữ – Tân ngữ trong [DATA_TV1.md](DATA_TV1.md).
+2. **TV2 — Nhật Mai:** Cài đặt `pyoxigraph`, viết hàm `tv2_nap_du_lieu(store)` chuyển 15 bộ ba của TV1 thành đối tượng `Quad` chứa `NamedNode` và `Literal`, nạp lô vào `Store` bằng `store.extend(...)` rồi trả về `store`.
+3. **TV3 — Duy Lợi:** Nhận `store` từ TV2, viết hàm `tv3_truy_van_co_ban(store)` chạy các truy vấn SPARQL cơ bản dùng `SELECT`, `WHERE`, `OPTIONAL`, `FILTER` để tìm đỉnh kế cận và lọc dữ liệu; đồng thời xây dựng giao diện web tương tác và Slide phần 2.
+4. **TV4 — Vân Lâm:** Nhận `store` từ TV2, viết hàm `tv4_truy_van_nang_cao(store)` dùng lệnh `ASK` kiểm tra tính liên thông đúng/sai giữa hai đỉnh, ghép nhiều mẫu bộ ba và Property Path (`/`, `+`) để tìm đường đi qua nhiều đỉnh trung gian kèm 4 hình minh họa.
+5. **TV5 — Gia Mẫn:** Dựng khung Git, điều phối gộp mã nguồn, hoàn thiện 3 hàm mở rộng (`tv5_mo_rong_1_ve_do_thi` vẽ đồ thị phân tầng ra PNG/HTML, `tv5_mo_rong_2_do_toc_do` bấm giờ 5.000 bộ ba giả lập, `tv5_mo_rong_3_duong_di_ngan_nhat` tìm đường đi ít cạnh nhất bằng `nx.shortest_path`), đồng bộ báo cáo tổng và tài liệu ôn bài.
 
 ---
 
-## Phần tóm tắt riêng của từng thành viên
+## 2. Tóm tắt phần việc riêng của từng thành viên
 
-Mỗi thành viên sau khi viết xong code của mình hãy tự điền lại 3 đến 5 dòng thật ngắn gọn giải thích phần việc mình đã làm vào đúng mục bên dưới.
+### Mục TV1 — Minh Khôi: Lý thuyết RDF và bảng dữ liệu mẫu
 
-### Mục TV1: Lý thuyết RDF và bảng dữ liệu mẫu
+* **Phần mềm & mô hình:** Oxigraph là hệ quản trị cơ sở dữ liệu đồ thị hỗ trợ mô hình dữ liệu chuẩn **RDF** và ngôn ngữ truy vấn **SPARQL**, tích hợp vào Python qua thư viện `pyoxigraph`.
+* **Ánh xạ lý thuyết đồ thị:** Mỗi bộ ba `Subject – Predicate – Object` biểu diễn một cạnh có hướng nối từ đỉnh bắt đầu `Subject` sang đỉnh kết thúc hoặc giá trị `Object`, với tên cạnh là `Predicate`.
+* **Quy mô bộ dữ liệu mẫu:** Bài toán Quản lý môn học gồm **12 thực thể có định danh** (3 sinh viên, 3 môn học, 2 giảng viên, 1 khoa, 1 học kỳ, 2 phòng học) và **3 giá trị `Literal`** (tên tiếng Việt của 3 môn học), tạo thành **15 bộ ba RDF**.
+* **6 loại cạnh quan hệ:** `dang_ky_hoc`, `ten_mon` (dẫn tới `Literal`), `giang_day`, `thuoc_khoa`, `mo_trong_hoc_ky` và `hoc_tai_phong`.
+* **Tài liệu đối chiếu:** Bảng dữ liệu tại [DATA_TV1.md](DATA_TV1.md), sơ đồ tại `docs/tv1/hinh_1_1_so_do_rdf.png` và Phần 1 báo cáo.
 
-* Ý 1: Oxigraph là hệ quản trị cơ sở dữ liệu đồ thị hỗ trợ mô hình RDF và ngôn ngữ truy vấn SPARQL. Trong đồ án, nhóm sử dụng thư viện PyOxigraph trên Python để lưu trữ và truy vấn dữ liệu RDF.
+### Mục TV2 — Nhật Mai: Cài đặt `pyoxigraph` và nạp dữ liệu vào `Store`
 
-* Ý 2: RDF biểu diễn thông tin bằng bộ ba Subject – Predicate – Object. Subject là chủ ngữ, Predicate là quan hệ có hướng và Object là đối tượng kết thúc hoặc giá trị Literal.
+* **Thiết lập môi trường:** Tạo môi trường ảo `.venv`, cài thư viện từ `requirements.txt` (`pyoxigraph`, `networkx`, `matplotlib`, `pyvis`) và chạy kiểm chứng không lỗi phụ thuộc.
+* **Cơ chế hàm `tv2_nap_du_lieu(store=None)`:** Tự khởi tạo `Store()` trong bộ nhớ RAM nếu chưa truyền vào, hoặc nhận kho có sẵn, nạp dữ liệu rồi trả lại chính `store` đó cho TV3, TV4, TV5 dùng tiếp.
+* **Ánh xạ kiểu dữ liệu RDF:** Chủ ngữ và vị ngữ luôn bọc trong `NamedNode(BASE_URI + ten)` với tiền tố chung `http://ueh.edu.vn/qlmh/`; tân ngữ dùng `NamedNode` cho thực thể và dùng `Literal(...)` cho 3 tên môn học tiếng Việt.
+* **Nạp lô không trùng lặp:** Đóng gói từng dòng thành `Quad(chu_ngu, vi_ngu, tan_ngu)` đưa vào đồ thị mặc định qua `store.extend(...)` trong một giao dịch; `Store` tự loại bỏ bộ ba trùng và giữ nguyên dữ liệu cũ nếu gọi lại hàm.
+* **Tài liệu đối chiếu:** Hàm `tv2_nap_du_lieu` trong [main.py](main.py), script kiểm thử `docs/tv2/kiem_tra_tv2.py` và [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU_BAN_GIAO_TV2.md).
 
-* Ý 3: Nhóm chọn ví dụ quản lý môn học tại trường đại học, xây dựng mô hình gồm 12 thực thể có định danh và 3 giá trị Literal, với tổng cộng 15 bộ ba RDF.
+### Mục TV3 — Duy Lợi: Ngôn ngữ SPARQL, truy vấn cơ bản và giao diện tương tác
 
-* Ý 4: Các quan hệ chính gồm đăng ký học (dang_ky_hoc), giảng dạy (giang_day), thuộc khoa (thuoc_khoa), mở trong học kỳ (mo_trong_hoc_ky) và học tại phòng (hoc_tai_phong). Quan hệ ten_mon dùng để biểu diễn tên môn học dưới dạng Literal.
+* **Nguyên lý SPARQL:** Truy vấn bằng cách **so khớp mẫu đồ thị con** chứa các biến bắt đầu bằng dấu `?` (như `?sv`, `?mon`) trong khối `WHERE` với các bộ ba đang lưu trong `Store`, sau đó trích xuất các biến cần lấy qua `SELECT`.
+* **Tìm đỉnh kế cận & ghép mẫu:** Cố định `qlmh:mon_ltdt ?quan_he ?dinh_ke` để lấy đủ 4 đỉnh kề đi ra từ môn Lý thuyết đồ thị; dùng biến chung `?mon` nối hai mẫu bộ ba để lấy danh sách 3 lượt sinh viên đăng ký kèm tên môn.
+* **Xử lý khuyết cạnh với `OPTIONAL`:** Liệt kê cả 3 môn thuộc `khoa_cntt` kèm giảng viên và phòng học; nhờ `OPTIONAL`, môn `mon_python` chưa xếp phòng vẫn được giữ lại với nhãn `"Chưa xếp phòng"` thay vì bị loại bỏ.
+* **Lọc điều kiện với `FILTER`:** Minh họa lọc chuỗi bằng `CONTAINS` tìm môn có chữ `"Python"` hoặc `"dữ liệu"`, và lọc loại trừ `FILTER(?ban_cung_lop != qlmh:sv_an)` để tìm bạn học chung môn với `sv_an` là `sv_binh`.
+* **Giao diện web cục bộ:** Chạy `python giao_dien_tv5.py` mở máy chủ chuẩn Python không cần cài thêm thư viện, cho phép kéo thả đồ thị, tìm đường đi, đo hiệu năng và gõ chạy SPARQL trực tiếp trên trình duyệt.
 
-* Ý 5: TV1 chịu trách nhiệm xây dựng sơ đồ đồ thị, bảng dữ liệu mẫu và bàn giao cho TV2. TV2 sử dụng PyOxigraph để chuyển các định danh thực thể thành NamedNode, các giá trị văn bản thành Literal và nạp dữ liệu vào Store.
-### Mục TV2: Nạp dữ liệu vào Oxigraph Store
+### Mục TV4 — Vân Lâm: Truy vấn nâng cao `ASK` và đường đi nhiều cạnh
 
-* Em tạo môi trường ảo `.venv`, cài thư viện bằng `python -m pip install -r requirements.txt`, rồi chạy chương trình bằng `.venv/bin/python main.py` trên macOS.
-* Hàm `tv2_nap_du_lieu(store=None)` tạo kho trong bộ nhớ nếu chưa có, hoặc nhận và trả lại chính kho được truyền vào để TV3 đến TV5 dùng tiếp.
-* Em chuyển đủ 15 bộ ba của TV1 thành `Quad`: chủ ngữ và vị ngữ là `NamedNode` dùng chung `BASE_URI`; tân ngữ là `NamedNode` hoặc `Literal` cho ba tên môn tiếng Việt.
-* Em dùng `store.extend(...)` để nạp cả lô trong một giao dịch. Store giữ dữ liệu đã có và tự loại bộ ba trùng; gọi lại hàm trên kho mẫu vẫn có 15 bộ ba.
-* Kết quả mong đợi: TV3 tìm được tên môn `Lý thuyết đồ thị` của `sv_an`, TV4 kiểm tra bằng `ASK` trả về `True`, và TV5 tiếp tục vẽ đồ thị, tìm đường đi.
+* **Kiểm tra liên thông bằng `ASK`:** Chỉ trả về `True` hoặc `False` thông qua `bool(store.query(...))`. Kiểm chứng cả cạnh trực tiếp (`sv_an` → `mon_ltdt`: `True`), đường đi nhiều bước (`sv_an` → `khoa_cntt`: `True`) và 3 trường hợp `False` (không đăng ký, khác nhánh phòng học, đi ngược chiều cạnh từ `khoa_cntt` về `sv_an`).
+* **Hai cách viết đường đi nhiều cạnh:** Ghép các mẫu bộ ba nối tiếp qua biến chung (`qlmh:sv_an qlmh:dang_ky_hoc ?mon . ?mon qlmh:thuoc_khoa qlmh:khoa_cntt`) hoặc dùng Property Path dấu `/` cho số cạnh cố định và dấu `+` cho độ dài bất kỳ.
+* **Bóc tách đỉnh trung gian bằng `SELECT`:** Đặt biến ở cả cạnh lẫn đỉnh trung gian (`?quan_he_1`, `?trung_gian`, `?quan_he_2`, `?dich`) để in rõ từng chặng như `sv_an --[dang_ky_hoc]--> mon_ltdt --[thuoc_khoa]--> khoa_cntt` và dùng `FILTER(isLiteral(?ten))` khi đích là văn bản.
+* **Điểm khác biệt cốt lõi cần nhớ:** Toán tử Property Path `+` chỉ trả về **đỉnh đích đến được** chứ không cho biết đã đi qua những đỉnh trung gian nào; muốn lấy đỉnh trung gian bằng SPARQL phải khai báo tường minh từng bước cạnh.
+* **Tài liệu đối chiếu:** Hàm `tv4_truy_van_nang_cao` trong [main.py](main.py), 4 hình minh họa và bộ kiểm thử `docs/tv4/kiem_tra_tv4.py`.
 
-Ghi chú bàn giao và lệnh tái kiểm tra: [GHI_CHU_BAN_GIAO_TV2.md](GHI_CHU_BAN_GIAO_TV2.md). Hai ảnh minh chứng nằm trong `docs/tv2/`: `cai_dat_pyoxigraph.png` và `kiem_tra_nap_du_lieu.png`.
+### Mục TV5 — Gia Mẫn: Khung dự án, 3 phần mở rộng và tổng hợp báo cáo
 
-### Mục TV3: Truy vấn SPARQL cơ bản SELECT và WHERE
+* **Mở rộng 1 — Trực quan hóa đồ thị (`tv5_mo_rong_1_ve_do_thi`):** Quét toàn bộ `Store` sang `nx.DiGraph`, phân loại 7 nhóm màu theo tiền tố định danh và kiểu `Literal`, sắp xếp phân tầng 3 cột tối ưu giảm cạnh cắt nhau để xuất ảnh `do_thi_mon_hoc.png` và file tương tác `do_thi_mon_hoc.html` chuẩn UTF-8.
+* **Mở rộng 2 — Đo tốc độ thực nghiệm (`tv5_mo_rong_2_do_toc_do`):** Sinh tự động 5.000 bộ ba giả lập trên một `Store` độc lập, đo bằng `time.perf_counter` so sánh nạp từng bộ ba `add` (~`11.84 ms`) với nạp lô `extend` (~`12.85 ms`), và tốc độ truy vấn SPARQL lấy 100 kết quả (~`0.38 ms` lần đầu, trung bình 10 lần ~`0.09 ms`).
+* **Mở rộng 3 — Đường đi ngắn nhất (`tv5_mo_rong_3_duong_di_ngan_nhat`):** Khắc phục giới hạn độ dài cố định của SPARQL bằng cách trích đồ thị sang `networkx` và gọi `nx.shortest_path` (duyệt chiều rộng BFS cho đồ thị không trọng số), hỗ trợ cả chế độ có hướng mặc định và chế độ vô hướng (`vo_huong=True`, ghi rõ cạnh đi ngược chiều).
+* **Tài liệu đối chiếu:** Ba hàm `tv5_mo_rong_*` trong [main.py](main.py), `docs/tv5/kiem_tra_tv5.py`, báo cáo tổng hợp [BAO_CAO_CHUNG.md](BAO_CAO_CHUNG.md) và file Word `BAO_CAO_DO_AN_OXIGRAPH.docx`.
 
-* SPARQL truy vấn bằng cách đối chiếu mẫu bộ ba chứa biến dấu hỏi chấm như `?mon`, `?sv` trong khối `WHERE` với đồ thị có hướng đang lưu trong `Store` của Oxigraph, rồi lấy ra các biến cần thiết qua từ khóa `SELECT`.
-* Hàm `tv3_truy_van_co_ban(store)` nhận `store` có 15 bộ ba từ TV2, khai báo `PREFIX qlmh:` cho gọn đường dẫn và gọi `store.query(...)` để duyệt qua từng dòng kết quả trả về.
-* Truy vấn tìm đỉnh kế cận cố định đỉnh gốc `qlmh:mon_ltdt` và đặt biến ở cạnh cùng đỉnh đích, lấy ra đủ 4 đỉnh kề đi ra gồm `phong_b101`, `hk1_2026`, `khoa_cntt` và tên môn `Lý thuyết đồ thị`.
-* Truy vấn ghép nhiều mẫu kết hợp `OPTIONAL` liệt kê đủ cả 3 môn của `khoa_cntt` kèm giảng viên và phòng học, trong đó `mon_python` chưa có cạnh phòng học vẫn được giữ lại với nhãn `Chưa xếp phòng`.
-* Truy vấn dùng `FILTER` minh họa hai kiểu lọc thực tế: lọc văn bản bằng `CONTAINS` tìm các môn chứa chữ `Python` hoặc `dữ liệu`, và lọc loại trừ `!=` để tìm bạn học chung môn với `sv_an` là `sv_binh`.
+---
 
-### Mục TV4: Truy vấn nâng cao ASK và chuỗi nhiều cạnh
+## 3. Lệnh chạy nhanh khi lên bảng thuyết trình & Demo
 
-* Ý 1: `ASK` chỉ trả về `True` hoặc `False` để kiểm tra có tồn tại dữ liệu khớp hay không. TV4 dùng nó để hỏi "có đường đi giữa hai đỉnh không", ví dụ `sv_an` tới `mon_ltdt` là `True`, `sv_an` tới `phong_b102` là `False`.
-* Ý 2: Đường đi nhiều cạnh được kiểm tra bằng cách ghép các mẫu bộ ba dùng chung một biến (`sv_an dang_ky_hoc ?mon . ?mon thuoc_khoa khoa_cntt`), hoặc viết gọn bằng Property Path: dấu `/` cho số cạnh cố định, dấu `+` cho độ dài bất kỳ.
-* Ý 3: `SELECT` tìm đỉnh trung gian nhờ hai mẫu bộ ba dùng chung biến `?trung_gian`: mẫu 1 đi ra từ `sv_an`, mẫu 2 đi tiếp từ `?trung_gian`. Biến đặt ở vị trí quan hệ cũng cho biết tên cạnh. Property Path `+` thì chỉ cho biết đích đến được, không cho biết đỉnh trung gian.
-* Ý 4: Hai đường đi minh họa có thật trong dữ liệu: `sv_an → mon_ltdt → khoa_cntt` (qua `dang_ky_hoc` và `thuoc_khoa`) và `sv_an → mon_ltdt → "Lý thuyết đồ thị"` (qua `dang_ky_hoc` và `ten_mon`, đích là Literal).
-* Ý 5: Truy vấn cho biết thông tin gián tiếp như sinh viên thuộc khoa nào; cạnh có hướng nên `khoa_cntt` không đi ngược về `sv_an` (`False`).
+```bash
+# 1. Chạy một mạch toàn bộ chương trình dòng lệnh từ TV2 đến TV5
+python main.py
 
-Hàm nằm trong `main.py`: `tv4_truy_van_nang_cao`. Chạy kiểm thử: `python docs/tv4/kiem_tra_tv4.py`. Ghi chú bàn giao: [GHI_CHU_BAN_GIAO_TV4.md](GHI_CHU_BAN_GIAO_TV4.md). Hình minh họa: [Hình 4.1](docs/tv4/hinh_4_1_duong_di_sv_an_den_khoa.png) và [Hình 4.2](docs/tv4/hinh_4_2_duong_di_sv_an_den_ten_mon.png). Ảnh kết quả và log nằm trong `docs/tv4/`.
+# 2. Mở giao diện web trực quan trên trình duyệt (mặc định cổng 8000)
+python giao_dien_tv5.py
+```
 
-### Mục TV5: Dựng khung Git, 3 phần mở rộng và giao diện web
+---
 
-* Mở đầu dự án: Em dựng sẵn cấu trúc file `main.py` theo từng hàm nối tiếp nhau và hướng dẫn Git trong `README.md` để 4 bạn còn lại code mà không đè lên nhau.
-* Mở rộng 1: Hàm `tv5_mo_rong_1_ve_do_thi` quét từng bộ ba trong `Store` đưa sang `nx.DiGraph`, chia đỉnh theo nhóm màu (sinh viên, giảng viên, môn học, khoa, học kỳ, phòng học, Literal) rồi bố trí theo cột để ít cạnh cắt nhau và vẽ ra ảnh `do_thi_mon_hoc.png` cùng trang kéo thả `do_thi_mon_hoc.html`.
-* Mở rộng 2: Hàm `tv5_mo_rong_2_do_toc_do` tự sinh 5000 bộ ba giả lập vào một `Store` riêng và dùng `time.perf_counter` bấm giờ nạp bằng `add` so với `extend`, cùng giờ truy vấn SPARQL lần đầu và trung bình 10 lần, tính bằng mili giây.
-* Mở rộng 3: Hàm `tv5_mo_rong_3_duong_di_ngan_nhat` lấy các cạnh từ Oxigraph sang `nx.DiGraph` rồi gọi `nx.shortest_path` để in ra đường đi ít bước nhất giữa hai đỉnh; có chế độ vô hướng để đi ngược chiều cạnh khi đồ thị có hướng không có đường.
-* Giao diện web: chạy `python giao_dien_tv5.py` để xem đồ thị kéo thả, tô sáng đường đi, đo hiệu năng và chạy truy vấn SPARQL trên cùng `Store`. Giao diện chỉ dùng thư viện chuẩn của Python nên không cần cài thêm gì.
+## 4. Các câu hỏi vấn đáp giảng viên thường hỏi nhất
 
-Hướng dẫn dùng giao diện: [README_GIAO_DIEN.md](README_GIAO_DIEN.md). Ghi chú bàn giao: [GHI_CHU_BAN_GIAO_TV5.md](GHI_CHU_BAN_GIAO_TV5.md). Ảnh minh chứng nằm trong `docs/tv5/`.
+1. **Hỏi: Vì sao đồ thị có 12 thực thể nhưng khi vẽ bằng NetworkX lại hiện 15 đỉnh?**
+   * **Đáp:** Vì trong RDF, 3 giá trị văn bản `Literal` (`"Lý thuyết đồ thị"`, `"Cơ sở dữ liệu"`, `"Lập trình Python"`) nằm ở vị trí Tân ngữ (`Object`) cuối cạnh `ten_mon`. Khi biểu diễn trực quan mọi bộ ba thành cạnh nối Chủ ngữ → Tân ngữ, 3 `Literal` này tạo thành 3 nút lá viền nét đứt bên cạnh 12 đỉnh thực thể viền liền, tổng cộng là 15 đỉnh và 15 cạnh.
+2. **Hỏi: Sự khác nhau giữa `NamedNode` và `Literal` trong PyOxigraph là gì?**
+   * **Đáp:** `NamedNode` đại diện cho một tài nguyên hoặc mối quan hệ có mã định danh IRI duy nhất (có thể làm cả Chủ ngữ, Vị ngữ hoặc Tân ngữ để nối tiếp sang cạnh khác), còn `Literal` chỉ là giá trị dữ liệu thô như chuỗi chữ hoặc con số, chỉ đứng ở vị trí Tân ngữ (nút lá, không có cạnh đi ra).
+3. **Hỏi: Vì sao trong `Quad(s, p, o)` tên gọi là bộ bốn (Quad) trong khi lý thuyết RDF gọi là bộ ba (Triple)?**
+   * **Đáp:** Oxigraph quản lý một tập hợp đồ thị (RDF Dataset), thành phần thứ 4 của `Quad` là tên đồ thị con (`graph_name`). Khi bỏ trống thành phần thứ 4 như trong code của nhóm, bộ ba tự động được lưu vào đồ thị mặc định (`DefaultGraph`).
+4. **Hỏi: Lệnh `ASK` khác lệnh `SELECT` ở điểm nào?**
+   * **Đáp:** `ASK` chỉ kiểm tra sự tồn tại của mẫu khớp và dừng ngay khi tìm thấy kết quả đầu tiên để trả về `True` hoặc `False`, rất nhanh khi chỉ cần kiểm tra liên thông; còn `SELECT` tìm tất cả các phép gán thỏa mãn và trả về bảng giá trị của các biến.
+5. **Hỏi: Vì sao từ `sv_an` có đường đi tới `khoa_cntt` nhưng từ `khoa_cntt` về `sv_an` lại ra `False`? Và vì sao `sv_an` không có đường đi có hướng tới `gv_minh`?**
+   * **Đáp:** Vì đồ thị RDF là **đồ thị có hướng**. Mọi cạnh đều đi từ `sv_an` → `mon_ltdt` → `khoa_cntt` nên không thể đi ngược mũi tên từ `khoa_cntt` về `sv_an`. Tương tự, cạnh `giang_day` có chiều đi từ `gv_minh` → `mon_ltdt` (ngược chiều với `sv_an` → `mon_ltdt`), nên chỉ khi bật chế độ vô hướng (`vo_huong=True`) mới đi qua `mon_ltdt` tới `gv_minh` được.
+6. **Hỏi: Đã có SPARQL Property Path (`+`) rồi, tại sao Phần 5 vẫn cần thuật toán `shortest_path` của NetworkX?**
+   * **Đáp:** Toán tử `+` trong SPARQL chỉ cho biết đỉnh đích nào đến được từ đỉnh nguồn, hoàn toàn **không trả về danh sách các đỉnh trung gian hay đường đi ít cạnh nhất** với độ dài bất kỳ. Chuyển sang `nx.DiGraph` dùng duyệt theo chiều rộng (BFS) qua `nx.shortest_path` mới trích xuất được chính xác từng bước cạnh ngắn nhất giữa hai đỉnh bất kỳ.
