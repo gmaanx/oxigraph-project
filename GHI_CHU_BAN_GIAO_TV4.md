@@ -6,7 +6,7 @@ Nhánh Git: **`tv4`**. Phụ trách: truy vấn nâng cao `ASK` và đường đ
 
 * **Nền code:** dùng bản `oxigraph-project-tv5` vì đây là bản đầy đủ nhất. Bản `main` là khung cũ: thiếu hàm đồ thị dùng chung (`dung_do_thi`, `bo_tri_phan_tang`, `NHOM_DINH`), các hàm TV5 bản mới, giao diện web và `docs/tv5`. Không có chức năng nào của `main` bị mất khi dùng bản TV5.
 * **`main.py`:** thêm 2 hàm phụ `tv4_chay_ask`, `tv4_chay_select` và hằng `PREFIX_QLMH` (đặt ngay trên `tv4_truy_van_nang_cao`); bổ sung nhóm truy vấn A (ASK) và B (SELECT) vào vùng code của TV4. **Giữ nguyên** hai truy vấn có sẵn (ASK `sv_an`–`mon_ltdt`, SELECT chuỗi tới tên môn) và cách `main()` gọi hàm. Không sửa hàm của TV2, TV3, TV5.
-* Hàm trả về `dict` `{"ask": {...}, "select": {...}}` để giao diện TV5 dùng lại được; chỉ đọc `Store`, không tạo Store mới.
+* Hàm trả về `dict` `{"ask": {...}, "select": {...}}` để giao diện web dùng lại được; chỉ đọc `Store`, không tạo Store mới.
 * **`BAO_CAO_CHUNG.md`:** viết Phần 4 (4.1 đến 4.5), đổi trạng thái TV4 thành "Đã hoàn thành". **`TOM_TAT_ON_BAI.md`:** điền mục TV4 (5 ý).
 * **`docs/tv4/`:** 2 hình đường đi, 2 ảnh kết quả, log kiểm thử, log chạy toàn bộ, 2 script (`ve_hinh_tv4.py`, `kiem_tra_tv4.py`).
 

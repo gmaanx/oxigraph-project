@@ -1,292 +1,156 @@
-# Đồ án Oxigraph Quản lý môn học bằng Python
+# Hướng dẫn sử dụng giao diện web Oxigraph — Nhóm 4
 
-Bộ khung mã nguồn Python và tài liệu nhóm cho đồ án môn Lý thuyết đồ thị, tìm hiểu hệ quản trị cơ sở dữ liệu đồ thị Oxigraph thông qua thư viện `pyoxigraph`.
+Giao diện web chạy cục bộ, dùng để xem và thao tác với dữ liệu RDF trong `Store` của Oxigraph. Người dùng có thể xem đồ thị, bật các cạnh suy diễn từ `SPARQL CONSTRUCT`, tìm đường đi bằng BFS hoặc Dijkstra với trọng số RDF-star, đo hiệu năng, chạy truy vấn SPARQL và xuất dữ liệu sang năm định dạng RDF chuẩn W3C.
 
-## 1. Cấu trúc thư mục
+![Giao diện Oxigraph - Nhóm 4](docs/tv5/giao_dien_tong_quan.png)
 
-```text
-oxigraph/
-├── main.py              # File code chính chia sẵn hàm từ TV2 đến TV5
-├── giao_dien_tv5.py     # Máy chủ web cục bộ của giao diện TV5
-├── giao_dien/           # Trang web giao diện: index.html, style.css, app.js
-├── README_GIAO_DIEN.md  # Hướng dẫn chạy và sử dụng giao diện
-├── GHI_CHU_BAN_GIAO_TV5.md  # Ghi chú bàn giao của TV5
-├── docs/                # Ảnh, log và script kiểm tra của từng thành viên
-├── DATA_TV1.md          # Bảng dữ liệu mẫu 10 đến 15 đỉnh của TV1
-├── BAO_CAO_CHUNG.md     # Khung báo cáo chia sẵn từ Phần 1 đến Phần 5
-├── TOM_TAT_ON_BAI.md    # Tóm tắt ngắn gọn luồng chạy để ôn thi vấn đáp
-├── requirements.txt     # Danh sách các thư viện cần cài đặt
-├── .gitignore           # Danh sách thư mục và file Git tự động bỏ qua
-└── README.md            # Tài liệu hướng dẫn quy trình làm việc nhóm qua Git
-```
+---
 
-## 2. Phân công nhiệm vụ và thứ tự ghép nối
+## 1. Cài đặt và khởi chạy
 
-Tất cả thành viên cùng làm việc theo luồng truyền dữ liệu tuần tự từ TV1 đến TV5. Không tự ý đổi tên các hàm trong `main.py` để tránh gãy luồng gọi hàm khi gộp code.
+### Bước 1: Mở terminal tại thư mục dự án
 
-| Thành viên | Nhánh gợi ý | File và hàm phụ trách | Giai đoạn |
-| :--- | :--- | :--- | :--- |
-| **TV1** | `tv1` | File `DATA_TV1.md`, `BAO_CAO_CHUNG.md` Phần 1, `TOM_TAT_ON_BAI.md` Mục TV1 | Giai đoạn 1 |
-| **TV2** | `tv2` | Hàm `tv2_nap_du_lieu` trong `main.py`, Phần 2 báo cáo và tóm tắt TV2 | Giai đoạn 2 |
-| **TV3** | `tv3` | Hàm `tv3_truy_van_co_ban` trong `main.py`, Phần 3 báo cáo và tóm tắt TV3 | Giai đoạn 3 |
-| **TV4** | `tv4` | Hàm `tv4_truy_van_nang_cao` trong `main.py`, Phần 4 báo cáo và tóm tắt TV4 | Giai đoạn 3 |
-| **TV5** | `tv5` | Khung dự án ban đầu, 3 hàm `tv5_mo_rong_*` trong `main.py`, giao diện web (`giao_dien_tv5.py`, `giao_dien/`), Phần 5 báo cáo | Khởi tạo và tổng hợp |
+Mở thư mục dự án trong VS Code, rồi nhấn **``Ctrl + ` ``** để mở terminal.
 
-Lưu ý quan trọng khi sửa code:
-1. Chỉ sửa đúng vùng code và mục tài liệu được giao cho mình, không sửa nhầm sang hàm của bạn khác.
-2. Sau khi sửa xong nhớ chạy thử `python main.py` để chắc chắn chương trình vẫn chạy hết từ đầu đến cuối không báo lỗi.
+Không dùng nút **Run Code** ở góc trên bên phải VS Code vì nút này có thể chạy bằng Python ngoài môi trường ảo `.venv`.
 
-## 3. Lần đầu tham gia: Clone dự án và cài môi trường
+### Bước 2: Tạo môi trường ảo `.venv`
 
-Lệnh `git clone` **chỉ thực hiện đúng một lần duy nhất** lúc mới bắt đầu tải dự án về máy. Những ngày sau hoặc khi chờ tới lượt nhiệm vụ của mình, bạn **không cần xóa thư mục đi để clone lại**.
+Chỉ cần thực hiện bước này khi cài đặt lần đầu.
 
-### Bước 1: Chấp nhận lời mời cộng tác trên GitHub
-
-Trước khi thao tác, mở email hoặc truy cập https://github.com/gmaanx/oxigraph-project/invitations và bấm **Accept invitation** để tài khoản của bạn có quyền đẩy nhánh lên kho mã nguồn chung.
-
-### Bước 2: Tải dự án về máy tính
-
-Mở Terminal hoặc PowerShell tại thư mục muốn lưu bài rồi chạy:
-
-```bash
-git clone https://github.com/gmaanx/oxigraph-project.git
-cd oxigraph-project
-```
-
-Mặc định sau khi `git clone`, máy bạn sẽ tải về nhánh gốc `main`. Nếu muốn tải thêm một nhánh cụ thể của thành viên khác đã có trên GitHub về máy để xem hoặc chạy thử, dùng lệnh:
-
-```bash
-git fetch origin
-git switch ten_nhanh
-```
-
-### Bước 3: Tạo môi trường ảo và cài thư viện
-
-File `.gitignore` đã tự động bỏ qua cả `.venv` lẫn `venv`, nên thư mục môi trường ảo sẽ không bị đẩy nhầm lên GitHub. Thư viện `pyoxigraph` hoạt động ổn định từ Python 3.10 trở lên, vì vậy nếu máy cài nhiều phiên bản Python hãy ưu tiên dùng Python 3.12 hoặc 3.13.
-
-Trên Windows PowerShell:
+**Windows (PowerShell hoặc CMD):**
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
 ```
 
-Nếu PowerShell báo lỗi chính sách không cho chạy script kích hoạt, có thể gọi thẳng file trong `.venv` mà không cần kích hoạt:
+Có thể dùng `python -m venv .venv` nếu lệnh `python` trên máy đang trỏ tới Python 3.10 trở lên.
 
-```powershell
-.\.venv\Scripts\pip.exe install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-```
-
-Trên Windows CMD:
-
-```cmd
-py -3.12 -m venv .venv
-.venv\Scripts\activate.bat
-pip install -r requirements.txt
-```
-
-Trên macOS hoặc Linux:
+**macOS / Linux:**
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
 ```
 
-Sau khi cài xong thư viện, chạy thử chương trình khung ngay bằng lệnh:
+### Bước 3: Cài đặt thư viện
+
+Thực hiện khi cài đặt lần đầu hoặc khi tệp `requirements.txt` thay đổi.
+
+**Windows (PowerShell hoặc CMD):**
+
+```powershell
+.\.venv\Scripts\pip.exe install -r requirements.txt
+```
+
+**macOS / Linux:**
 
 ```bash
-python main.py
+./.venv/bin/pip install -r requirements.txt
 ```
 
-## 4. Khi tới lượt nhiệm vụ của bạn: Có cần clone lại không?
+### Bước 4: Khởi chạy máy chủ
 
-Câu trả lời là **KHÔNG cần clone lại**. Khi thành viên giai đoạn trước đã gộp code xong vào `main` và báo tới lượt bạn làm, bạn chỉ cần mở lại thư mục `oxigraph-project` đã có sẵn trên máy và làm theo một trong hai trường hợp dưới đây:
+**Windows (PowerShell hoặc CMD):**
 
-### Trường hợp 1: Bạn bắt đầu nhiệm vụ lần đầu và chưa tạo nhánh cá nhân
-
-Chuyển về nhánh `main`, kéo toàn bộ code mới nhất mà các bạn giai đoạn trước vừa hoàn thành về máy, sau đó mới tách nhánh riêng cho mình:
-
-```text
-                                       o===o===o  nhánh tv2 dùng git switch -c tv2
-                                      /
-o=========o=========o================o===> nhánh main sau khi git pull origin main
-  TV1 đã hoàn thành và gộp vào main
+```powershell
+.\.venv\Scripts\python.exe giao_dien_web.py
 ```
 
-Lệnh thực hiện cho ví dụ TV2:
+**macOS / Linux:**
 
 ```bash
-git switch main
-git pull origin main
-git switch -c tv2
+./.venv/bin/python giao_dien_web.py
 ```
 
-Thay `tv2` bằng tên nhánh của bạn theo bảng phân công ở Mục 2. Nhờ tạo nhánh sau khi `git pull origin main`, nhánh cá nhân của bạn sẽ có sẵn đầy đủ dữ liệu và code của các bạn làm trước.
+Các lệnh trên gọi trực tiếp Python trong `.venv`, nên không cần kích hoạt môi trường ảo trước.
 
-### Trường hợp 2: Bạn đã tạo nhánh cá nhân từ trước
+Trình duyệt sẽ tự mở địa chỉ `http://127.0.0.1:8000`. Nếu cổng `8000` đang được sử dụng, máy chủ sẽ chọn cổng kế tiếp. Giữ terminal mở trong lúc sử dụng giao diện. Để dừng máy chủ, quay lại terminal và nhấn **`Ctrl + C`**.
 
-Nếu bạn đã lỡ tạo nhánh cá nhân từ mấy hôm trước khi `main` chưa có code mới, hãy cập nhật code mới nhất từ `main` đắp sang nhánh của bạn:
+Có thể thêm các tùy chọn sau khi khởi chạy:
 
-```text
-o=========o====================o===> nhánh main dùng git pull origin main
-           \                    \
-            o======o=============o===o===> nhánh tv3 dùng git merge main rồi code tiếp
-             code cũ của TV3
+| Tùy chọn | Tác dụng |
+| :--- | :--- |
+| `--cong 9000` | Chạy máy chủ tại cổng chỉ định, ví dụ `9000` |
+| `--khong-mo-trinh-duyet` | Chạy máy chủ nhưng không tự mở trình duyệt |
+
+Ví dụ trên Windows:
+
+```powershell
+.\.venv\Scripts\python.exe giao_dien_web.py --cong 9000
+.\.venv\Scripts\python.exe giao_dien_web.py --khong-mo-trinh-duyet
 ```
 
-Lệnh thực hiện:
+---
 
-```bash
-git switch main
-git pull origin main
-git switch tv3
-git merge main
-```
+## 2. Sử dụng giao diện
 
-## 5. Hướng dẫn trực quan cách phân nhánh và chuyển nhánh
+### 2.1. Thanh công cụ phía trên và khung đồ thị bên trái
 
-Tuyệt đối không viết code trực tiếp khi đang đứng ở nhánh `main`. Sơ đồ luồng phân nhánh và gộp nhánh của cả nhóm như sau:
+| Điều khiển / Thao tác | Chức năng |
+| :--- | :--- |
+| **`15 bộ ba gốc` / `Mở rộng`** | Chuyển giữa bộ dữ liệu gốc gồm 15 bộ ba và bộ dữ liệu mở rộng. Bộ mở rộng có hai Named Graph theo học kỳ và chuỗi môn tiên quyết có trọng số RDF-star. |
+| **`CONSTRUCT +7`** | Hiện hoặc ẩn các cạnh suy diễn từ `SPARQL CONSTRUCT`. Các cạnh này được vẽ bằng nét đứt màu xanh lá. |
+| **`Phân tầng` / `Lực đẩy`** | Chọn cách bố trí đồ thị: xếp đỉnh thành ba cột theo tầng hoặc sắp xếp theo mô hình lực đẩy – lò xo. |
+| **Ô `Tìm đỉnh (/)`** | Nhấn `/` để đưa con trỏ vào ô tìm kiếm. Có thể tìm bằng chữ không dấu, chẳng hạn `ly thuyet` để tìm `Lý thuyết đồ thị`. Nhấn `Enter` để chọn kết quả. |
+| **Kéo thả và điều chỉnh khung nhìn** | Kéo đỉnh để đổi vị trí, kéo nền để di chuyển khung nhìn. Cuộn chuột hoặc dùng nút `−`, `+` để thu phóng; bấm `Khớp khung` để xem toàn bộ đồ thị. |
+| **Chú giải màu bên dưới đồ thị** | Bấm vào nhãn nhóm như `Sinh viên`, `Giảng viên`, `Môn học` để ẩn hoặc hiện các đỉnh thuộc nhóm đó. |
+| **Năm ô thống kê** | Hiển thị số bộ ba RDF, số đỉnh, số cạnh, tỷ lệ thực thể/literal và số quan hệ. |
 
-```text
-                TV1 soạn bảng dữ liệu              TV3 viết truy vấn cơ bản
-               o===o===o  nhánh tv1               o===o===o  nhánh tv3
-              /         \                        /         \
-o============o===========o============o=========o===========o===> nhánh main chuẩn
-              \                      /
-               o=======o=======o====o  nhánh tv2 gộp vào main
-                TV2 nạp dữ liệu vào Store
-```
+### 2.2. Các tab công cụ bên phải
 
-### Tạo nhánh mới bằng cờ `-c` hoặc `-b`
+#### Tab `Khám phá`
 
-Sau khi đã đứng ở bản `main` mới nhất, dùng một trong hai lệnh tương đương dưới đây để vừa tạo nhánh mới vừa chuyển sang nhánh đó. Ví dụ cho TV2:
+Tab này hiển thị thông tin của đỉnh đang chọn: mã đỉnh, nhóm màu, IRI đầy đủ, bậc vào, bậc ra và các cạnh nối với đỉnh. Thông tin cạnh có thể kèm nhãn `CONSTRUCT`, trọng số `w=...` và Named Graph theo học kỳ.
 
-```bash
-# Cách 1 dùng lệnh git switch kèm cờ -c viết tắt của create
-git switch -c tv2
+Bấm **`Đặt đỉnh đầu`** hoặc **`Đặt đỉnh cuối`** để dùng đỉnh đang chọn trong bài toán tìm đường.
 
-# Cách 2 dùng lệnh git checkout kèm cờ -b viết tắt của branch
-git checkout -b tv2
-```
+Bấm **`Xuất PNG & HTML`** để xuất đồ thị thành ảnh PNG và trang HTML tương tác. Thao tác này gọi chức năng `tv5_mo_rong_1_ve_do_thi`.
 
-### Kiểm tra nhánh hiện tại trước khi gõ code
+#### Tab `Đường đi`
 
-Luôn chạy lệnh dưới đây trước khi sửa file:
+Chọn **`BFS · Ít cạnh`** để tìm đường có ít cạnh nhất, hoặc **`Dijkstra · RDF-star`** để tìm đường có tổng trọng số nhỏ nhất.
 
-```bash
-git branch
-```
+Bấm **`Mẫu tiên quyết RDF-star`** để nạp bộ dữ liệu mở rộng và chọn sẵn cặp `mon_nhap_mon_lt → mon_do_an_tot_nghiep`. Đường tìm được sẽ được tô đỏ, kèm hiệu ứng chuyển động dọc theo đường đi.
 
-Màn hình sẽ hiện danh sách nhánh trên máy bạn như sau:
+Tích **`Đồ thị vô hướng`** nếu muốn tìm đường mà không xét chiều mũi tên, chẳng hạn từ `sv_an` đến `gv_minh`.
 
-```text
-  main
-* tv2
-```
+Bảng **`Lộ trình học Tô-pô`** chia các môn thành từng chặng dựa trên quan hệ tiên quyết. Nếu đồ thị có chu trình, bảng sẽ hiển thị cảnh báo.
 
-Phải chắc chắn dấu sao `*` đang nằm trước tên nhánh cá nhân của bạn như `* tv2` chứ không nằm trước `main`.
+#### Tab `Hiệu năng`
 
-### Chuyển qua lại giữa các nhánh đã tạo sẵn
+Nhập số lượng bộ ba từ `100` đến `200.000`, hoặc chọn nhanh một trong các mốc `1.000`, `5.000`, `20.000`, `100.000`, rồi bấm **`Đo tốc độ`**.
 
-Cờ `-c` và `-b` chỉ dùng duy nhất một lần lúc khởi tạo nhánh mới. Những ngày làm việc tiếp theo, khi nhánh đã có sẵn trên máy, chỉ gõ tên nhánh mà không thêm `-c` hay `-b`:
+Kết quả cho phép so sánh thời gian nạp dữ liệu bằng `add`, `extend`, `bulk_extend`, thời gian truy vấn SPARQL trung bình (`SPARQL TB`) và thời gian tra cứu qua `quads_for_pattern` ở phép đo chỉ mục POSG.
 
-```bash
-git switch tv2
-# Hoặc
-git checkout tv2
-```
+Phần **`RocksDB`** kiểm tra khả năng lưu dữ liệu trên đĩa: ghi tệp `.sst`, đóng kho, mở lại ở chế độ `read_only` và đối chiếu dữ liệu sau khi mở lại.
 
-Lưu ý trước khi chuyển sang nhánh khác, bạn nhớ lưu và `git commit` những gì đang sửa dở ở nhánh hiện tại.
+#### Tab `SPARQL`
 
-## 6. Lưu code, đẩy nhánh lên GitHub và gửi yêu cầu gộp code
+Chọn truy vấn mẫu hoặc tự nhập câu lệnh `SELECT`, `ASK`, `CONSTRUCT`. Trình truy vấn hỗ trợ cú pháp RDF-star `<<?s ?p ?o>>` và truy vấn Named Graph bằng `GRAPH ?hoc_ky`.
 
-Sau khi viết xong code trên nhánh cá nhân và chạy thử ổn định bằng `python main.py`, thực hiện lần lượt các bước sau để gửi yêu cầu gộp code vào `main`:
+Bấm **`Chạy truy vấn`** hoặc nhấn **`Ctrl + Enter`** để thực thi. Khi truy vấn dùng tiền tố `qlmh:` nhưng chưa khai báo, hệ thống sẽ tự bổ sung khai báo `PREFIX` tương ứng.
 
-### Bước 1: Kiểm tra lại các file đã sửa
+#### Tab `Bộ ba`
 
-```bash
-git status
-git diff
-```
+Trong biểu mẫu **`SPARQL Update`**, nhập `Chủ ngữ`, `Vị ngữ`, `Tân ngữ`. Có thể thêm `Trọng số`, `Named Graph` hoặc chọn `Literal` tùy theo dữ liệu cần nhập. Bấm **`Thêm (INSERT)`** để thêm bộ ba và cập nhật đồ thị.
 
-Đảm bảo chỉ có đúng những file thuộc nhiệm vụ của bạn bị thay đổi, không sửa nhầm sang phần của thành viên khác.
+Bấm biểu tượng **`×`** ở cuối một hàng để xóa bộ ba đó bằng `DELETE`. Bấm **`Khôi phục`** để đưa kho dữ liệu về trạng thái chuẩn.
 
-### Bước 2: Đóng gói thay đổi bằng git add và git commit
+Trong khung **`Xuất chuẩn W3C`**, chọn `Turtle`, `TriG`, `N-Triples`, `N-Quads` hoặc `JSON-LD` để xem dữ liệu xuất từ Oxigraph. Có thể sao chép nội dung hoặc bấm **`Tải tệp`** để lưu về máy.
 
-Chỉ `git add` đúng tên file bạn phụ trách để không đẩy nhầm các file nháp chạy thử:
+---
 
-```bash
-git add main.py BAO_CAO_CHUNG.md TOM_TAT_ON_BAI.md
-git commit -m "TV2 hoan thanh ham nap du lieu"
-```
+## 3. API nội bộ của `giao_dien_web.py`
 
-### Bước 3: Đồng bộ với main lần cuối và đẩy nhánh lên GitHub
+Trong bảng dưới đây, dấu `|` phân tách các giá trị có thể chọn cho một tham số; khi gọi API, chỉ truyền một giá trị.
 
-```bash
-git fetch origin
-git merge origin/main
-git push -u origin tv2
-```
-
-Thay `tv2` bằng tên nhánh của bạn. Từ lần đẩy thứ hai trở đi trên cùng nhánh đó, chỉ cần gõ ngắn gọn `git push` là đủ.
-
-### Bước 4: Tạo yêu cầu gộp code Pull Request trên GitHub
-
-Trên GitHub, thao tác xin gộp nhánh của bạn vào `main` được gọi là tạo **Pull Request**. Thực hiện chi tiết như sau:
-
-1. Mở trình duyệt truy cập https://github.com/gmaanx/oxigraph-project.
-2. **Cách nhanh ngay sau khi vừa push**: Ở đầu trang sẽ xuất hiện khung màu vàng hiện tên nhánh bạn vừa đẩy lên, bấm ngay nút màu xanh **Compare & pull request**.
-3. **Cách làm nếu không thấy khung màu vàng**:
-   * Bấm vào thẻ **Pull requests** trên thanh menu ngang hoặc vào thẳng https://github.com/gmaanx/oxigraph-project/pulls.
-   * Bấm nút màu xanh **New pull request** ở góc phải.
-   * Nhìn hai ô chọn nhánh, giữ nguyên ô bên trái **base** là **`main`** và bấm chọn ô bên phải **compare** là nhánh của bạn như **`tv2`**.
-   * Kéo xuống dưới xem lại phần code thay đổi rồi bấm nút xanh **Create pull request**.
-4. Tại trang điền thông tin:
-   * Ô tiêu đề ghi rõ mã thành viên và nội dung đã làm, ví dụ `TV2 hoan thanh ham nap du lieu`.
-   * Ô mô tả bên dưới ghi ngắn gọn kết quả chạy thử nếu cần.
-   * Bấm nút xanh **Create pull request** để hoàn tất gửi yêu cầu gộp code, sau đó nhắn lên nhóm chat để nhóm trưởng kiểm tra.
-
-Mẹo quan trọng: Nếu sau khi đã gửi Pull Request mà nhóm trưởng góp ý cần sửa lại vài dòng code, bạn **không cần đóng hay tạo lại Pull Request mới**. Bạn chỉ việc mở lại nhánh cá nhân dưới máy, sửa code, chạy lại `git add`, `git commit` và `git push` thì trang Pull Request cũ trên GitHub sẽ tự động cập nhật theo code mới nhất của bạn.
-
-## 7. Hướng dẫn duyệt và gộp code Merge vào nhánh main
-
-Nhóm trưởng kiểm tra kỹ thay đổi trước khi bấm gộp để tránh đè mất code ở các file dùng chung như `main.py` hoặc `BAO_CAO_CHUNG.md`.
-
-### Cách 1: Duyệt và gộp trực tiếp trên web GitHub
-
-1. Mở danh sách yêu cầu tại https://github.com/gmaanx/oxigraph-project/pulls và bấm vào Pull Request của thành viên.
-2. Mở thẻ **Files changed** để rà soát các dòng thêm mới màu xanh và dòng xóa đi màu đỏ, đảm bảo không xóa nhầm hàm của thành viên khác.
-3. Quay lại thẻ **Conversation**:
-   * Nếu hiện thông báo xanh **This branch has no conflicts with the base branch** thì bấm **Merge pull request** rồi bấm **Confirm merge**.
-   * Nếu hiện cảnh báo xung đột thì bấm nút **Resolve conflicts** ngay trên web, giữ lại phần code đúng của cả hai thành viên, xóa các dòng đánh dấu xung đột, sau đó bấm **Mark as resolved** rồi **Commit merge** và tiến hành **Merge pull request**.
-
-### Cách 2: Gộp bằng dòng lệnh trên máy tính
-
-Nếu muốn kéo nhánh của thành viên về chạy thử trên máy trước khi gộp vào `main`, dùng chuỗi lệnh sau:
-
-```bash
-git fetch origin
-git switch main
-git pull origin main
-git merge origin/tv2
-git push origin main
-```
-
-## 8. Một số lệnh cứu nguy thường gặp
-
-1. Lỡ tay sửa nhầm file khi chưa commit và muốn khôi phục file đó về nguyên trạng ban đầu:
-   ```bash
-   git restore ten_file.py
-   ```
-2. Muốn kiểm tra xem lịch sử các lần lưu commit trên nhánh hiện tại đã có những gì:
-   ```bash
-   git log --oneline -n 5
-   ```
-3. Muốn bỏ qua các thay đổi chưa kịp lưu để kéo mới hoàn toàn từ `main`:
-   ```bash
-   git switch main
-   git pull origin main
-   ```
+| Đường dẫn | Phương thức | Chức năng |
+| :--- | :---: | :--- |
+| `/api/do-thi?suy_dien=0\|1` | `GET` | Lấy dữ liệu đồ thị gồm đỉnh, cạnh, nhóm màu, bộ ba, Named Graph, lộ trình Tô-pô và thống kê. Với `suy_dien=1`, kết quả có thêm các cạnh suy diễn từ `CONSTRUCT`. |
+| `/api/duong-di?tu=...&den=...&vo_huong=0&thuat_toan=bfs\|dijkstra` | `GET` | Tìm đường đi bằng BFS hoặc Dijkstra với trọng số RDF-star. |
+| `/api/do-toc-do?so_bo_ba=5000` | `GET` | Đo hiệu năng của `add`, `extend`, `bulk_extend`, truy vấn SPARQL, tra cứu chỉ mục POSG và lưu trữ RocksDB. |
+| `/api/xuat-rdf?dinh_dang=turtle\|trig\|ntriples\|nquads\|jsonld` | `GET` | Xuất dữ liệu trong `Store` hiện tại sang định dạng RDF được chọn. |
+| `/api/sparql` | `POST` | Thực thi truy vấn `SELECT`, `ASK` hoặc `CONSTRUCT`. |
+| `/api/che-do-du-lieu` | `POST` | Chuyển giữa bộ dữ liệu `"goc"` gồm 15 bộ ba và bộ dữ liệu `"mo_rong"`. |
+| `/api/cap-nhat-bo-ba` | `POST` | Thêm hoặc xóa bộ ba bằng `SPARQL Update`. |
+| `/api/xuat-do-thi` | `POST` | Xuất đồ thị thành `do_thi_mon_hoc.png` và `do_thi_mon_hoc.html` trong thư mục `xuat_do_thi/`. |

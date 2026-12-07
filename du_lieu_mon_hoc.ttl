@@ -1,0 +1,20 @@
+@prefix qlmh: <http://ueh.edu.vn/qlmh/> .
+
+# Dữ liệu mẫu 15 bộ ba RDF — Đồ án Lý thuyết đồ thị (Oxigraph / PyOxigraph)
+# Bài toán: Quản lý môn học tại trường đại học (12 thực thể, 3 giá trị Literal, 6 loại quan hệ)
+
+qlmh:sv_an qlmh:dang_ky_hoc qlmh:mon_ltdt .
+qlmh:mon_ltdt qlmh:ten_mon "Lý thuyết đồ thị" .
+qlmh:gv_minh qlmh:giang_day qlmh:mon_ltdt .
+qlmh:sv_binh qlmh:dang_ky_hoc qlmh:mon_ltdt .
+qlmh:sv_chi qlmh:dang_ky_hoc qlmh:mon_csd_lieu .
+qlmh:mon_csd_lieu qlmh:ten_mon "Cơ sở dữ liệu" .
+qlmh:mon_python qlmh:ten_mon "Lập trình Python" .
+qlmh:gv_lan qlmh:giang_day qlmh:mon_csd_lieu .
+qlmh:gv_minh qlmh:giang_day qlmh:mon_python .
+qlmh:mon_ltdt qlmh:thuoc_khoa qlmh:khoa_cntt .
+qlmh:mon_csd_lieu qlmh:thuoc_khoa qlmh:khoa_cntt .
+qlmh:mon_python qlmh:thuoc_khoa qlmh:khoa_cntt .
+qlmh:mon_ltdt qlmh:mo_trong_hoc_ky qlmh:hk1_2026 .
+qlmh:mon_ltdt qlmh:hoc_tai_phong qlmh:phong_b101 .
+qlmh:mon_csd_lieu qlmh:hoc_tai_phong qlmh:phong_b102 .

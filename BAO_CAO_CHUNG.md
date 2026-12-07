@@ -2,15 +2,21 @@
 
 Đề tài: Tìm hiểu hệ quản trị cơ sở dữ liệu đồ thị Oxigraph qua thư viện `pyoxigraph` trên Python với bài toán Quản lý môn học tại trường đại học.
 
-## Thông tin phân công nhóm 5 thành viên
+## Thông tin phân công công việc (Nhóm 04)
 
-| Thành viên | Họ tên | Tài khoản GitHub | Nội dung phụ trách chính | Trạng thái |
-| :--- | :--- | :--- | :--- | :---: |
-| **TV1** | Minh Khôi | `lekhoi-lab` | Cơ sở lý thuyết Oxigraph & RDF, sơ đồ đồ thị và bảng 15 bộ ba dữ liệu mẫu, Slide phần 1 | Đã hoàn thành |
-| **TV2** | Nhật Mai | `khoaitimz` | Cài đặt môi trường `pyoxigraph`, hiện thực hàm `tv2_nap_du_lieu` nạp dữ liệu vào `Store` | Đã hoàn thành |
-| **TV3** | Duy Lợi | `loii00` | Lý thuyết SPARQL, hàm truy vấn cơ bản `tv3_truy_van_co_ban`, giao diện web tương tác và Slide phần 2 | Đã hoàn thành |
-| **TV4** | Vân Lâm | `lamnguyen31251022996-cmd` | Hàm truy vấn nâng cao `tv4_truy_van_nang_cao` với `ASK`, đường đi nhiều cạnh và hình minh họa các bước dò tìm | Đã hoàn thành |
-| **TV5** | Gia Mẫn | `gmaanx` | Khởi tạo khung Git, điều phối gộp mã nguồn, 3 phần mở rộng Python, đồng bộ báo cáo tổng và tóm tắt ôn bài | Đã hoàn thành |
+| Thành viên | Họ và tên | MSSV | Tài khoản GitHub | Nội dung phụ trách chính | Hoàn thành |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **TV1** | Minh Khôi | `[Điền MSSV]` | `lekhoi-lab` | Cơ sở lý thuyết Oxigraph & RDF, sơ đồ đồ thị, bảng 15 bộ ba dữ liệu mẫu (`du_lieu_mon_hoc.ttl`), Slide phần 1 | 100% |
+| **TV2** | Nhật Mai | `[Điền MSSV]` | `khoaitimz` | Cài đặt môi trường `pyoxigraph`, hiện thực hàm `tv2_nap_du_lieu` nạp dữ liệu vào `Store` | 100% |
+| **TV3** | Duy Lợi | `[Điền MSSV]` | `loii00` | Lý thuyết SPARQL, hàm truy vấn cơ bản `tv3_truy_van_co_ban`, thiết kế giao diện web tương tác kết nối máy chủ và Slide phần 2 | 100% |
+| **TV4** | Vân Lâm | `31251022996` | `lamnguyen31251022996-cmd` | Hàm truy vấn nâng cao `tv4_truy_van_nang_cao` với `ASK`, đường đi nhiều cạnh và hình minh họa các bước dò tìm | 100% |
+| **TV5** | Gia Mẫn | `[Điền MSSV]` | `gmaanx` | Khởi tạo khung Git, điều phối gộp mã nguồn, 3 phần mở rộng chuyên sâu Oxigraph (`CONSTRUCT`, `RDF-star`, `Named Graphs`, `RocksDB`, `Dijkstra`, `Tô-pô`, chuẩn W3C), đồng bộ báo cáo tổng và tóm tắt ôn bài | 100% |
+
+## Kiểm tra đạo văn
+
+Báo cáo, bộ dữ liệu mẫu và mã nguồn thực nghiệm do 5 thành viên Nhóm 04 trực tiếp xây dựng. Kết quả kiểm tra mức độ trùng lặp (đạo văn) của bản báo cáo hoàn chỉnh được đính kèm dưới đây:
+
+*[Chèn ảnh chụp màn hình kết quả kiểm tra đạo văn tại đây trước khi nộp lên LMS]*
 
 ---
 
@@ -157,7 +163,7 @@ Các bộ ba trên thể hiện sáu loại mối quan hệ chính:
 
 Các bộ ba có thể liên kết với nhau thông qua những thực thể xuất hiện ở nhiều vị trí khác nhau. Ví dụ, thực thể `mon_ltdt` vừa xuất hiện trong bộ ba mô tả sinh viên đăng ký học, vừa xuất hiện trong bộ ba mô tả giảng viên giảng dạy, khoa quản lý và học kỳ tổ chức.
 
-Điều này giúp tạo thành một đồ thị dữ liệu có nhiều mối liên kết thay vì những thông tin riêng lẻ, đồng thời tạo điều kiện cho việc truy vấn dữ liệu ở các phần tiếp theo của đồ án.
+Điều này giúp tạo thành một đồ thị dữ liệu có nhiều mối liên kết thay vì những thông tin riêng lẻ, đồng thời tạo điều kiện cho việc truy vấn dữ liệu ở các phần tiếp theo của đồ án. Toàn bộ 15 bộ ba trên cũng được xuất kèm dưới dạng tệp dữ liệu chuẩn W3C RDF Turtle tại `du_lieu_mon_hoc.ttl`.
 
 #### 1.3.4. Sơ đồ đồ thị có hướng minh họa
 
@@ -425,7 +431,7 @@ Hai khái niệm cần phân biệt xuyên suốt phần này:
 | Quan hệ trực tiếp | Hai đỉnh nối với nhau bằng **một** cạnh | `sv_an` → `mon_ltdt` |
 | Đường đi gián tiếp | Hai đỉnh nối với nhau qua **một hay nhiều đỉnh trung gian**, theo đúng chiều các cạnh | `sv_an` → `mon_ltdt` → `khoa_cntt` |
 
-Hàm giữ nguyên hai truy vấn đã có sẵn trong khung (một `ASK` quan hệ trực tiếp và một `SELECT` chuỗi hai cạnh), sau đó bổ sung thêm hai nhóm truy vấn A và B bên dưới. Hàm chỉ đọc dữ liệu từ `Store` của TV2, không ghi thêm bộ ba nào, và trả về `dict` kết quả có cấu trúc để giao diện của TV5 có thể dùng lại. Hai hàm phụ `tv4_chay_ask` và `tv4_chay_select` đặt ngay trước hàm chính, dùng để chạy truy vấn và gom kết quả.
+Hàm giữ nguyên hai truy vấn đã có sẵn trong khung (một `ASK` quan hệ trực tiếp và một `SELECT` chuỗi hai cạnh), sau đó bổ sung thêm hai nhóm truy vấn A và B bên dưới. Hàm chỉ đọc dữ liệu từ `Store` của TV2, không ghi thêm bộ ba nào, và trả về `dict` kết quả có cấu trúc để giao diện web có thể dùng lại. Hai hàm phụ `tv4_chay_ask` và `tv4_chay_select` đặt ngay trước hàm chính, dùng để chạy truy vấn và gom kết quả.
 
 ### 4.2. Kiểm tra sự tồn tại của đường đi bằng ASK
 
@@ -551,19 +557,19 @@ TV5 dựng khung dự án ban đầu gồm `main.py` chia sẵn hàm từ TV2 đ
 
 TV5 thực hiện đúng quy trình này cho nhánh `tv5`. Dữ liệu và code của TV2 đã có sẵn trong `main` nên phần mở rộng chạy được trên bộ 15 bộ ba mà TV2 nạp.
 
-### 5.2. Phần mở rộng 1: Trực quan hóa đồ thị từ Oxigraph
+### 5.2. Phần mở rộng 1: Trực quan hóa đồ thị, suy diễn `SPARQL CONSTRUCT` và tuần tự hóa chuẩn W3C
 
-Hàm `tv5_mo_rong_1_ve_do_thi(store, thu_muc_xuat=".")` thực hiện:
+Hàm `tv5_mo_rong_1_ve_do_thi(store, thu_muc_xuat=".")` cùng các hàm bổ trợ `tv5_suy_dien_construct(store)` và `tv5_xuat_dinh_dang_rdf(store, dinh_dang)` khai thác trực tiếp tầng mô hình hóa RDF của Oxigraph:
 
-1. Duyệt toàn bộ bộ ba trong `Store` và dựng đồ thị có hướng `nx.DiGraph` của thư viện `networkx` qua hàm `dung_do_thi`. Chủ ngữ là đỉnh bắt đầu, tân ngữ là đỉnh kết thúc, vị ngữ là nhãn của cạnh.
-2. Phân loại từng đỉnh vào một nhóm bằng `phan_loai_dinh`: tân ngữ là `Literal` thì thuộc nhóm giá trị, còn lại nhận nhóm theo tiền tố của tên định danh.
-3. Bố trí đỉnh bằng `bo_tri_phan_tang`: sinh viên và giảng viên ở cột trái, môn học ở cột giữa, các đỉnh còn lại ở cột phải. Thứ tự trong cột được chọn để ít cạnh cắt nhau (quét qua lại theo vị trí trung bình của đỉnh kề, rồi hoán đổi cặp đỉnh liền nhau nếu giảm được số cắt).
-4. Vẽ ảnh tĩnh `do_thi_mon_hoc.png` bằng `matplotlib` và xuất trang tương tác `do_thi_mon_hoc.html` bằng `pyvis` để kéo thả xem trên trình duyệt.
+1. **Dựng đồ thị phân tầng từ `Store`:** Duyệt toàn bộ bộ bốn `Quad` trong `Store` sang đồ thị có hướng `nx.DiGraph` qua hàm `dung_do_thi` (tự động nhận diện `DefaultGraph`, các `NamedGraph` và lọc bỏ các nút trung gian nội bộ khi dùng `RDF-star`). Phân loại từng đỉnh vào 7 nhóm màu theo tiền tố định danh hoặc kiểu `Literal`, sau đó bố trí phân tầng 3 cột tối ưu giảm cạnh cắt nhau bằng `bo_tri_phan_tang`.
+2. **Suy diễn tri thức ẩn bằng `SPARQL CONSTRUCT`:** Thay vì chỉ đọc bảng biến như `SELECT`, Oxigraph hỗ trợ câu lệnh `CONSTRUCT` sinh trực tiếp một đồ thị RDF mới gồm các cạnh ngầm định chưa từng nhập tay. Trên bộ 15 bộ ba gốc, `tv5_suy_dien_construct` tự động phát hiện **7 cạnh tri thức ẩn** thuộc 3 quan hệ mới (`sv_an ==[hoc_cung_lop]==> sv_binh`, giảng viên `day_sinh_vien`, sinh viên `hoc_tai_khoa`) mà không làm biến đổi 15 bộ ba gốc trong `Store`.
+3. **Tuần tự hóa đa định dạng chuẩn W3C:** Thông qua bộ xuất viết bằng Rust (`store.dump` và `pyoxigraph.serialize`), hàm `tv5_xuat_dinh_dang_rdf` xuất kho dữ liệu sống ra đủ **5 chuẩn W3C** gồm `Turtle (.ttl)`, `TriG (.trig)` (giữ nguyên các `Named Graphs`), `N-Triples (.nt)`, `N-Quads (.nq)` và `JSON-LD (.jsonld)`.
+4. **Xuất đồ thị tĩnh và tương tác:** Vẽ ảnh `do_thi_mon_hoc.png` bằng `matplotlib` và xuất trang tương tác `do_thi_mon_hoc.html` bằng `pyvis`.
 
 Bảng màu dùng chung cho ảnh PNG, trang HTML và giao diện web (màu nền nhạt, viền đậm cùng tông):
 
-| Nhóm đỉnh | Nhận diện | Số đỉnh |
-| :--- | :--- | :--- |
+| Nhóm đỉnh | Nhận diện | Số đỉnh (kho gốc) |
+| :--- | :--- | :---: |
 | Sinh viên | tiền tố `sv_` | 3 |
 | Giảng viên | tiền tố `gv_` | 2 |
 | Môn học | tiền tố `mon_` | 3 |
@@ -572,74 +578,80 @@ Bảng màu dùng chung cho ảnh PNG, trang HTML và giao diện web (màu nề
 | Phòng học | tiền tố `phong_` | 2 |
 | Giá trị Literal | kiểu `Literal`, viền nét đứt | 3 |
 
-Kết quả: 15 đỉnh và 15 cạnh, khớp với 15 bộ ba của TV1 (12 thực thể và 3 Literal).
+Kết quả trên kho gốc: **15 đỉnh và 15 cạnh gốc** (12 thực thể và 3 `Literal`), khi bật lớp suy diễn `CONSTRUCT` mở rộng lên **22 cạnh**.
 
 ![Hình 5.1. Đồ thị quản lý môn học được vẽ từ dữ liệu trong Oxigraph](docs/tv5/do_thi_mon_hoc.png)
 
 *Hình 5.1:* Đồ thị có hướng do hàm `tv5_mo_rong_1_ve_do_thi` xuất ra. Tên quan hệ ghi trên từng cạnh, chú giải màu ở dưới ảnh.
 
-### 5.3. Phần mở rộng 2: Đo tốc độ nạp và truy vấn
+### 5.3. Phần mở rộng 2: Thực nghiệm tốc độ nhân Rust, chỉ mục `POSG` và lưu trữ bền vững `RocksDB`
 
-Hàm `tv5_mo_rong_2_do_toc_do(so_bo_ba=5000)` tạo một `Store` riêng chứa các bộ ba giả lập dạng `sv_gia_lap_i` `dang_ky_hoc` `mon_gia_lap_(i mod 50)`, nên dữ liệu thật không bị ảnh hưởng. Thời gian đo bằng `time.perf_counter` và tính theo mili giây:
+Khác với các thư viện đồ thị thuần Python (như `rdflib`), thế mạnh cốt lõi của **Oxigraph** nằm ở **nhân xử lý viết bằng Rust**, hệ thống **chỉ mục hoán vị bộ bốn (`SPOG`, `POSG`, `OSPG`, `GSPO`)** và động cơ lưu trữ khóa-giá trị **RocksDB** trên ổ đĩa. Hàm `tv5_mo_rong_2_do_toc_do(so_bo_ba=5000, kiem_tra_rocksdb=True)` tạo kho giả lập độc lập và kiểm chứng đồng thời 6 chỉ số bằng `time.perf_counter`:
 
-* **Nạp bằng `add`:** thêm từng bộ ba trong vòng lặp.
-* **Nạp bằng `extend`:** nạp cả lô trong một giao dịch, cách TV2 dùng cho bộ dữ liệu mẫu.
-* **Truy vấn lần đầu:** chạy `SELECT ?sv WHERE { ?sv qlmh:dang_ky_hoc qlmh:mon_gia_lap_1 }`. Với 5000 bộ ba, kết quả phải là 100 dòng.
-* **Truy vấn trung bình:** lặp truy vấn trên 10 lần rồi lấy trung bình, để giảm sai lệch của lần chạy đầu.
+* **Ba cơ chế nạp dữ liệu:** So sánh `store.add` (thêm lẻ từng bộ ba), `store.extend` (nạp lô trong một giao dịch) và `store.bulk_extend` (cơ chế nạp khối tốc độ cao đặc trưng của nhân Rust khi đổ hàng chục ngàn tới hàng trăm ngàn bộ ba).
+* **Bộ máy SPARQL so với quét thẳng cây chỉ mục `POSG`:** Đối chiếu thời gian chạy câu lệnh `store.query("SELECT ?sv WHERE { ?sv qlmh:dang_ky_hoc qlmh:mon_gia_lap_1 }")` với thao tác gọi trực tiếp `store.quads_for_pattern(None, p, o)` — phương thức bỏ qua bước phân tích cú pháp chuỗi SPARQL để nhảy thẳng vào cây chỉ mục `POSG` (Predicate – Object – Subject – Graph).
+* **Kiểm chứng lưu trữ bền vững `RocksDB` trên ổ đĩa:** Mở `Store(thu_muc_dia)`, nạp 5.000 bộ ba, gọi `flush()` đẩy xuống các tệp `.sst` của RocksDB, đóng hoàn toàn đối tượng `Store`, sau đó mở lại ở chế độ chỉ đọc `Store.read_only(thu_muc_dia)` để xác nhận dữ liệu bảo toàn 100% sau khi tắt tiến trình.
 
 Số liệu đo thực tế trên máy kiểm thử của nhóm (đối chiếu tại [docs/tv5/kiem_tra_tv5.txt](docs/tv5/kiem_tra_tv5.txt)):
 
-| Chỉ số với 5000 bộ ba | Kết quả |
+| Chỉ số thực nghiệm với 5.000 bộ ba | Kết quả |
 | :--- | :--- |
-| Nạp bằng `add` | 11.84 ms |
-| Nạp bằng `extend` | 12.85 ms |
-| Truy vấn SPARQL lần đầu | 0.38 ms |
-| Truy vấn SPARQL trung bình 10 lần | 0.09 ms |
-| Số kết quả truy vấn | 100 |
+| Nạp từng bộ ba (`store.add`) | 6.27 ms |
+| Nạp lô theo giao dịch (`store.extend`) | 5.89 ms |
+| Nạp khối nhân Rust (`store.bulk_extend`) | 6.26 ms |
+| Truy vấn `SPARQL SELECT` trung bình 10 lần | 0.08 ms (100 kết quả) |
+| Quét trực tiếp chỉ mục `POSG` (`quads_for_pattern`) TB 10 lần | 0.034 ms (nhanh gấp ~2,3 lần SPARQL) |
+| Lưu đĩa `RocksDB` (`Store(path)` + `flush()`) | 66.16 ms (sinh 5 tệp `.sst`, 710.4 KB) |
+| Mở lại từ đĩa `Store.read_only(path)` & kiểm toàn vẹn | 16.23 ms (bảo toàn 5.000 / 5.000 bộ ba — 100%) |
 
-Cách đọc kết quả: thời gian phụ thuộc cấu hình máy và tải hệ thống lúc chạy nên cần đo vài lần và ghi giá trị ổn định. Có thể thử thêm 1000, 20000 hoặc 100000 bộ ba để quan sát thời gian tăng theo số bộ ba như thế nào.
+Cách đọc kết quả: ở quy mô lớn (20.000 – 100.000+ bộ ba trên ổ đĩa), `bulk_extend` giảm đáng kể chi phí khóa giao dịch so với `add`, trong khi chỉ mục `POSG` cho thời gian tra cứu ở mức vài chục micro-giây.
 
-### 5.4. Phần mở rộng 3: Đường đi ngắn nhất giữa hai đỉnh
+### 5.4. Phần mở rộng 3: Đường đi ngắn nhất `BFS` so với `Dijkstra` trên trọng số `RDF-star`, `Named Graphs` và sắp xếp `Tô-pô`
 
-Hàm `tv5_mo_rong_3_duong_di_ngan_nhat(store, dinh_dau, dinh_cuoi, vo_huong)` trích đồ thị từ `Store` rồi gọi `nx.shortest_path`. Thuật toán tìm đường đi ít cạnh nhất (duyệt theo chiều rộng vì các cạnh có trọng số như nhau). Hàm in ra thứ tự đỉnh và từng bước kèm tên quan hệ, đồng thời trả về `dict` để giao diện web dùng lại.
+Trong RDF truyền thống, mỗi cạnh `Subject – Predicate – Object` không có sẵn ô chứa trọng số số học. Oxigraph hỗ trợ chuẩn mới **RDF 1.2 / RDF-star** cho phép gắn siêu dữ liệu trực tiếp lên một cạnh theo cú pháp `<<?mon_truoc qlmh:tien_quyet ?mon_sau>> qlmh:trong_so ?do_kho`, đồng thời hỗ trợ **Named Graphs** (thành phần thứ 4 của `Quad`) để phân tách dữ liệu theo từng học kỳ (`GRAPH qlmh:hk1_2026`, `GRAPH qlmh:hk2_2026`) và **SPARQL Update** (`INSERT DATA` / `DELETE`) để cập nhật đồ thị sống.
 
-* **Chế độ mặc định (có hướng):** chỉ đi theo chiều của cạnh.
-* **Chế độ vô hướng (`vo_huong=True`):** bỏ qua chiều của cạnh; mỗi bước được ghi rõ là đi xuôi hay ngược chiều.
-* Nếu không có đường đi hoặc tên đỉnh không tồn tại, hàm thông báo rõ ràng thay vì dừng chương trình.
+TV5 xây dựng hàm `tv5_nap_du_lieu_mo_rong(store)` kế thừa nguyên vẹn 15 bộ ba chuẩn của TV1–TV4 và bổ sung đồ thị con môn học tiên quyết (`tien_quyet`) có trọng số `RDF-star` cùng 2 `Named Graphs` học kỳ, từ đó mở rộng hàm `tv5_mo_rong_3_duong_di_ngan_nhat(..., thuat_toan="bfs"|"dijkstra")` và hàm `tv5_thu_tu_hoc_topo(store)`:
 
-| Trường hợp thử | Kết quả |
+* **So sánh `BFS` (`nx.shortest_path`) và `Dijkstra` (`nx.dijkstra_path`):**
+  * `BFS` chỉ đếm số bước cạnh nên chọn nhánh đi tắt 2 bước `mon_nhap_mon_lt => mon_ctdl_nang_cao => mon_do_an_tot_nghiep`, nhưng tổng trọng số độ khó lên tới **10.0** (`5.0 + 5.0`).
+  * `Dijkstra` đọc trọng số `RDF-star` từ Oxigraph nên chọn lộ trình 3 bước `mon_nhap_mon_lt => mon_python => mon_ltdt => mon_do_an_tot_nghiep` có tổng trọng số tối ưu chỉ **7.0** (`2.0 + 3.0 + 2.0`).
+* **Sắp xếp Tô-pô (`Topological Sort`) và phát hiện chu trình:** Hàm `tv5_thu_tu_hoc_topo` rút trích đồ thị có hướng không chu trình (DAG) của quan hệ `tien_quyet`, dùng `nx.topological_generations` chia tự động thành **4 chặng học hợp lệ** (Chặng 1: `mon_nhap_mon_lt` → Chặng 2: `mon_ctdl_nang_cao`, `mon_python` → Chặng 3: `mon_csd_lieu`, `mon_ltdt` → Chặng 4: `mon_do_an_tot_nghiep`), đồng thời dùng `nx.find_cycle` cảnh báo ngay nếu dữ liệu cập nhật qua `SPARQL Update` tạo ra vòng lặp tiên quyết bất hợp lệ.
+
+| Trường hợp kiểm nghiệm | Kết quả |
 | :--- | :--- |
-| `sv_an` đến `Lý thuyết đồ thị`, có hướng | `sv_an => mon_ltdt => Lý thuyết đồ thị`, 2 bước |
-| `sv_an` đến `gv_minh`, có hướng | Không có đường đi (`gv_minh` chỉ có cạnh đi ra) |
-| `sv_an` đến `gv_minh`, vô hướng | `sv_an => mon_ltdt => gv_minh`, 2 bước, bước 2 đi ngược chiều cạnh `giang_day` |
-| `sv_an` đến một đỉnh không tồn tại | Thông báo không tìm thấy đỉnh |
+| Kho gốc: `sv_an` → `Lý thuyết đồ thị` (có hướng, `BFS`) | `sv_an => mon_ltdt => Lý thuyết đồ thị` (2 bước) |
+| Kho gốc: `sv_an` → `gv_minh` (có hướng / vô hướng) | Có hướng: không có đường; Vô hướng: 2 bước qua `mon_ltdt` (ngược chiều `giang_day`) |
+| Kho mở rộng: `mon_nhap_mon_lt` → `mon_do_an_tot_nghiep` (`BFS`) | 2 bước qua `mon_ctdl_nang_cao`, tổng trọng số `RDF-star` = **10.0** |
+| Kho mở rộng: `mon_nhap_mon_lt` → `mon_do_an_tot_nghiep` (`Dijkstra`) | 3 bước qua `mon_python => mon_ltdt`, tổng trọng số `RDF-star` tối ưu = **7.0** |
+| Sắp xếp Tô-pô trên đồ thị tiên quyết (`tv5_thu_tu_hoc_topo`) | Hợp lệ DAG, chia chính xác 4 chặng học tuần tự; tự động bắt chu trình khi chèn cạnh ngược |
 
-### 5.5. Giao diện web
+### 5.5. Giao diện web tương tác
 
-Để cả nhóm thao tác và trình bày trực quan hơn khi vấn đáp, TV5 xây dựng giao diện web chạy cục bộ bằng `python giao_dien_tv5.py`. Máy chủ chỉ dùng thư viện chuẩn của Python, phần hiển thị là HTML, CSS và JavaScript thuần nên không cần cài thêm thư viện và chạy được khi không có mạng. Dữ liệu và thuật toán lấy trực tiếp từ `main.py`, nên giao diện luôn khớp với kết quả khi chạy chương trình chính.
+Để cả nhóm thao tác và trình bày trực quan khi vấn đáp, TV3 thiết kế giao diện web tương tác nền sáng và kết nối với máy chủ cục bộ `python giao_dien_web.py`, tích hợp trực tiếp kho `Store` của TV1–TV4 cùng toàn bộ 3 gói mở rộng chuyên sâu Oxigraph của TV5 trong `main.py`. Máy chủ chỉ dùng thư viện chuẩn của Python, còn phần hiển thị là HTML, CSS và JavaScript thuần (hỗ trợ cả cấu trúc thư mục `giao_dien/` trên Git lẫn gói nén phẳng không tạo thư mục khi nộp bài).
 
 Các chức năng:
 
 | Khu vực | Chức năng |
 | :--- | :--- |
-| Đồ thị | Kéo thả đỉnh, phóng to thu nhỏ, hai kiểu bố trí (phân tầng và lực đẩy), tìm đỉnh không dấu, ẩn hiện từng nhóm màu, làm nổi bật đỉnh kề khi rê chuột |
-| Khám phá | Chi tiết đỉnh được chọn: nhóm, bậc vào và bậc ra, danh sách cạnh; nút xuất lại ảnh PNG và HTML |
-| Đường đi | Chọn hai đỉnh, tô sáng đường đi ngắn nhất trên đồ thị, liệt kê từng bước; tùy chọn bỏ qua chiều cạnh |
-| Hiệu năng | Chạy phần mở rộng 2 với số bộ ba tùy chọn, so sánh `add` với `extend`, lưu lịch sử các lần đo |
-| SPARQL | Chạy `SELECT`, `ASK`, `CONSTRUCT` trực tiếp trên `Store`, có sẵn các truy vấn mẫu và báo lỗi cú pháp |
-| Bộ ba | Bảng toàn bộ bộ ba, có ô lọc |
+| Thanh điều khiển Store | Chuyển đổi tức thì giữa **15 bộ ba gốc** và kho **Mở rộng** (`Named Graphs` + `RDF-star`); bật/tắt lớp cạnh suy diễn **`CONSTRUCT` (+7 cạnh)** ngay trên đồ thị |
+| Đồ thị | Kéo thả đỉnh, phóng to thu nhỏ, bố trí **Phân tầng** & **Lực đẩy**, tìm đỉnh không dấu (`/`), lọc nhóm màu, phân biệt trực quan cạnh gốc, cạnh `RDF-star` và cạnh nét đứt `CONSTRUCT` |
+| Khám phá | Chi tiết đỉnh được chọn (nhóm, IRI, bậc vào/ra, nhãn `CONSTRUCT`, trọng số `w` và `Named Graph` của từng cạnh); xuất ảnh PNG và trang HTML |
+| Đường đi | Đối sánh trực tiếp **`BFS · Ít cạnh`** và **`Dijkstra · RDF-star`**, nút thử nhanh lộ trình tiên quyết, hạt dẫn đường chuyển động và bảng **Lộ trình học Tô-pô (DAG)** |
+| Hiệu năng | Đo thực nghiệm `add`, `extend`, **`bulk_extend`**, **`SPARQL TB`**, **`Chỉ mục POSG` (`quads_for_pattern`)** và kiểm chứng lưu đĩa **`RocksDB`** (`.sst`, `read_only`, bảo toàn 100%) |
+| SPARQL | Chạy `SELECT`, `ASK`, `CONSTRUCT`, truy vấn trọng số **`RDF-star <<?s ?p ?o>>`** và truy vấn học kỳ **`Named Graph (GRAPH ?hk)`** |
+| Bộ ba | Cập nhật đồ thị sống bằng **`SPARQL Update`** (`INSERT DATA` / `DELETE`), lọc bộ ba không dấu và xuất trực tiếp **5 chuẩn W3C** (`Turtle`, `TriG`, `N-Triples`, `N-Quads`, `JSON-LD`) |
 
 ![Hình 5.2. Giao diện tổng quan](docs/tv5/giao_dien_tong_quan.png)
 
-*Hình 5.2:* Đồ thị bố trí phân tầng, chú giải nhóm màu và dải thống kê ở dưới.
+*Hình 5.2:* Đồ thị bố trí phân tầng trên nền sáng, thanh chuyển đổi dữ liệu Store, bật suy diễn `CONSTRUCT`, chú giải nhóm màu và dải thống kê.
 
 ![Hình 5.3. Tìm đường đi ngắn nhất trên giao diện](docs/tv5/giao_dien_duong_di.png)
 
-*Hình 5.3:* Đường đi `sv_an => mon_ltdt => Lý thuyết đồ thị` được tô sáng, các đỉnh còn lại mờ đi.
+*Hình 5.3:* Đối sánh đường đi ngắn nhất (`BFS` / `Dijkstra RDF-star`) được tô sáng trên đồ thị kèm lộ trình từng bước.
 
 ![Hình 5.4. Chạy truy vấn SPARQL trên giao diện](docs/tv5/giao_dien_sparql.png)
 
-*Hình 5.4:* Truy vấn mẫu liệt kê giảng viên và tên môn họ dạy.
+*Hình 5.4:* Chạy truy vấn `SPARQL` trực tiếp trên `Store` trong trình duyệt.
 
 Hướng dẫn cài đặt, cách dùng chi tiết và xử lý sự cố nằm trong [README_GIAO_DIEN.md](README_GIAO_DIEN.md).
 
@@ -648,21 +660,18 @@ Hướng dẫn cài đặt, cách dùng chi tiết và xử lý sự cố nằm 
 Chạy từ thư mục gốc dự án:
 
 ```bash
-python docs/tv5/kiem_tra_tv5.py | tee docs/tv5/kiem_tra_tv5.txt
+python docs/tv5/kiem_tra_tv5.py
 ```
 
 Script kiểm tra tự động các nội dung sau và in `KẾT QUẢ: Tất cả kiểm tra TV5 đều đạt.` khi đạt toàn bộ:
 
 | Nội dung kiểm tra | Kết quả mong đợi |
 | :--- | :--- |
-| Đồ thị dựng từ Store | 15 đỉnh, 15 cạnh, số đỉnh từng nhóm đúng theo bảng ở mục 5.2 |
-| Bố trí phân tầng | Mọi đỉnh có tọa độ trong đoạn từ 0 đến 1 |
-| Xuất ảnh | Tạo được `docs/tv5/do_thi_mon_hoc.png` |
-| Đường đi ngắn nhất | Đúng cả ba trường hợp ở mục 5.4 |
-| Đo tốc độ | Store có 5000 bộ ba, truy vấn trả về 100 kết quả |
-| Máy chủ giao diện | Trang chủ, `style.css` và `app.js` tải được; các API trả đúng dữ liệu |
-| SPARQL qua giao diện | `SELECT` trả về `Lý thuyết đồ thị`, `ASK` trả về `True`, câu sai và câu rỗng bị từ chối |
-| Giới hạn truy cập | Tệp ngoài danh sách cho phép (ví dụ `main.py`) không tải được qua giao diện |
+| Đồ thị gốc & `SPARQL CONSTRUCT` | 15 đỉnh, 15 cạnh gốc; suy diễn `CONSTRUCT` phát hiện đúng 7 cạnh ẩn (tổng 22 cạnh) mà không biến đổi `Store` |
+| Xuất 5 chuẩn W3C & ảnh đồ thị | Tuần tự hóa thành công `Turtle`, `TriG`, `N-Triples`, `N-Quads`, `JSON-LD` và xuất `docs/tv5/do_thi_mon_hoc.png` |
+| `BFS` vs `Dijkstra (RDF-star)` & `Tô-pô` | Đúng trên kho gốc; trên kho mở rộng `BFS` chọn 2 bước (`w=10.0`), `Dijkstra` chọn 3 bước (`w=7.0`), Tô-pô chia 4 chặng và bắt được chu trình |
+| Đo tốc độ Rust, `POSG` & `RocksDB` | 5.000 bộ ba đo đủ `add`, `extend`, `bulk_extend`, `SPARQL`, `quads_for_pattern` và mở lại `RocksDB` `read_only` bảo toàn 100% |
+| Máy chủ & các API mở rộng | `/api/do-thi`, `/api/duong-di`, `/api/do-toc-do`, `/api/sparql`, `/api/xuat-rdf`, `/api/che-do-du-lieu`, `/api/cap-nhat-bo-ba` đều đạt; chặn tệp ngoài danh sách (`404`) |
 
 ### 5.7. Lưu ý kỹ thuật phần mở rộng và giao diện
 
@@ -678,7 +687,7 @@ Thông qua đồ án tìm hiểu hệ quản trị cơ sở dữ liệu đồ th
 
 1. **Về mô hình hóa lý thuyết đồ thị:** Làm rõ cách Oxigraph biểu diễn đồ thị có hướng có nhãn thông qua mô hình dữ liệu chuẩn **RDF**, trong đó mỗi bộ ba Chủ ngữ – Vị ngữ – Tân ngữ tạo thành một cạnh có hướng nối giữa các thực thể `NamedNode` hoặc từ thực thể tới giá trị thuộc tính `Literal`.
 2. **Về lưu trữ và truy vấn SPARQL:** Hiện thực quy trình nạp lô 15 bộ ba dữ liệu mẫu vào kho `Store`, khai thác linh hoạt ngôn ngữ **SPARQL** từ truy vấn cơ bản (`SELECT`, `WHERE`, `OPTIONAL`, `FILTER`) tìm đỉnh kế cận và lọc điều kiện đến truy vấn nâng cao (`ASK`, ghép chuỗi nhiều mẫu bộ ba và Property Path `/`, `+`) kiểm tra tính liên thông có hướng.
-3. **Về mở rộng thuật toán và trực quan hóa:** Kết nối dữ liệu từ Oxigraph sang `networkx`, `matplotlib`, `pyvis` và xây dựng giao diện web tương tác chạy cục bộ không cần cài đặt thêm thư viện ngoài, cho phép trực quan hóa đồ thị phân tầng, tìm đường đi ngắn nhất bằng duyệt chiều rộng và kiểm chứng tốc độ xử lý 5.000 bộ ba ở mức phần mười mili giây.
+3. **Về khai thác chuyên sâu kiến trúc Oxigraph và thuật toán đồ thị:** Phát huy trọn vẹn các thế mạnh đặc trưng của Oxigraph gồm suy diễn đồ thị **`SPARQL CONSTRUCT`**, cập nhật sống **`SPARQL Update`**, quản lý đa đồ thị **`Named Graphs`**, gắn trọng số cạnh bằng **`RDF 1.2 / RDF-star`** để đối sánh **`BFS`** với **`Dijkstra`** kèm sắp xếp **`Tô-pô`**, tuần tự hóa **5 chuẩn W3C**, cũng như kiểm chứng thực nghiệm tốc độ nhân **Rust** (`bulk_extend`), cây chỉ mục hoán vị **`POSG`** (`quads_for_pattern`) và động cơ lưu trữ bền vững **`RocksDB`** trên ổ đĩa.
 
 ---
 

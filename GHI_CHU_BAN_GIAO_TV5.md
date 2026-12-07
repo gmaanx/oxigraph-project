@@ -6,7 +6,7 @@ Ngày hoàn thành: **04/12/2026**. Nhánh Git: **`tv5`**.
 
 * Nâng cấp ba hàm `tv5_mo_rong_*` trong `main.py`, giữ nguyên tên hàm và cách gọi trong `main()` để không gãy luồng của các thành viên khác.
 * Thêm các hàm dùng chung `phan_loai_dinh`, `dung_do_thi`, `bo_tri_phan_tang` và bảng nhóm màu `NHOM_DINH` để ảnh PNG, trang HTML và giao diện web cùng một bộ màu và cách bố trí.
-* Xây dựng giao diện web chạy cục bộ: `giao_dien_tv5.py` (máy chủ) và thư mục `giao_dien/` (`index.html`, `style.css`, `app.js`). Không thêm thư viện mới vào `requirements.txt`.
+* Phối hợp tích hợp máy chủ cục bộ `giao_dien_web.py` với giao diện tương tác của TV3 trong thư mục `giao_dien/` (`index.html`, `style.css`, `app.js`). Không thêm thư viện mới vào `requirements.txt`.
 * Viết [README_GIAO_DIEN.md](README_GIAO_DIEN.md) hướng dẫn cài đặt, chạy, sử dụng và xử lý sự cố.
 * Cập nhật Phần 5 của `BAO_CAO_CHUNG.md`, mục TV5 trong `TOM_TAT_ON_BAI.md`, sơ đồ thư mục trong `README.md` và `.gitignore`.
 * Thêm script kiểm tra `docs/tv5/kiem_tra_tv5.py` và các ảnh minh chứng trong `docs/tv5/`.
@@ -15,9 +15,9 @@ Ngày hoàn thành: **04/12/2026**. Nhánh Git: **`tv5`**.
 
 | Hàm | Trước | Sau |
 | :--- | :--- | :--- |
-| `tv5_mo_rong_1_ve_do_thi(store, thu_muc_xuat=".")` | Một màu cho mọi đỉnh, bố trí ngẫu nhiên bằng `spring_layout` | Mỗi nhóm một màu, bố trí phân tầng ít cắt cạnh, mũi tên dừng đúng viền nhãn, có chú giải; trả về đồ thị `nx.DiGraph` |
-| `tv5_mo_rong_2_do_toc_do(so_bo_ba=5000)` | Đo nạp bằng `add` và một lần truy vấn | Thêm đo nạp bằng `extend`, trung bình 10 lần truy vấn, tham số số bộ ba; trả về `dict` số liệu |
-| `tv5_mo_rong_3_duong_di_ngan_nhat(store, dinh_dau, dinh_cuoi, vo_huong)` | Hai đỉnh gán cứng, chỉ in ra màn hình | Hai đỉnh truyền được, có chế độ vô hướng, báo lỗi rõ khi không có đường hoặc sai tên đỉnh; trả về `dict` kết quả |
+| `tv5_mo_rong_1_ve_do_thi`, `tv5_suy_dien_construct`, `tv5_xuat_dinh_dang_rdf` | Một màu cho mọi đỉnh, bố trí ngẫu nhiên bằng `spring_layout` | Phân tầng 7 nhóm màu ít cắt cạnh, suy diễn `SPARQL CONSTRUCT` (+7 cạnh ẩn) và tuần tự hóa 5 chuẩn W3C (`Turtle`, `TriG`, `N-Triples`, `N-Quads`, `JSON-LD`) |
+| `tv5_mo_rong_2_do_toc_do(so_bo_ba=5000, kiem_tra_rocksdb=True)` | Đo nạp bằng `add` và một lần truy vấn | Đo đủ `add`, `extend`, `bulk_extend` (nhân Rust), `SPARQL` so với quét chỉ mục `POSG` (`quads_for_pattern`) và kiểm chứng lưu đĩa bền vững `RocksDB` (`Store.read_only`) |
+| `tv5_mo_rong_3_duong_di_ngan_nhat`, `tv5_nap_du_lieu_mo_rong`, `tv5_thu_tu_hoc_topo`, `tv5_cap_nhat_bo_ba` | Hai đỉnh gán cứng, chỉ chạy BFS không trọng số | Đối sánh `BFS` với `Dijkstra` đọc trọng số `RDF 1.2 / RDF-star`, quản lý 2 `Named Graphs` học kỳ, sắp xếp `Tô-pô` phát hiện chu trình và cập nhật sống `SPARQL Update` |
 
 Giá trị mặc định giữ nguyên hành vi cũ nên `python main.py` vẫn chạy như trước. Cạnh có hai quan hệ khác nhau trên cùng một cặp đỉnh được gộp thành một cạnh có nhãn `quan_he_1 / quan_he_2` thay vì bị ghi đè.
 
@@ -27,7 +27,7 @@ Giá trị mặc định giữ nguyên hành vi cũ nên `python main.py` vẫn 
 git switch tv5
 source .venv/bin/activate        # Windows: .\.venv\Scripts\Activate.ps1
 python main.py                   # chạy toàn bộ chương trình TV2 đến TV5
-python giao_dien_tv5.py          # mở giao diện web
+python giao_dien_web.py          # mở giao diện web
 python docs/tv5/kiem_tra_tv5.py | tee docs/tv5/kiem_tra_tv5.txt
 ```
 
@@ -66,4 +66,4 @@ python docs/tv5/kiem_tra_tv5.py | tee docs/tv5/kiem_tra_tv5.txt
 
 ## Nội dung nhắn nhóm
 
-> TV5 đã hoàn thành trên nhánh `tv5`: nâng cấp ba hàm mở rộng (vẽ đồ thị phân tầng theo màu nhóm, đo tốc độ `add` so với `extend`, đường đi ngắn nhất có chế độ vô hướng) và làm giao diện web chạy bằng `python giao_dien_tv5.py`, không cần cài thêm thư viện. Giao diện có đồ thị kéo thả, tìm đường đi, đo hiệu năng, chạy SPARQL và bảng bộ ba. Hướng dẫn nằm ở `README_GIAO_DIEN.md`. TV3 và TV4 nên dùng tab SPARQL để thử truy vấn nhanh; nếu có thể, cho hàm của mình `return` kết quả để sau này giao diện hiển thị được. Sau khi ghép nhánh, mọi người chạy `python docs/tv5/kiem_tra_tv5.py` để kiểm tra lại.
+> TV5 đã hoàn thành trên nhánh `tv5`: nâng cấp ba hàm mở rộng (vẽ đồ thị phân tầng theo màu nhóm, đo tốc độ `add` so với `extend`, đường đi ngắn nhất có chế độ vô hướng) và làm giao diện web chạy bằng `python giao_dien_web.py`, không cần cài thêm thư viện. Giao diện có đồ thị kéo thả, tìm đường đi, đo hiệu năng, chạy SPARQL và bảng bộ ba. Hướng dẫn nằm ở `README_GIAO_DIEN.md`. TV3 và TV4 nên dùng tab SPARQL để thử truy vấn nhanh; nếu có thể, cho hàm của mình `return` kết quả để sau này giao diện hiển thị được. Sau khi ghép nhánh, mọi người chạy `python docs/tv5/kiem_tra_tv5.py` để kiểm tra lại.

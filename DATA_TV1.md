@@ -64,7 +64,7 @@ Mỗi bộ ba gồm ba thành phần: Chủ ngữ (Subject), Vị ngữ (Predica
 - `mo_trong_hoc_ky`: Môn học được mở trong một học kỳ.
 - `hoc_tai_phong`: Môn học được tổ chức tại một phòng học.
 
-Tổng cộng có 15 bộ ba dữ liệu RDF. Các bộ ba có quan hệ với nhau tạo thành một đồ thị có hướng, thể hiện sự liên kết giữa các đối tượng trong hệ thống quản lý môn học.
+Tổng cộng có 15 bộ ba dữ liệu RDF (được xuất kèm dưới dạng tệp chuẩn W3C RDF Turtle tại `du_lieu_mon_hoc.ttl`). Các bộ ba có quan hệ với nhau tạo thành một đồ thị có hướng, thể hiện sự liên kết giữa các đối tượng trong hệ thống quản lý môn học.
 
 ## 4. Sơ đồ đồ thị có hướng minh họa
 

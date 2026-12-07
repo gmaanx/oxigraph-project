@@ -4,13 +4,13 @@ Tài liệu này tổng hợp ngắn gọn mạch chạy từ đầu đến cu�
 
 ## 1. Bức tranh tổng thể luồng dữ liệu xuyên suốt 5 phần
 
-Toàn bộ chương trình trong [main.py](main.py) và giao diện web [giao_dien_tv5.py](giao_dien_tv5.py) đi theo một đường thẳng duy nhất:
+Toàn bộ chương trình trong [main.py](main.py) và giao diện web [giao_dien_web.py](giao_dien_web.py) đi theo một đường thẳng duy nhất:
 
 1. **TV1 — Minh Khôi:** Thiết kế mô hình dữ liệu RDF cho bài toán Quản lý môn học gồm **12 thực thể**, **3 giá trị `Literal`**, **6 loại quan hệ**, tổng cộng **15 bộ ba** Chủ ngữ – Vị ngữ – Tân ngữ trong [DATA_TV1.md](DATA_TV1.md).
 2. **TV2 — Nhật Mai:** Cài đặt `pyoxigraph`, viết hàm `tv2_nap_du_lieu(store)` chuyển 15 bộ ba của TV1 thành đối tượng `Quad` chứa `NamedNode` và `Literal`, nạp lô vào `Store` bằng `store.extend(...)` rồi trả về `store`.
 3. **TV3 — Duy Lợi:** Nhận `store` từ TV2, viết hàm `tv3_truy_van_co_ban(store)` chạy các truy vấn SPARQL cơ bản dùng `SELECT`, `WHERE`, `OPTIONAL`, `FILTER` để tìm đỉnh kế cận và lọc dữ liệu; đồng thời xây dựng giao diện web tương tác và Slide phần 2.
 4. **TV4 — Vân Lâm:** Nhận `store` từ TV2, viết hàm `tv4_truy_van_nang_cao(store)` dùng lệnh `ASK` kiểm tra tính liên thông đúng/sai giữa hai đỉnh, ghép nhiều mẫu bộ ba và Property Path (`/`, `+`) để tìm đường đi qua nhiều đỉnh trung gian kèm 4 hình minh họa.
-5. **TV5 — Gia Mẫn:** Dựng khung Git, điều phối gộp mã nguồn, hoàn thiện 3 hàm mở rộng (`tv5_mo_rong_1_ve_do_thi` vẽ đồ thị phân tầng ra PNG/HTML, `tv5_mo_rong_2_do_toc_do` bấm giờ 5.000 bộ ba giả lập, `tv5_mo_rong_3_duong_di_ngan_nhat` tìm đường đi ít cạnh nhất bằng `nx.shortest_path`), đồng bộ báo cáo tổng và tài liệu ôn bài.
+5. **TV5 — Gia Mẫn:** Dựng khung Git, điều phối gộp mã nguồn, phát triển chuyên sâu 3 phần mở rộng khai thác đặc sản của Oxigraph (`tv5_mo_rong_1_ve_do_thi` + suy diễn `SPARQL CONSTRUCT` + xuất 5 chuẩn W3C; `tv5_mo_rong_2_do_toc_do` đo nhân Rust `bulk_extend`, chỉ mục `POSG` `quads_for_pattern` và lưu đĩa `RocksDB`; `tv5_mo_rong_3_duong_di_ngan_nhat` đối sánh `BFS` với `Dijkstra` đọc trọng số `RDF-star`, `Named Graphs`, `SPARQL Update` và sắp xếp `Tô-pô`), đồng bộ báo cáo tổng và tài liệu ôn bài.
 
 ---
 
@@ -38,7 +38,7 @@ Toàn bộ chương trình trong [main.py](main.py) và giao diện web [giao_di
 * **Tìm đỉnh kế cận & ghép mẫu:** Cố định `qlmh:mon_ltdt ?quan_he ?dinh_ke` để lấy đủ 4 đỉnh kề đi ra từ môn Lý thuyết đồ thị; dùng biến chung `?mon` nối hai mẫu bộ ba để lấy danh sách 3 lượt sinh viên đăng ký kèm tên môn.
 * **Xử lý khuyết cạnh với `OPTIONAL`:** Liệt kê cả 3 môn thuộc `khoa_cntt` kèm giảng viên và phòng học; nhờ `OPTIONAL`, môn `mon_python` chưa xếp phòng vẫn được giữ lại với nhãn `"Chưa xếp phòng"` thay vì bị loại bỏ.
 * **Lọc điều kiện với `FILTER`:** Minh họa lọc chuỗi bằng `CONTAINS` tìm môn có chữ `"Python"` hoặc `"dữ liệu"`, và lọc loại trừ `FILTER(?ban_cung_lop != qlmh:sv_an)` để tìm bạn học chung môn với `sv_an` là `sv_binh`.
-* **Giao diện web cục bộ:** Chạy `python giao_dien_tv5.py` mở máy chủ chuẩn Python không cần cài thêm thư viện, cho phép kéo thả đồ thị, tìm đường đi, đo hiệu năng và gõ chạy SPARQL trực tiếp trên trình duyệt.
+* **Giao diện web cục bộ:** Chạy `python giao_dien_web.py` mở máy chủ chuẩn Python không cần cài thêm thư viện, cho phép kéo thả đồ thị, tìm đường đi, đo hiệu năng và gõ chạy SPARQL trực tiếp trên trình duyệt.
 
 ### Mục TV4 — Vân Lâm: Truy vấn nâng cao `ASK` và đường đi nhiều cạnh
 
@@ -48,12 +48,12 @@ Toàn bộ chương trình trong [main.py](main.py) và giao diện web [giao_di
 * **Điểm khác biệt cốt lõi cần nhớ:** Toán tử Property Path `+` chỉ trả về **đỉnh đích đến được** chứ không cho biết đã đi qua những đỉnh trung gian nào; muốn lấy đỉnh trung gian bằng SPARQL phải khai báo tường minh từng bước cạnh.
 * **Tài liệu đối chiếu:** Hàm `tv4_truy_van_nang_cao` trong [main.py](main.py), 4 hình minh họa và bộ kiểm thử `docs/tv4/kiem_tra_tv4.py`.
 
-### Mục TV5 — Gia Mẫn: Khung dự án, 3 phần mở rộng và tổng hợp báo cáo
+### Mục TV5 — Gia Mẫn: Khung dự án, 3 phần mở rộng chuyên sâu Oxigraph và tổng hợp báo cáo
 
-* **Mở rộng 1 — Trực quan hóa đồ thị (`tv5_mo_rong_1_ve_do_thi`):** Quét toàn bộ `Store` sang `nx.DiGraph`, phân loại 7 nhóm màu theo tiền tố định danh và kiểu `Literal`, sắp xếp phân tầng 3 cột tối ưu giảm cạnh cắt nhau để xuất ảnh `do_thi_mon_hoc.png` và file tương tác `do_thi_mon_hoc.html` chuẩn UTF-8.
-* **Mở rộng 2 — Đo tốc độ thực nghiệm (`tv5_mo_rong_2_do_toc_do`):** Sinh tự động 5.000 bộ ba giả lập trên một `Store` độc lập, đo bằng `time.perf_counter` so sánh nạp từng bộ ba `add` (~`11.84 ms`) với nạp lô `extend` (~`12.85 ms`), và tốc độ truy vấn SPARQL lấy 100 kết quả (~`0.38 ms` lần đầu, trung bình 10 lần ~`0.09 ms`).
-* **Mở rộng 3 — Đường đi ngắn nhất (`tv5_mo_rong_3_duong_di_ngan_nhat`):** Khắc phục giới hạn độ dài cố định của SPARQL bằng cách trích đồ thị sang `networkx` và gọi `nx.shortest_path` (duyệt chiều rộng BFS cho đồ thị không trọng số), hỗ trợ cả chế độ có hướng mặc định và chế độ vô hướng (`vo_huong=True`, ghi rõ cạnh đi ngược chiều).
-* **Tài liệu đối chiếu:** Ba hàm `tv5_mo_rong_*` trong [main.py](main.py), `docs/tv5/kiem_tra_tv5.py`, báo cáo tổng hợp [BAO_CAO_CHUNG.md](BAO_CAO_CHUNG.md) và file Word `BAO_CAO_DO_AN_OXIGRAPH.docx`.
+* **Mở rộng 1 — Trực quan hóa, suy diễn `SPARQL CONSTRUCT` & xuất chuẩn W3C:** Quét `Store` sang `nx.DiGraph` (hỗ trợ cả `DefaultGraph`, `NamedGraph` và trọng số `RDF-star`), phân loại 7 nhóm màu, bố trí phân tầng 3 cột ít cắt cạnh để xuất `do_thi_mon_hoc.png` và `do_thi_mon_hoc.html`. Bổ sung `tv5_suy_dien_construct` dùng lệnh `CONSTRUCT` tự động suy diễn **7 cạnh tri thức ẩn** (`hoc_cung_lop`, `day_sinh_vien`, `hoc_tai_khoa`) từ 15 bộ ba gốc và `tv5_xuat_dinh_dang_rdf` xuất đủ **5 chuẩn W3C** (`Turtle`, `TriG`, `N-Triples`, `N-Quads`, `JSON-LD`).
+* **Mở rộng 2 — Thực nghiệm tốc độ nhân Rust, chỉ mục `POSG` & lưu đĩa `RocksDB` (`tv5_mo_rong_2_do_toc_do`):** Trên 5.000 bộ ba giả lập, đối chiếu 3 chế độ nạp (`add` ~`6.27 ms`, `extend` ~`5.89 ms`, `bulk_extend` nhân Rust ~`6.26 ms`), so sánh truy vấn `SPARQL SELECT` (~`0.08 ms`) với quét trực tiếp cây chỉ mục `POSG` qua `quads_for_pattern` (~`0.034 ms`, nhanh gấp ~2,3 lần), đồng thời kiểm chứng động cơ **`RocksDB`** ghi xuống ổ đĩa (5 tệp `.sst`, `710.4 KB`), đóng kho và mở lại `Store.read_only` bảo toàn **100%** (5.000/5.000 bộ ba).
+* **Mở rộng 3 — `BFS` vs `Dijkstra` trên trọng số `RDF-star`, `Named Graphs`, `SPARQL Update` & `Tô-pô`:** Khai thác chuẩn **RDF 1.2 / RDF-star** (`<<?s ?p ?o>> qlmh:trong_so ?w`) gắn trọng số độ khó lên cạnh tiên quyết và **2 `Named Graphs`** (`hk1_2026`, `hk2_2026`). Chứng minh sự khác biệt giữa `BFS` (chọn đường 2 bước nhưng tổng trọng số `10.0`) và `Dijkstra` (chọn đường 3 bước tối ưu tổng trọng số `7.0`), kết hợp `tv5_thu_tu_hoc_topo` chia 4 chặng học tuần tự (bắt chu trình tự động khi thêm/xóa cạnh sống bằng `SPARQL Update`).
+* **Tài liệu đối chiếu:** Các hàm `tv5_*` trong [main.py](main.py), `docs/tv5/kiem_tra_tv5.py`, báo cáo tổng hợp [BAO_CAO_CHUNG.md](BAO_CAO_CHUNG.md) và file Word `BAO_CAO_DO_AN_OXIGRAPH.docx`.
 
 ---
 
@@ -64,7 +64,7 @@ Toàn bộ chương trình trong [main.py](main.py) và giao diện web [giao_di
 python main.py
 
 # 2. Mở giao diện web trực quan trên trình duyệt (mặc định cổng 8000)
-python giao_dien_tv5.py
+python giao_dien_web.py
 ```
 
 ---
@@ -81,5 +81,13 @@ python giao_dien_tv5.py
    * **Đáp:** `ASK` chỉ kiểm tra sự tồn tại của mẫu khớp và dừng ngay khi tìm thấy kết quả đầu tiên để trả về `True` hoặc `False`, rất nhanh khi chỉ cần kiểm tra liên thông; còn `SELECT` tìm tất cả các phép gán thỏa mãn và trả về bảng giá trị của các biến.
 5. **Hỏi: Vì sao từ `sv_an` có đường đi tới `khoa_cntt` nhưng từ `khoa_cntt` về `sv_an` lại ra `False`? Và vì sao `sv_an` không có đường đi có hướng tới `gv_minh`?**
    * **Đáp:** Vì đồ thị RDF là **đồ thị có hướng**. Mọi cạnh đều đi từ `sv_an` → `mon_ltdt` → `khoa_cntt` nên không thể đi ngược mũi tên từ `khoa_cntt` về `sv_an`. Tương tự, cạnh `giang_day` có chiều đi từ `gv_minh` → `mon_ltdt` (ngược chiều với `sv_an` → `mon_ltdt`), nên chỉ khi bật chế độ vô hướng (`vo_huong=True`) mới đi qua `mon_ltdt` tới `gv_minh` được.
-6. **Hỏi: Đã có SPARQL Property Path (`+`) rồi, tại sao Phần 5 vẫn cần thuật toán `shortest_path` của NetworkX?**
-   * **Đáp:** Toán tử `+` trong SPARQL chỉ cho biết đỉnh đích nào đến được từ đỉnh nguồn, hoàn toàn **không trả về danh sách các đỉnh trung gian hay đường đi ít cạnh nhất** với độ dài bất kỳ. Chuyển sang `nx.DiGraph` dùng duyệt theo chiều rộng (BFS) qua `nx.shortest_path` mới trích xuất được chính xác từng bước cạnh ngắn nhất giữa hai đỉnh bất kỳ.
+6. **Hỏi: Đã có SPARQL Property Path (`+`) rồi, tại sao Phần 5 vẫn cần thuật toán `shortest_path` và `dijkstra_path` của NetworkX?**
+   * **Đáp:** Toán tử `+` trong SPARQL chỉ cho biết đỉnh đích nào đến được từ đỉnh nguồn, hoàn toàn **không trả về danh sách các đỉnh trung gian, không tìm đường ít cạnh nhất và không cộng tối ưu trọng số cạnh**. Chuyển sang `nx.DiGraph` mới chạy được cả `BFS` (ít bước cạnh nhất) lẫn `Dijkstra` (tổng trọng số `RDF-star` nhỏ nhất) và sắp xếp `Tô-pô` phát hiện chu trình.
+7. **Hỏi: Chủ đề chính của nhóm là Oxigraph — vậy Oxigraph mạnh ở điểm nào so với các thư viện RDF thuần Python như `RDFLib` hay CSDL đồ thị khác?**
+   * **Đáp:** Oxigraph có 4 điểm mạnh cốt lõi mà nhóm đã kiểm chứng thực nghiệm trong Phần 5:
+     1. **Nhân viết bằng Rust & động cơ lưu trữ RocksDB:** Tốc độ nạp khối `bulk_extend` hàng ngàn bộ ba chỉ vài mili-giây và lưu bền vững xuống ổ đĩa thành các tệp `.sst` (tắt chương trình mở lại bằng `Store.read_only` vẫn bảo toàn 100%).
+     2. **Hệ thống cây chỉ mục hoán vị bộ bốn (`SPOG`, `POSG`, `OSPG`, `GSPO`):** Cho phép tra cứu theo bất kỳ chiều nào (chủ ngữ, vị ngữ hay tân ngữ) mà không phải quét toàn bộ kho; gọi thẳng `quads_for_pattern` chỉ mất ~`0.034 ms`.
+     3. **Tuân thủ trọn bộ chuẩn W3C & RDF 1.2 (`RDF-star`):** Hỗ trợ `SELECT`, `ASK`, `CONSTRUCT` (suy diễn cạnh mới), `SPARQL Update` (`INSERT DATA` / `DELETE`), `Named Graphs` (quản lý nhiều đồ thị con theo học kỳ) và xuất trực tiếp 5 định dạng `Turtle`, `TriG`, `N-Triples`, `N-Quads`, `JSON-LD`.
+     4. **Triển khai nhúng siêu gọn (`pyoxigraph`):** Cài một gói duy nhất, không cần dựng máy chủ Java/Docker nặng nề như Jena Fuseki hay GraphDB.
+8. **Hỏi: Vì sao RDF truyền thống khó chạy thuật toán Dijkstra và nhóm đã giải quyết bằng tính năng gì của Oxigraph?**
+   * **Đáp:** Một bộ ba RDF chuẩn chỉ có `Chủ ngữ – Vị ngữ – Tân ngữ`, không có trường lưu trọng số trên cạnh như Property Graph. Nhóm khai thác chuẩn **RDF 1.2 / RDF-star** của Oxigraph với cú pháp `<<?mon_truoc qlmh:tien_quyet ?mon_sau>> qlmh:trong_so 2.0` để gắn trực tiếp trọng số lên từng cạnh, nhờ đó thuật toán `Dijkstra` tìm được lộ trình học 3 bước có tổng độ khó `7.0` tối ưu hơn đường tắt 2 bước của `BFS` (`10.0`).

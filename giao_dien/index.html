@@ -3,143 +3,316 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oxigraph · Quản lý môn học</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3a5f'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%23fff'/%3E%3Cpath d='M9 10L23 10M9 10L16 23M23 10L16 23' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <title>Oxigraph - Nhóm 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23132318'/%3E%3Cpath d='M9.5 10.5H22.5M9.5 10.5L16 22.5M22.5 10.5L16 22.5' stroke='%2390de2f' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='9.5' cy='10.5' r='3' fill='%2390de2f'/%3E%3Ccircle cx='22.5' cy='10.5' r='3' fill='%233ad696'/%3E%3Ccircle cx='16' cy='22.5' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <a href="#tieu-de-ung-dung" class="skip-link">Chuyển tới nội dung chính</a>
+
   <header class="thanh-tren">
     <div class="thuong-hieu">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#ffffff" fill-opacity="0.14"/>
-        <path d="M9 10L23 10M9 10L16 23M23 10L16 23" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        <circle cx="9" cy="10" r="3" fill="#fff"/><circle cx="23" cy="10" r="3" fill="#fff"/><circle cx="16" cy="23" r="3" fill="#fff"/>
+      <svg class="bieu-tuong-oxigraph" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5.5 7H18.5M5.5 7L12 18.5M18.5 7L12 18.5" stroke="#1b5e37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="5.5" cy="7" r="3" fill="#132318"/>
+        <circle cx="18.5" cy="7" r="3" fill="#62b816"/>
+        <circle cx="12" cy="18.5" r="3" fill="#1d7a52"/>
       </svg>
-      <div>
-        <h1>Oxigraph · Quản lý môn học</h1>
-        <p>Đồ án Lý thuyết đồ thị · Giao diện trực quan hóa của TV5</p>
-      </div>
+      <h1 id="tieu-de-ung-dung" tabindex="-1">Oxigraph - Nhóm 4</h1>
     </div>
-    <div class="trang-thai" id="trang-thai" role="status">
-      <span class="cham"></span><span id="chu-trang-thai">Đang kết nối...</span>
+
+    <div class="cum-dieu-khien-store">
+      <div class="nhom-nut" id="nhom-du-lieu" role="group" aria-label="Chế độ dữ liệu Store">
+        <span class="vien-truot" id="vien-truot-du-lieu" aria-hidden="true"></span>
+        <button type="button" id="che-do-goc" data-che-do="goc" class="dang-chon">15 bộ ba gốc</button>
+        <button type="button" id="che-do-mo-rong" data-che-do="mo_rong">Mở rộng</button>
+      </div>
+
+      <button type="button" class="nut-suy-dien" id="bat-suy-dien" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="6" r="2.5"/>
+          <circle cx="18" cy="6" r="2.5"/>
+          <circle cx="12" cy="18" r="2.5"/>
+          <path d="M8.5 6h7M7.3 8.2l3.4 7.6M16.7 8.2l-3.4 7.6" stroke-dasharray="2.5 2.5"/>
+        </svg>
+        <span>CONSTRUCT</span>
+        <b class="dem-suy-dien" id="dem-suy-dien">+7</b>
+      </button>
     </div>
   </header>
 
   <main class="bo-cuc">
-    <!-- Khung đồ thị -->
-    <section class="the khung-do-thi" aria-label="Đồ thị tri thức">
+    <section class="the khung-do-thi" aria-label="Đồ thị RDF">
       <div class="thanh-cong-cu">
-        <div class="nhom-nut" role="group" aria-label="Kiểu bố trí">
-          <button type="button" id="bo-tri-phan-tang" class="dang-chon">Phân tầng</button>
-          <button type="button" id="bo-tri-luc-day">Lực đẩy</button>
+        <div class="nhom-nut" id="nhom-bo-tri" role="group" aria-label="Kiểu bố trí">
+          <span class="vien-truot" id="vien-truot-bo-tri" aria-hidden="true"></span>
+          <button type="button" id="bo-tri-phan-tang" class="dang-chon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4v4H4zM16 6h4v4h-4zM10 14h4v4h-4zM8 8h8M12 10v4"/></svg>
+            <span>Phân tầng</span>
+          </button>
+          <button type="button" id="bo-tri-luc-day">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M8.3 11l7.3-3M8.3 13l6.4 3"/></svg>
+            <span>Lực đẩy</span>
+          </button>
         </div>
-        <div class="o-tim">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input type="search" id="o-tim-dinh" placeholder="Tìm đỉnh..." aria-label="Tìm đỉnh">
-        </div>
+
+        <search class="o-tim">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="o-tim-dinh" name="tim_dinh" placeholder="Tìm đỉnh (/)" aria-label="Tìm đỉnh trên đồ thị" autocorrect="off" autocapitalize="none" spellcheck="false">
+          <span class="dem-nhanh" id="dem-tim-dinh" hidden></span>
+        </search>
+
         <span class="co-gian"></span>
-        <button type="button" class="nut-icon" id="nut-phong-to" title="Phóng to" aria-label="Phóng to">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <button type="button" class="nut-icon" id="nut-thu-nho" title="Thu nhỏ" aria-label="Thu nhỏ">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
-        </button>
-        <button type="button" class="nut-icon" id="nut-vua-khung" title="Vừa khung nhìn" aria-label="Vừa khung nhìn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 011-1h4M20 9V5a1 1 0 00-1-1h-4M4 15v4a1 1 0 001 1h4M20 15v4a1 1 0 01-1 1h-4"/></svg>
-        </button>
+
+        <span class="chi-so-zoom" id="ti-le-zoom" aria-hidden="true">100%</span>
+        <div class="cum-zoom" role="group" aria-label="Khung nhìn">
+          <button type="button" class="nut-icon" id="nut-thu-nho" aria-label="Thu nhỏ">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <button type="button" class="nut-icon" id="nut-phong-to" aria-label="Phóng to">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="nut-icon nut-khop-khung" id="nut-vua-khung" aria-label="Khớp khung nhìn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 011-1h4M20 9V5a1 1 0 00-1-1h-4M4 15v4a1 1 0 001 1h4M20 15v4a1 1 0 01-1 1h-4"/></svg>
+            <span>Khớp khung</span>
+          </button>
+        </div>
       </div>
 
       <div class="vung-ve" id="vung-ve">
-        <svg id="svg" role="img" aria-label="Đồ thị có hướng các bộ ba RDF">
+        <div class="nen-dia-hinh" aria-hidden="true"></div>
+        <svg id="svg" role="img" aria-label="Đồ thị có hướng dữ liệu môn học RDF">
           <defs>
-            <marker id="mui-ten" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa5b1"/></marker>
-            <marker id="mui-ten-nhan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4463c"/></marker>
-            <marker id="mui-ten-chinh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f3a5f"/></marker>
+            <marker id="mui-ten" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M0 1L10 5L0 9z" fill="var(--mau-mui-ten)"/>
+            </marker>
+            <marker id="mui-ten-suy-dien" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M0 1L10 5L0 9z" fill="var(--tot)"/>
+            </marker>
+            <marker id="mui-ten-nhan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M0 1L10 5L0 9z" fill="var(--duong-di)"/>
+            </marker>
+            <marker id="mui-ten-chinh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+              <path d="M0 1L10 5L0 9z" fill="var(--diem-nhan-canh)"/>
+            </marker>
           </defs>
-          <g id="goc"><g id="lop-canh"></g><g id="lop-dinh"></g></g>
+          <g id="goc">
+            <g id="lop-canh"></g>
+            <g id="lop-hat"></g>
+            <g id="lop-dinh"></g>
+          </g>
         </svg>
-        <div class="chu-giai" id="chu-giai" aria-label="Chú giải nhóm đỉnh"></div>
-        <div class="goi-y">Kéo thả đỉnh · Cuộn để phóng to · Bấm vào đỉnh để xem chi tiết</div>
+        <div class="chu-giai" id="chu-giai" role="group" aria-label="Lọc nhóm đỉnh"></div>
       </div>
 
       <div class="thong-ke" id="thong-ke"></div>
     </section>
 
-    <!-- Bảng điều khiển bên phải -->
-    <aside class="the bang-ben">
-      <nav class="tab" role="tablist">
-        <button type="button" role="tab" data-tab="kham-pha" class="dang-chon">Khám phá</button>
-        <button type="button" role="tab" data-tab="duong-di">Đường đi</button>
-        <button type="button" role="tab" data-tab="hieu-nang">Hiệu năng</button>
-        <button type="button" role="tab" data-tab="sparql">SPARQL</button>
-        <button type="button" role="tab" data-tab="bo-ba">Bộ ba</button>
-      </nav>
+    <aside class="the bang-ben" aria-label="Công cụ truy vấn và đo đạc">
+      <div class="khung-tab">
+        <div class="tab" id="thanh-tab" role="tablist" aria-label="Chức năng">
+          <span class="vien-truot-tab" id="vien-truot-tab" aria-hidden="true"></span>
+          <button type="button" role="tab" id="nut-tab-kham-pha" data-tab="kham-pha" aria-selected="true" tabindex="0">Khám phá</button>
+          <button type="button" role="tab" id="nut-tab-duong-di" data-tab="duong-di" aria-selected="false" tabindex="-1">Đường đi</button>
+          <button type="button" role="tab" id="nut-tab-hieu-nang" data-tab="hieu-nang" aria-selected="false" tabindex="-1">Hiệu năng</button>
+          <button type="button" role="tab" id="nut-tab-sparql" data-tab="sparql" aria-selected="false" tabindex="-1">SPARQL</button>
+          <button type="button" role="tab" id="nut-tab-bo-ba" data-tab="bo-ba" aria-selected="false" tabindex="-1">Bộ ba</button>
+        </div>
+      </div>
 
-      <div class="noi-dung-tab">
+      <div class="noi-dung-tab" id="noi-dung-tab">
         <!-- Khám phá -->
-        <section class="tab-pane dang-chon" id="tab-kham-pha">
-          <h2>Chi tiết đỉnh</h2>
-          <p class="mo-ta">Chọn một đỉnh trên đồ thị để xem các cạnh đi vào và đi ra.</p>
-          <div id="chi-tiet-dinh"><div class="trong lon">Chưa chọn đỉnh nào.</div></div>
+        <div class="tab-pane dang-chon" role="tabpanel" id="tab-kham-pha" aria-labelledby="nut-tab-kham-pha">
+          <div class="khung-pane">
+            <div id="chi-tiet-dinh"></div>
 
-          <div class="the-con">
-            <h3>Xuất đồ thị</h3>
-            <p class="ghi-chu-nho" style="margin-top:0">Vẽ lại đồ thị từ dữ liệu Oxigraph hiện tại bằng hàm <span class="ma">tv5_mo_rong_1_ve_do_thi</span>.</p>
-            <button type="button" class="nut phu rong" id="nut-xuat">Tạo ảnh PNG và HTML tương tác</button>
-            <div id="ket-qua-xuat"></div>
-          </div>
-        </section>
-
-        <!-- Đường đi ngắn nhất -->
-        <section class="tab-pane" id="tab-duong-di">
-          <h2>Đường đi ngắn nhất</h2>
-          <p class="mo-ta">Tìm đường đi ít cạnh nhất giữa hai đỉnh bằng thuật toán của NetworkX.</p>
-          <div class="truong"><label for="chon-tu">Đỉnh bắt đầu</label><select id="chon-tu"></select></div>
-          <div class="truong"><label for="chon-den">Đỉnh kết thúc</label><select id="chon-den"></select></div>
-          <label class="kiem"><input type="checkbox" id="vo-huong"> Bỏ qua chiều của cạnh (coi đồ thị là vô hướng)</label>
-          <div class="hang">
-            <button type="button" class="nut" id="nut-tim-duong">Tìm đường đi</button>
-            <button type="button" class="nut phu khong-gian" id="nut-xoa-duong">Xóa tô sáng</button>
-          </div>
-          <div id="ket-qua-duong-di"></div>
-        </section>
-
-        <!-- Hiệu năng -->
-        <section class="tab-pane" id="tab-hieu-nang">
-          <h2>Đo tốc độ nạp và truy vấn</h2>
-          <p class="mo-ta">Tạo Store riêng với các bộ ba giả lập, đo thời gian nạp và chạy một truy vấn SPARQL. Dữ liệu thật không bị thay đổi.</p>
-          <div class="truong">
-            <label for="so-bo-ba">Số bộ ba giả lập (100 đến 200000)</label>
-            <input type="number" id="so-bo-ba" value="5000" min="100" max="200000" step="100">
-            <div class="chip-nhanh" id="chip-so-bo-ba">
-              <button type="button" data-so="1000">1.000</button>
-              <button type="button" data-so="5000">5.000</button>
-              <button type="button" data-so="20000">20.000</button>
-              <button type="button" data-so="100000">100.000</button>
+            <div class="phan-tach-muc">
+              <button type="button" class="nut phu rong" id="nut-xuat" data-nhan="Xuất PNG &amp; HTML">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                <span>Xuất PNG &amp; HTML</span>
+              </button>
+              <div id="ket-qua-xuat"></div>
             </div>
           </div>
-          <button type="button" class="nut rong" id="nut-do">Chạy đo tốc độ</button>
-          <div id="ket-qua-do"></div>
-        </section>
+        </div>
+
+        <!-- Đường đi -->
+        <div class="tab-pane" role="tabpanel" id="tab-duong-di" aria-labelledby="nut-tab-duong-di" hidden>
+          <div class="khung-pane">
+            <div class="nhom-nut nhom-nut-rong" id="nhom-thuat-toan" role="group" aria-label="Thuật toán tìm đường">
+              <span class="vien-truot" id="vien-truot-thuat-toan" aria-hidden="true"></span>
+              <button type="button" id="tt-bfs" data-tt="bfs" class="dang-chon">BFS · Ít cạnh</button>
+              <button type="button" id="tt-dijkstra" data-tt="dijkstra">Dijkstra · RDF-star</button>
+            </div>
+
+            <div class="cum-chon-duong">
+              <div class="truong">
+                <label for="chon-tu">Đỉnh đầu</label>
+                <select id="chon-tu" name="tu"></select>
+              </div>
+              <button type="button" class="nut-icon nut-dao" id="nut-dao-dinh" aria-label="Đảo đỉnh đầu và đỉnh cuối">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+              </button>
+              <div class="truong">
+                <label for="chon-den">Đỉnh cuối</label>
+                <select id="chon-den" name="den"></select>
+              </div>
+            </div>
+
+            <div class="hang-tuy-chon-duong">
+              <label class="kiem">
+                <input type="checkbox" id="vo-huong" name="vo_huong">
+                <span>Đồ thị vô hướng</span>
+              </label>
+              <button type="button" class="nut-mau-nhanh" id="nut-mau-star">Mẫu tiên quyết RDF-star</button>
+            </div>
+
+            <div class="hang">
+              <button type="button" class="nut" id="nut-tim-duong" data-nhan="Tìm đường đi">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>Tìm đường đi</span>
+              </button>
+              <button type="button" class="nut phu khong-gian" id="nut-xoa-duong" data-nhan="Xóa">
+                <span>Xóa</span>
+              </button>
+            </div>
+            <div id="ket-qua-duong-di"></div>
+            <div id="khung-topo"></div>
+          </div>
+        </div>
+
+        <!-- Hiệu năng -->
+        <div class="tab-pane" role="tabpanel" id="tab-hieu-nang" aria-labelledby="nut-tab-hieu-nang" hidden>
+          <div class="khung-pane">
+            <div class="truong">
+              <label for="so-bo-ba">Số bộ ba (100 – 200.000)</label>
+              <input type="number" id="so-bo-ba" name="so_bo_ba" value="5000" min="100" max="200000" step="100">
+              <div class="chip-nhanh" id="chip-so-bo-ba" role="group" aria-label="Mốc số lượng bộ ba">
+                <button type="button" data-so="1000">1.000</button>
+                <button type="button" data-so="5000" class="dang-chon">5.000</button>
+                <button type="button" data-so="20000">20.000</button>
+                <button type="button" data-so="100000">100.000</button>
+              </div>
+            </div>
+            <button type="button" class="nut rong" id="nut-do" data-nhan="Đo tốc độ">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Đo tốc độ</span>
+            </button>
+            <div id="ket-qua-do"></div>
+          </div>
+        </div>
 
         <!-- SPARQL -->
-        <section class="tab-pane" id="tab-sparql">
-          <h2>Truy vấn SPARQL</h2>
-          <p class="mo-ta">Chạy trực tiếp truy vấn đọc (SELECT, ASK, CONSTRUCT) trên Store. Có thể bỏ khai báo <span class="ma">PREFIX qlmh</span>.</p>
-          <div class="truong"><label for="mau-truy-van">Truy vấn mẫu</label><select id="mau-truy-van"></select></div>
-          <div class="truong"><label for="van-ban-truy-van">Câu truy vấn</label><textarea id="van-ban-truy-van" spellcheck="false"></textarea></div>
-          <button type="button" class="nut rong" id="nut-chay-sparql">Chạy truy vấn (Ctrl + Enter)</button>
-          <div id="ket-qua-sparql"></div>
-        </section>
+        <div class="tab-pane" role="tabpanel" id="tab-sparql" aria-labelledby="nut-tab-sparql" hidden>
+          <div class="khung-pane">
+            <div class="truong">
+              <label for="mau-truy-van">Mẫu truy vấn</label>
+              <select id="mau-truy-van" name="mau_truy_van"></select>
+            </div>
+            <div class="truong">
+              <div class="hang-nhan">
+                <label for="van-ban-truy-van">Truy vấn</label>
+                <button type="button" class="nut-van-ban" id="nut-chep-sparql">Sao chép</button>
+              </div>
+              <textarea id="van-ban-truy-van" name="truy_van" spellcheck="false" autocorrect="off" autocapitalize="none"></textarea>
+            </div>
+            <button type="button" class="nut rong" id="nut-chay-sparql" data-nhan="Chạy truy vấn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Chạy truy vấn</span>
+              <kbd class="phim-tat" aria-hidden="true">Ctrl+Enter</kbd>
+            </button>
+            <div id="ket-qua-sparql"></div>
+          </div>
+        </div>
 
         <!-- Bộ ba -->
-        <section class="tab-pane" id="tab-bo-ba">
-          <h2>Danh sách bộ ba</h2>
-          <p class="mo-ta">Toàn bộ bộ ba (chủ ngữ, vị ngữ, tân ngữ) đang có trong Store.</p>
-          <div class="truong"><input type="text" id="loc-bo-ba" placeholder="Lọc theo từ khóa..." aria-label="Lọc bộ ba"></div>
-          <div class="cuon-ngang"><table><thead><tr><th>#</th><th>Chủ ngữ</th><th>Vị ngữ</th><th>Tân ngữ</th></tr></thead><tbody id="bang-bo-ba"></tbody></table></div>
-          <p class="ghi-chu-nho" id="dem-bo-ba"></p>
-        </section>
+        <div class="tab-pane" role="tabpanel" id="tab-bo-ba" aria-labelledby="nut-tab-bo-ba" hidden>
+          <div class="khung-pane">
+            <form id="form-cap-nhat-bo-ba" class="form-bo-ba" method="post" action="/api/cap-nhat-bo-ba" aria-label="Cập nhật SPARQL Update">
+              <div class="luoi-bo-ba-3">
+                <div class="truong">
+                  <label for="up-chu-ngu">Chủ ngữ</label>
+                  <input type="text" id="up-chu-ngu" name="chu_ngu" placeholder="sv_an" required autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="truong">
+                  <label for="up-vi-ngu">Vị ngữ</label>
+                  <input type="text" id="up-vi-ngu" name="vi_ngu" placeholder="dang_ky_hoc" required autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="truong">
+                  <label for="up-tan-ngu">Tân ngữ</label>
+                  <input type="text" id="up-tan-ngu" name="tan_ngu" placeholder="mon_python" required autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+              </div>
+              <div class="luoi-bo-ba-phu">
+                <div class="truong">
+                  <label for="up-trong-so">Trọng số</label>
+                  <input type="number" id="up-trong-so" name="trong_so" placeholder="RDF-star" step="0.5" min="0.1">
+                </div>
+                <div class="truong">
+                  <label for="up-do-thi-con">Named Graph</label>
+                  <input type="text" id="up-do-thi-con" name="do_thi_con" placeholder="hk1_2026" autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <label class="kiem kiem-gon">
+                  <input type="checkbox" id="up-la-literal" name="la_literal">
+                  <span>Literal</span>
+                </label>
+              </div>
+              <div class="hang">
+                <button type="submit" class="nut nho" id="nut-them-bo-ba" data-nhan="Thêm (INSERT)">
+                  <span>Thêm (INSERT)</span>
+                </button>
+                <button type="button" class="nut phu nho khong-gian" id="nut-khoi-phuc-store" data-nhan="Khôi phục">
+                  <span>Khôi phục</span>
+                </button>
+              </div>
+              <div id="phan-hoi-cap-nhat" role="status" aria-live="polite"></div>
+            </form>
+
+            <search class="o-loc-bo-ba">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <label for="loc-bo-ba" class="visually-hidden">Lọc bộ ba</label>
+              <input type="search" id="loc-bo-ba" name="loc_bo_ba" placeholder="Lọc chủ ngữ, vị ngữ, tân ngữ..." autocorrect="off" autocapitalize="none" spellcheck="false">
+              <span class="dem-nhanh" id="dem-bo-ba">15 / 15</span>
+            </search>
+
+            <div class="cuon-ngang">
+              <table>
+                <caption class="visually-hidden">Các bộ ba RDF trong Store</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="so">#</th>
+                    <th scope="col">Chủ ngữ</th>
+                    <th scope="col">Vị ngữ</th>
+                    <th scope="col">Tân ngữ</th>
+                    <th scope="col" class="so"><span class="visually-hidden">Xóa</span></th>
+                  </tr>
+                </thead>
+                <tbody id="bang-bo-ba"></tbody>
+              </table>
+            </div>
+
+            <div class="phan-tach-muc">
+              <div class="hang-nhan">
+                <span class="nhan-muc">Xuất chuẩn W3C</span>
+                <div class="cum-nut-van-ban" id="cum-thao-tac-rdf" hidden>
+                  <button type="button" class="nut-van-ban" id="nut-chep-rdf">Sao chép</button>
+                  <button type="button" class="nut-van-ban" id="nut-tai-rdf">Tải tệp</button>
+                </div>
+              </div>
+              <div class="chip-nhanh" id="chip-xuat-rdf" role="group" aria-label="Định dạng RDF chuẩn W3C">
+                <button type="button" data-dd="turtle">Turtle</button>
+                <button type="button" data-dd="trig">TriG</button>
+                <button type="button" data-dd="ntriples">N-Triples</button>
+                <button type="button" data-dd="nquads">N-Quads</button>
+                <button type="button" data-dd="jsonld">JSON-LD</button>
+              </div>
+              <div id="ket-qua-xuat-rdf"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </aside>
   </main>

@@ -1,19 +1,26 @@
-﻿============================================================
-PHẦN TV5: ĐỒ THỊ, ĐO TỐC ĐỘ, ĐƯỜNG ĐI NGẮN NHẤT VÀ GIAO DIỆN WEB
-============================================================
-Đồ thị: 15 đỉnh, 15 cạnh.
+====================================================================
+PHẦN TV5: ĐỒ THỊ, CONSTRUCT, RDF-STAR, ROCKSDB, ĐƯỜNG ĐI & WEB API
+====================================================================
+Đồ thị gốc: 15 đỉnh, 15 cạnh.
 Số đỉnh theo nhóm: Sinh viên 3, Giảng viên 2, Môn học 3, Khoa 1, Học kỳ 1, Phòng học 2, Giá trị Literal 3
+Suy diễn SPARQL CONSTRUCT: ĐẠT, phát hiện 7 cạnh ẩn (tổng 22 cạnh, Store gốc giữ nguyên 15 bộ ba).
+Xuất chuẩn W3C (Turtle, TriG, N-Triples, N-Quads, JSON-LD): ĐẠT.
 Bố trí phân tầng: ĐẠT, mọi đỉnh đều có tọa độ hợp lệ.
 Xuất ảnh PNG và HTML: ĐẠT (docs/tv5/do_thi_mon_hoc.png).
-Đường đi mặc định: sv_an => mon_ltdt => Lý thuyết đồ thị (2 bước).
+Đường đi mặc định (15 bộ ba): sv_an => mon_ltdt => Lý thuyết đồ thị (2 bước).
 Có hướng sv_an -> gv_minh: không có đường. Vô hướng: 2 bước, bước 2 đi ngược chiều cạnh.
 Đỉnh không tồn tại: báo lỗi rõ ràng, không bị ngắt chương trình.
-Đo tốc độ 5000 bộ ba: nạp bằng add 11.84 ms, nạp bằng extend 12.85 ms.
-Truy vấn SPARQL: lần đầu 0.38 ms, trung bình 10 lần 0.09 ms, 100 kết quả.
+So sánh BFS vs Dijkstra trên trọng số RDF-star: ĐẠT (BFS 2 bước / w=10.0 vs Dijkstra 3 bước / w=7.0).
+Sắp xếp Tô-pô 4 chặng & phát hiện chu trình qua SPARQL Update: ĐẠT.
+Đo tốc độ 5000 bộ ba: add 6.27 ms, extend 5.89 ms, bulk_extend 6.26 ms.
+Truy vấn SPARQL TB: 0.08 ms vs Chỉ mục POSG (quads_for_pattern) TB: 0.0341 ms (100 kết quả).
+RocksDB trên đĩa: ghi & flush 66.16 ms, mở read_only 16.23 ms, 5 tệp .sst (710.4 KB), bảo toàn 100%.
 Máy chủ giao diện: ĐẠT, trang chủ, style.css và app.js đều tải được.
-API /api/do-thi: ĐẠT, 15 bộ ba, 15 đỉnh, 15 cạnh.
+API /api/do-thi (gốc & suy_dien=1): ĐẠT, 15 bộ ba, 15 cạnh gốc + 7 cạnh CONSTRUCT.
 API /api/duong-di: ĐẠT.
-API /api/do-toc-do: ĐẠT, giá trị ngoài khoảng cho phép bị từ chối.
-API /api/sparql: ĐẠT, SELECT trả về Lý thuyết đồ thị, ASK trả về True, câu sai bị báo lỗi.
+API /api/do-toc-do: ĐẠT, bao gồm bulk_extend, POSG và RocksDB.
+API /api/xuat-rdf: ĐẠT.
+API /api/che-do-du-lieu & /api/cap-nhat-bo-ba (SPARQL Update sống): ĐẠT.
+API /api/sparql: ĐẠT, SELECT, ASK và CONSTRUCT đều chạy chính xác, câu sai bị báo lỗi.
 Bảo mật cục bộ: ĐẠT, file ngoài danh sách cho phép không tải được qua giao diện.
 KẾT QUẢ: Tất cả kiểm tra TV5 đều đạt.
